@@ -1,21 +1,62 @@
-// Little Space service worker: offline app shell + cached fonts.
-const V = "ls-v1", SHELL = ["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png"];
-self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())); });
-self.addEventListener("fetch", e => {
-  const r = e.request, u = new URL(r.url);
-  if (r.method !== "GET") return;
-  if (u.origin === location.origin) {
-    // Network-first for pages (always fresh when online), cache fallback offline.
-    if (r.mode === "navigate") {
-      e.respondWith(fetch(r).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put("./index.html", cp)); return res; }).catch(() => caches.match("./index.html")));
-      return;
-    }
-    e.respondWith(caches.match(r).then(h => h || fetch(r).then(res => { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); return res; })));
+/* Little Space Bookmarks — service worker
+ * Bump CACHE_VERSION whenever any file below changes so clients refresh. */
+const CACHE_VERSION = "v1";
+const SHELL_CACHE = "ls-shell-" + CACHE_VERSION;
+const FONT_CACHE = "ls-fonts-" + CACHE_VERSION;
+const SHELL = [
+  "./",
+  "index.html",
+  "manifest-bookmarks.webmanifest",
+  "icons/bookmarks-180.png",
+  "icons/bookmarks-192.png",
+  "icons/bookmarks-512.png",
+  "icons/bookmarks-maskable-512.png"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(caches.open(SHELL_CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => ![SHELL_CACHE, FONT_CACHE].includes(k)).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const req = event.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+
+  // Google Fonts: stale-while-revalidate
+  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
+    event.respondWith(staleWhileRevalidate(req, FONT_CACHE));
     return;
   }
-  // Fonts: stale-while-revalidate. Everything else (e.g. sync API) goes straight to network.
-  if (u.hostname === "fonts.googleapis.com" || u.hostname === "fonts.gstatic.com") {
-    e.respondWith(caches.open(V).then(c => c.match(r).then(h => { const n = fetch(r).then(res => { c.put(r, res.clone()); return res; }).catch(() => h); return h || n; })));
+
+  // Other origins (Supabase, noembed, favicons, tweets...): never intercept, always live data
+  if (url.origin !== location.origin) return;
+
+  // Page loads: network first, fall back to the cached app shell when offline
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req).then((res) => { const copy = res.clone(); caches.open(SHELL_CACHE).then((c) => c.put("index.html", copy)); return res; })
+        .catch(() => caches.match("index.html").then((r) => r || caches.match("./")))
+    );
+    return;
   }
+
+  // Own static files: stale-while-revalidate
+  event.respondWith(staleWhileRevalidate(req, SHELL_CACHE));
 });
+
+function staleWhileRevalidate(req, cacheName) {
+  return caches.open(cacheName).then((cache) =>
+    cache.match(req).then((hit) => {
+      const net = fetch(req).then((res) => { if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone()); return res; }).catch(() => hit);
+      return hit || net;
+    })
+  );
+}
