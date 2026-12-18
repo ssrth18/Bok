@@ -4003,10 +4003,10 @@ body.quiet {
 body[data-motion=off] {
   animation: none !important;
 }
-body:is([data-ring=double], [data-ring=glow], [data-ring=neon], [data-ring=pulse], [data-ring=spin], [data-ring=aurora], [data-ring=rainbow], [data-ring=dash]) .ic {
+body:is([data-ring=glow], [data-ring=neon], [data-ring=pulse], [data-ring=spin], [data-ring=aurora], [data-ring=rainbow], [data-ring=dash]) .ic {
   outline: none;
 }
-body:is([data-ring=double], [data-ring=neon], [data-ring=spin], [data-ring=aurora], [data-ring=rainbow], [data-ring=dash]) .ic::after {
+body:is([data-ring=neon], [data-ring=spin], [data-ring=aurora], [data-ring=rainbow], [data-ring=dash]) .ic::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -4020,14 +4020,6 @@ body:is([data-ring=double], [data-ring=neon], [data-ring=spin], [data-ring=auror
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-}
-body[data-ring=double] .ic {
-  outline: var(--rw,3px) solid var(--ac);
-  outline-offset: 3px;
-  --rbg:color-mix(in srgb,#fff 75%,transparent);
-}
-body[data-ring=double] .ic::after {
-  padding: 1.5px;
 }
 body[data-ring=glow] .ic {
   outline: 1.5px solid var(--ac);
@@ -4251,10 +4243,10 @@ body[data-bgfx=starsbg]::before {
       color-mix(in srgb, var(--tx) 30%, transparent) 1px,
       transparent 1.6px) 67px 17px/173px 173px;
 }
-body:is([data-ring=halo], [data-ring=lifted], [data-ring=gradient], [data-ring=stitch], [data-ring=holo], [data-ring=gold], [data-ring=silver], [data-ring=rose], [data-ring=glassedge], [data-ring=bevel], [data-ring=frame], [data-ring=pearl], [data-ring=candy]) .ic {
+body:is([data-ring=halo], [data-ring=lifted], [data-ring=stitch], [data-ring=holo], [data-ring=gold], [data-ring=silver], [data-ring=rose], [data-ring=glassedge], [data-ring=bevel], [data-ring=frame], [data-ring=pearl], [data-ring=candy], [data-ring=gem]) .ic {
   outline: none;
 }
-body:is([data-ring=gradient], [data-ring=holo], [data-ring=gold], [data-ring=silver], [data-ring=rose], [data-ring=frame], [data-ring=candy]) .ic::after {
+body:is([data-ring=holo], [data-ring=gold], [data-ring=silver], [data-ring=rose], [data-ring=frame], [data-ring=candy], [data-ring=gem]) .ic::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -4271,11 +4263,6 @@ body:is([data-ring=gradient], [data-ring=holo], [data-ring=gold], [data-ring=sil
 }
 body[data-ring=holo] {
   animation: ringA calc(9s*var(--esp,1)) linear infinite;
-}
-body[data-ring=gradient] .ic {
-  --rbg:linear-gradient(
-      135deg,hsl(var(--ah) 85% 62%),hsl(calc(var(--ah) + 70) 85% 66%));
-  box-shadow: 0 8px 18px -4px color-mix(in srgb, var(--ac) 40%, transparent), var(--ish);
 }
 body[data-ring=holo] .ic {
   --rbg:conic-gradient(
@@ -4358,6 +4345,58 @@ body[data-ring=glassedge] .ic::after {
     inset 0 0 0 var(--rw,3px) rgba(255, 255, 255, .28),
     inset 0 0 0 1px rgba(255, 255, 255, .9),
     inset 0 8px 14px -8px rgba(255, 255, 255, .7) !important;
+}
+body[data-ring=hair] .ic {
+  outline: 1px solid color-mix(in srgb, var(--ac) 80%, transparent);
+  outline-offset: 3px;
+}
+body[data-ring=hairlift] .ic {
+  outline: 1px solid color-mix(in srgb, var(--ac) 80%, transparent);
+  outline-offset: 3px;
+  box-shadow: 0 8px 14px rgba(0, 0, 0, .2), 0 2px 3px rgba(0, 0, 0, .16);
+}
+body[data-ring=inbevel] .ic {
+  outline: 1px solid color-mix(in srgb, var(--ac) 75%, transparent);
+  outline-offset: 2px;
+  box-shadow: inset 0 1.5px 1px rgba(255, 255, 255, .5), inset 0 -3px 4px rgba(0, 0, 0, .28), 0 6px 12px rgba(0, 0, 0, .2);
+}
+body[data-ring=raisedline] .ic {
+  outline: 1.5px solid color-mix(in srgb, var(--ac) 85%, transparent);
+  outline-offset: 2px;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--ac) 45%, #000), 0 10px 14px rgba(0, 0, 0, .22);
+}
+body[data-ring=emboss] .ic {
+  box-shadow: inset 2px 2px 3px rgba(255, 255, 255, .5), inset -3px -3px 5px rgba(0, 0, 0, .3), -4px -4px 8px rgba(255, 255, 255, .55), 5px 6px 12px rgba(0, 0, 0, .3);
+}
+body[data-ring=thinteal] .ic {
+  outline: 1px solid #14b8a6;
+  outline-offset: 3px;
+}
+body[data-ring=thinviolet] .ic {
+  outline: 1px solid #8b5cf6;
+  outline-offset: 3px;
+}
+body[data-ring=thinpink] .ic {
+  outline: 1px solid #ec4899;
+  outline-offset: 3px;
+}
+body[data-ring=thingold] .ic {
+  outline: 1px solid #d4a017;
+  outline-offset: 3px;
+}
+body[data-ring=thinbase] .ic {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac) 85%, transparent), 0 4px 0 color-mix(in srgb, var(--ac) 55%, #000);
+}
+body[data-ring=pressed] .ic {
+  box-shadow: inset 0 3px 5px rgba(0, 0, 0, .45), inset 0 -1px 1px rgba(255, 255, 255, .55), 0 0 0 1px color-mix(in srgb, var(--ac) 80%, transparent);
+}
+body[data-ring=gem] .ic {
+  --rw: 2px;
+  --rbg: conic-gradient(from 45deg, #67e8f9, #a78bfa, #f0abfc, #67e8f9);
+  box-shadow: inset 0 3px 3px rgba(255, 255, 255, .45), inset 0 -4px 5px rgba(0, 0, 0, .35), 0 6px 12px rgba(0, 0, 0, .25);
+}
+body[data-ring=deepbevel] .ic {
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, .55), inset 0 -5px 5px rgba(0, 0, 0, .35), 0 3px 0 rgba(0, 0, 0, .3), 0 12px 18px rgba(0, 0, 0, .28);
 }
 body[data-ring=bevel] .ic {
   box-shadow: 0 8px 16px rgba(0, 0, 0, .2), 0 2px 3px rgba(0, 0, 0, .18);
@@ -7207,13 +7246,6 @@ body[data-amb]:not([data-amb=off]):not([data-hdr=solid]):not([data-hdr=clear]) .
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
 }
-body:not([data-tsw=wave]):not([data-tsw=ic-vortex]):not([data-tsw=ic-scatter]) :is(main.intro, main.sw) :is(.ic, .col, .pin) {
-  animation-duration: .3s !important;
-  animation-delay: calc(min(var(--i,0), 10)*12ms) !important;
-}
-main.sw {
-  animation-duration: .26s !important;
-}
 .wl.selecting .wrow {
   cursor: pointer;
 }
@@ -8834,7 +8866,7 @@ addEventListener("error", (e) => {
 <div class="mgh">Grid &amp; spacing</div><div class="f ro"><b>Icons per row</b><select id="c-cols"><option value="0">Auto</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="8">8</option></select></div><div class="f ro" data-seg><b>Spacing</b><select id="density"><option value="compact">Tight</option><option value="comfortable">Normal</option><option value="airy">Roomy</option></select></div><div class="f ro r"><b><span>Row gap</span><output id="v-gap"></output></b><input id="c-gap" type="range" min="8" max="40"></div><div class="f ro" data-seg><b>Page width</b><select id="layoutWidth"><option value="narrow">Narrow</option><option value="normal">Normal</option><option value="wide">Wide</option></select></div>
 </div></div>
  <div class="apanel" data-t="icons" role="tabpanel" hidden><div class="fg">
-<div class="mgh">Size &amp; shape</div><div class="f ro r"><b><span>Icon size</span><output id="v-tile"></output></b><input id="c-tile" type="range" min="44" max="96"></div><div class="f ro st" data-seg><b>Shape</b><select id="iconShape"><option value="rounded">Rounded</option><option value="circle">Circle</option><option value="squircle">Squircle</option><option value="square">Square</option></select></div><div class="f ro r" id="rowRad"><b><span>Corners</span><output id="v-rad"></output></b><input id="c-rad" type="range" min="0" max="50"></div><div class="mgh">Style</div><div class="f ro"><b>Icon colors</b><select id="ictone"><option value="vivid">Original</option><option value="soft">Muted</option><option value="pastel">Pastel</option><option value="mono">Monochrome</option><option value="accent">Accent tint</option><option value="glass">Translucent</option></select></div><div class="f ro" data-seg><b>Icon shadow</b><select id="cardDepth"><option value="flat">None</option><option value="soft">Soft</option><option value="lifted">Deep</option><option value="glow">Glow</option></select></div><div class="f ro" data-seg><b>Pinned marker</b><select id="pinStyle"><option value="badge">Star</option><option value="ring">Ring</option><option value="hidden">None</option></select></div><div class="mgh">Outline</div><div class="f ro"><b>Outline style</b><select id="iconRing"><option value="none">None</option><option value="soft">Soft</option><option value="accent">Accent line</option><option value="double">Double line</option><option value="gradient">Gradient edge</option><option value="stitch">Stitched patch</option><option value="halo">Soft halo</option><option value="glow">Glow</option><option value="neon">Neon</option><option value="pulse">Ripple pulse</option><option value="lifted">Lifted glow</option><option value="spin">Comet ring</option><option value="bevel">3D bevel</option></select></div><div class="f ro" data-seg><b>Thickness</b><select id="ringW"><option value="thin">Thin</option><option value="medium">Medium</option><option value="bold">Bold</option></select></div>
+<div class="mgh">Size &amp; shape</div><div class="f ro r"><b><span>Icon size</span><output id="v-tile"></output></b><input id="c-tile" type="range" min="44" max="96"></div><div class="f ro st" data-seg><b>Shape</b><select id="iconShape"><option value="rounded">Rounded</option><option value="circle">Circle</option><option value="squircle">Squircle</option><option value="square">Square</option></select></div><div class="f ro r" id="rowRad"><b><span>Corners</span><output id="v-rad"></output></b><input id="c-rad" type="range" min="0" max="50"></div><div class="mgh">Style</div><div class="f ro"><b>Icon colors</b><select id="ictone"><option value="vivid">Original</option><option value="soft">Muted</option><option value="pastel">Pastel</option><option value="mono">Monochrome</option><option value="accent">Accent tint</option><option value="glass">Translucent</option></select></div><div class="f ro" data-seg><b>Icon shadow</b><select id="cardDepth"><option value="flat">None</option><option value="soft">Soft</option><option value="lifted">Deep</option><option value="glow">Glow</option></select></div><div class="f ro" data-seg><b>Pinned marker</b><select id="pinStyle"><option value="badge">Star</option><option value="ring">Ring</option><option value="hidden">None</option></select></div><div class="mgh">Outline</div><div class="f ro"><b>Outline style</b><select id="iconRing"><option value="none">None</option><option value="soft">Soft</option><option value="accent">Accent line</option><option value="stitch">Stitched patch</option><option value="halo">Soft halo</option><option value="glow">Glow</option><option value="neon">Neon</option><option value="pulse">Ripple pulse</option><option value="lifted">Lifted glow</option><option value="spin">Comet ring</option><option value="bevel">3D bevel</option><option value="hair">Hairline</option><option value="hairlift">Hairline lifted</option><option value="inbevel">Bevel + line</option><option value="raisedline">Raised line</option><option value="deepbevel">Deep bevel</option><option value="emboss">Deep emboss</option><option value="gem">Gem facet</option><option value="thinteal">Thin teal</option><option value="thinviolet">Thin violet</option><option value="thinpink">Thin pink</option><option value="thingold">Thin gold</option><option value="thinbase">Thin base</option><option value="pressed">Pressed</option></select></div><div class="f ro" data-seg><b>Thickness</b><select id="ringW"><option value="thin">Thin</option><option value="medium">Medium</option><option value="bold">Bold</option></select></div>
 </div></div>
  <div class="apanel" data-t="text" role="tabpanel" hidden><div class="fg">
 <div class="mgh">Fonts</div><div class="f ro"><b>App font</b><select id="c-ff"><option value="1">Apple / system</option><option value="4">Inter</option><option value="0">Bricolage</option><option value="5">Poppins</option><option value="6">Nunito</option><option value="7">DM Sans</option><option value="8">Space Grotesk</option><option value="10">Rounded</option><option value="11">Trebuchet</option><option value="12">Verdana</option><option value="2">Georgia (serif)</option><option value="9">Lora (serif)</option><option value="13">Palatino (serif)</option><option value="14">Playfair (serif)</option><option value="15">Outfit</option><option value="16">Sora</option><option value="17">Fraunces (serif)</option><option value="3">Mono</option></select></div><div class="f ro"><b>Headings</b><select id="c-hf"><option value="same">Same as app</option><option value="1">Apple / system</option><option value="4">Inter</option><option value="0">Bricolage</option><option value="5">Poppins</option><option value="6">Nunito</option><option value="7">DM Sans</option><option value="8">Space Grotesk</option><option value="10">Rounded</option><option value="11">Trebuchet</option><option value="12">Verdana</option><option value="2">Georgia (serif)</option><option value="9">Lora (serif)</option><option value="13">Palatino (serif)</option><option value="14">Playfair (serif)</option><option value="15">Outfit</option><option value="16">Sora</option><option value="17">Fraunces (serif)</option><option value="3">Mono</option></select></div><div class="mgh">Sizes</div><div class="f ro r"><b><span>App text</span><output id="v-ts"></output></b><input id="c-ts" type="range" min="60" max="150" step="5"></div><div class="f ro r"><b><span>Name size</span><output id="v-fs"></output></b><input id="c-fs" type="range" min="9" max="22"></div><div class="mgh">Icon names</div><div class="f ro"><b>Names shown</b><select id="c-lines"><option value="0">Hidden</option><option value="1">1 line</option><option value="2">2 lines</option><option value="3">3 lines</option></select></div><div class="f ro" data-seg><b>Show website</b><select id="c-host"><option value="0">Hidden</option><option value="1">Shown</option></select></div><div class="f ro" data-seg><b>Name style</b><select id="labelWeight"><option value="regular">Regular</option><option value="medium">Medium</option><option value="bold">Bold</option></select></div><div class="mgh">Colour</div><div class="f ro" data-seg><b>Text colour</b><select id="txtMode"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option><option value="custom">Custom</option></select></div><div class="f ro st"><b>Custom text colour</b><div class="cols3"><label class="cl" style="grid-column:1/-1"><input id="txtColor" type="color" value="#ffffff"><span>Tap to pick any colour</span></label></div></div>
@@ -8844,7 +8876,7 @@ addEventListener("error", (e) => {
 <div class="mgh">Behaviour</div><div class="f ro" data-seg><b>Add button</b><select id="fabPos"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option></select></div><div class="f ro" data-seg><b>Open links in</b><select id="c-open"><option value="new">New tab</option><option value="same">Same tab</option></select></div><div class="f ro" data-seg><b>App opens on</b><select id="c-start"><option value="first">First tab</option><option value="last">Last used</option></select></div>
 </div></div>
  <div class="apanel" data-t="motion" role="tabpanel" hidden><div class="rmb" id="rmBanner" hidden><span>Reduced motion is on, so animations are paused.</span><button type="button" id="rmPlay">Play anyway</button></div><div class="fg">
-<div class="mgh">General</div><div class="f ro r"><b><span>Intensity</span><output id="v-lvl"></output></b><input id="motionLevel" type="range" min="0" max="100"></div><div class="f ro r"><b><span>Speed</span><output id="v-spd"></output></b><input id="motionSpeed" type="range" min="50" max="200" step="5"></div><div class="mgh">Touch</div><div class="f ro"><b>Icon motion</b><select id="motionStyle"><option value="none">None</option><option value="alive">Float and shine</option><option value="bubbly">Bubbles</option><option value="float">Float</option><option value="breathe">Breathe</option><option value="jelly">Jelly</option><option value="drift">Drift</option><option value="orbit">Orbit</option><option value="sway">Sway</option><option value="hop">Hop</option><option value="glow">Glow</option><option value="shimmer">Shimmer</option><option value="pulse">Pulse</option></select></div><div class="f ro"><b>Touch reaction</b><select id="iconReact"><option value="off">None</option><option value="magnet">Magnetic</option><option value="repel">Repel</option><option value="depth">Tilt</option></select></div><div class="mgh">Transitions</div><div class="f ro"><b>Page transition</b><select id="tabSwitch"><option value="none">None</option><optgroup label="Page"><option value="slide">Slide</option><option value="fade">Fade</option><option value="zoom">Zoom</option><option value="flip">Glide</option><option value="blur">Focus</option><option value="curtain">Drop</option><option value="rise">Rise</option><option value="swirl">Swirl</option></optgroup><optgroup label="Icons"><option value="wave">Ripple</option><option value="ic-scatter">Scatter</option><option value="ic-vortex">Vortex</option><option value="ic-drop">Drop bounce</option><option value="ic-swing">Swing</option><option value="ic-flip3d">Flip</option><option value="ic-pop">Pop</option><option value="ic-spring">Spring</option><option value="ic-cascade">Cascade</option><option value="ic-zoom">Grow</option><option value="ic-blur">Soft focus</option><option value="ic-tilt">Tilt</option><option value="ic-soft">Gentle</option></optgroup></select></div><div class="f ro"><b>Tab bar animation</b><select id="tabAnim"><option value="off">None</option><option value="slide">Slide</option><option value="pop">Pop</option><option value="drop">Drop</option><option value="fade">Fade</option></select></div><div class="f ro" data-seg><b>App launch</b><select id="launchAnim"><option value="auto">Auto</option><option value="on">On</option><option value="off">Off</option></select></div><div class="mgh">Accessibility &amp; performance</div><div class="f ro" data-seg><b>Reduced motion</b><select id="motionSystem"><option value="follow">Follow system</option><option value="ignore">Always animate</option></select></div><div class="f ro" data-seg><b>Performance</b><select id="perfMode"><option value="auto">Auto</option><option value="lite">Light</option><option value="full">Full</option></select></div><div class="f"><button type="button" class="btn" id="resetMotion">Reset motion</button></div>
+<div class="mgh">General</div><div class="f ro r"><b><span>Intensity</span><output id="v-lvl"></output></b><input id="motionLevel" type="range" min="0" max="100"></div><div class="f ro r"><b><span>Speed</span><output id="v-spd"></output></b><input id="motionSpeed" type="range" min="50" max="200" step="5"></div><div class="mgh">Touch</div><div class="f ro"><b>Icon motion</b><select id="motionStyle"><option value="none">None</option><option value="alive">Float and shine</option><option value="bubbly">Bubbles</option><option value="float">Float</option><option value="breathe">Breathe</option><option value="jelly">Jelly</option><option value="drift">Drift</option><option value="orbit">Orbit</option><option value="sway">Sway</option><option value="hop">Hop</option><option value="glow">Glow</option><option value="shimmer">Shimmer</option><option value="pulse">Pulse</option></select></div><div class="f ro"><b>Touch reaction</b><select id="iconReact"><option value="off">None</option><option value="magnet">Magnetic</option><option value="repel">Repel</option></select></div><div class="mgh">Transitions</div><div class="f ro"><b>Page transition</b><select id="tabSwitch"><option value="none">None</option><option value="slide">Slide</option><option value="fade">Fade</option><option value="zoom">Zoom</option><option value="rise">Rise</option><option value="blur">Focus</option><option value="ic-cascade">Cascade</option><option value="ic-spring">Spring</option><option value="ic-tilt">Tilt</option><option value="ic-flip3d">Flip</option><option value="ic-scatter">Scatter</option><option value="ic-soft">Gentle</option></select></div><div class="f ro"><b>Tab bar animation</b><select id="tabAnim"><option value="off">None</option><option value="slide">Slide</option><option value="pop">Pop</option><option value="drop">Drop</option><option value="fade">Fade</option></select></div><div class="f ro" data-seg><b>App launch</b><select id="launchAnim"><option value="auto">Auto</option><option value="on">On</option><option value="off">Off</option></select></div><div class="mgh">Accessibility &amp; performance</div><div class="f ro" data-seg><b>Reduced motion</b><select id="motionSystem"><option value="follow">Follow system</option><option value="ignore">Always animate</option></select></div><div class="f ro" data-seg><b>Performance</b><select id="perfMode"><option value="auto">Auto</option><option value="lite">Light</option><option value="full">Full</option></select></div><div class="f"><button type="button" class="btn" id="resetMotion">Reset motion</button></div>
 </div></div>
  <div class="apanel" data-t="data" role="tabpanel" hidden><div class="fg two">
 <div class="f full"><button class="btn p" id="sync" type="button">Sync</button></div>
@@ -9215,6 +9247,7 @@ function theme() {
       L.motion = "none";
     }
     if (L.tsw === "cards") L.tsw = "ic-soft";
+    if (L.tsw && !["none", "slide", "fade", "zoom", "rise", "blur", "ic-cascade", "ic-spring", "ic-tilt", "ic-flip3d", "ic-scatter", "ic-soft"].includes(L.tsw)) L.tsw = /^ic-|^wave$/.test(L.tsw) ? "ic-soft" : "fade";
     if (L.motion === "off") L.motion = "none";
   }
   let ac = L.accent, bg = L.bg, sf = L.surface;
@@ -13188,7 +13221,7 @@ else {
   const main = document.getElementById("main"), sel = document.getElementById("iconReact"), de = document.documentElement, cl = (v, a, b) => Math.max(a, Math.min(b, v));
   const rm = () => matchMedia("(prefers-reduced-motion:reduce)").matches && de.dataset.rm !== "ignore";
   const mode = () => {
-    const m = looks.react || "off";
+    const m = looks.react === "depth" ? "off" : (looks.react || "off");
     return m === "off" || !+looks.level || rm() || document.body.dataset.lite === "1" ? "off" : m;
   };
   const st = /* @__PURE__ */ new WeakMap();
@@ -13528,7 +13561,12 @@ else {
     const t = row.querySelector(".t,.wt");
     e.preventDefault();
     e.stopImmediatePropagation();
-    launch(ic, a.href, row.dataset.id, books, t ? t.textContent : "");
+    try {
+      launch(ic, a.href, row.dataset.id, document.body.dataset.app === "books", t ? t.textContent : "");
+    } catch (err) {
+      ret();
+      go(a.href);
+    }
   }, true);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden && L) ret();
@@ -13832,12 +13870,12 @@ setTimeout(() => {
   const DARKBG = /* @__PURE__ */ new Set(["midnight", "starsbg", "sc-mountains", "sc-lake", "sc-galaxy", "sc-aurora"]);
   const AMB = [["off", "minimal", "elegant", "calm"], ["fireflies", "nature", "calm", "dark", "dreamy"], ["stars", "cosmic", "dark", "elegant"], ["bubbles", "playful", "cool", "soft"], ["net", "tech", "dark", "vivid"], ["orbs", "soft", "vivid", "cosmic", "dreamy"], ["waves", "calm", "cool"], ["aurora", "cosmic", "nature", "dark", "dreamy"]];
   const MO = [["none", "minimal", "elegant"], ["alive", "soft", "vivid", "warm"], ["bubbly", "playful", "cool"], ["float", "calm", "soft", "nature"], ["breathe", "calm", "soft"], ["jelly", "playful"], ["drift", "calm", "cosmic", "dreamy"], ["orbit", "cosmic", "tech"], ["sway", "nature", "calm"], ["hop", "playful", "retro"], ["glow", "elegant", "dark", "vivid", "dreamy"], ["shimmer", "elegant", "vivid", "cosmic", "dreamy"], ["pulse", "tech", "retro", "vivid"]];
-  const RING = [["soft", "minimal", "calm", "elegant"], ["none", "minimal"], ["accent", "calm", "tech"], ["double", "elegant", "retro"], ["gradient", "soft", "vivid", "dreamy"], ["stitch", "nature", "warm", "playful"], ["halo", "soft", "calm", "dreamy"], ["glow", "dark", "cosmic", "vivid"], ["neon", "dark", "tech", "retro", "vivid"], ["pulse", "tech", "playful", "cool"], ["lifted", "warm", "soft", "elegant"], ["spin", "cosmic", "tech", "dark"], ["bevel", "retro", "playful", "warm"]];
+  const RING = [["soft", "minimal", "calm", "elegant"], ["none", "minimal"], ["accent", "calm", "tech"], ["stitch", "nature", "warm", "playful"], ["halo", "soft", "calm", "dreamy"], ["glow", "dark", "cosmic", "vivid"], ["neon", "dark", "tech", "retro", "vivid"], ["pulse", "tech", "playful", "cool"], ["lifted", "warm", "soft", "elegant"], ["spin", "cosmic", "tech", "dark"], ["bevel", "retro", "playful", "warm"], ["hair", "minimal", "calm", "elegant", "tech"], ["hairlift", "soft", "elegant", "warm", "dreamy"], ["inbevel", "retro", "playful", "warm"], ["raisedline", "playful", "retro", "vivid"], ["deepbevel", "elegant", "warm", "playful"], ["emboss", "soft", "minimal", "calm"], ["thinbase", "tech", "cool", "playful"], ["pressed", "retro", "minimal", "tech"]];
   const TONE = [["vivid", "vivid", "playful", "warm", "retro"], ["soft", "calm", "soft", "nature", "elegant"], ["pastel", "playful", "soft", "dreamy"], ["mono", "minimal", "elegant", "dark"], ["accent", "elegant", "tech", "cool", "minimal"], ["glass", "dreamy", "cool", "tech", "dark"]];
   const SHAPE = [["rounded", "calm", "soft", "minimal", "elegant"], ["circle", "playful", "dreamy", "soft", "cool"], ["squircle", "tech", "elegant", "vivid", "dreamy"], ["square", "retro", "minimal", "tech"]];
-  const TSW = [["slide", "calm", "minimal"], ["fade", "calm", "elegant", "minimal", "soft"], ["zoom", "tech", "vivid"], ["flip", "soft", "calm"], ["blur", "dreamy", "cosmic", "elegant"], ["curtain", "dramatic", "elegant"], ["rise", "warm", "soft", "elegant"], ["swirl", "playful", "dreamy"], ["wave", "cool", "calm", "playful", "soft"], ["ic-scatter", "playful", "vivid", "cosmic"], ["ic-vortex", "cosmic", "dramatic", "vivid"], ["ic-drop", "playful", "retro"], ["ic-swing", "retro", "playful", "warm"], ["ic-flip3d", "tech", "retro", "vivid"], ["ic-pop", "playful", "vivid"], ["ic-spring", "playful", "warm", "soft"], ["ic-cascade", "elegant", "calm", "soft"], ["ic-zoom", "tech", "vivid"], ["ic-blur", "dreamy", "soft", "elegant"], ["ic-tilt", "playful", "warm"], ["ic-soft", "calm", "soft", "minimal", "nature"]];
+  const TSW = [["slide", "calm", "minimal"], ["fade", "calm", "elegant", "minimal", "soft"], ["zoom", "tech", "vivid", "cosmic", "dramatic"], ["blur", "dreamy", "cosmic", "elegant"], ["rise", "warm", "soft", "elegant", "retro"], ["ic-tilt", "playful", "warm"], ["ic-flip3d", "tech", "retro", "vivid"], ["ic-scatter", "playful", "vivid", "cosmic"], ["ic-spring", "playful", "warm", "soft", "retro"], ["ic-cascade", "elegant", "calm", "soft", "cool"], ["ic-soft", "calm", "soft", "minimal", "nature", "dreamy"]];
   const TAB = [["slide", "calm", "minimal", "soft"], ["pop", "playful", "vivid", "retro"], ["drop", "dramatic", "tech", "playful"], ["fade", "elegant", "dreamy", "minimal"]];
-  const RE = [["magnet", "playful", "calm", "soft", "vivid"], ["repel", "retro", "tech", "playful"], ["depth", "elegant", "cosmic", "dreamy", "cool"], ["off", "minimal"]];
+  const RE = [["magnet", "playful", "calm", "soft", "vivid", "elegant", "cosmic", "dreamy", "cool"], ["repel", "retro", "tech", "playful"], ["off", "minimal"]];
   const FF = [[6, "soft", "playful", "calm"], [9, "elegant", "nature", "calm"], [7, "calm", "minimal", "cool", "tech"], [0, "playful", "vivid", "warm"], [5, "playful", "vivid", "warm"], [8, "tech", "retro", "dark", "cosmic"], [4, "minimal", "tech"], [10, "soft", "playful", "dreamy"], [14, "elegant", "warm", "dramatic"], [15, "minimal", "cool", "soft"], [16, "tech", "cosmic", "vivid", "dreamy"], [17, "elegant", "warm", "playful", "dreamy"], [2, "elegant"], [3, "tech", "retro"]];
   const okh = (l, c, h) => {
     const r = h * Math.PI / 180;
@@ -13858,16 +13896,16 @@ setTimeout(() => {
     { n: "Neon Nights", t: ["vivid", "tech", "dark", "retro"], h: [[310, 350], [195, 215]], c: [0.17, 0.23], d: 0.92, lv: [60, 85], sch: ["split", "triad", "comp"], bt: 0.5, loud: 5, f: { ring: ["neon", "glow", "spin"], ictone: ["glass", "vivid"], depth: "glow" } },
     { n: "Cosmic", t: ["cosmic", "dark", "elegant", "dreamy"], h: [[270, 305]], c: [0.12, 0.19], d: 0.9, lv: [55, 80], loud: 4, f: { amb: ["stars", "aurora", "orbs"], ring: ["glow", "halo"] } },
     { n: "Sunset", t: ["warm", "vivid", "soft", "dramatic"], h: [[25, 60], [340, 360]], c: [0.13, 0.19], d: 0.2, lv: [55, 80], sch: ["analog", "split"] },
-    { n: "Kawaii", t: ["playful", "soft", "vivid"], h: [[335, 360], [185, 200]], c: [0.1, 0.15], d: 0.08, lv: [60, 85], f: { shape: ["circle", "rounded"], ictone: "pastel", ring: ["gradient"], motion: ["jelly", "bubbly", "hop"] } },
-    { n: "Solarpunk", t: ["nature", "calm", "vivid"], h: [[125, 155]], c: [0.1, 0.16], d: 0.3, lv: [45, 65], sch: ["analog", "split"], f: { ring: ["stitch", "soft", "gradient"], amb: ["fireflies", "off"] } },
-    { n: "Noir Luxe", t: ["elegant", "minimal", "warm", "dramatic"], h: [[55, 85], [350, 15]], c: [0.07, 0.12], d: 0.88, lv: [40, 60], bold: 1, f: { ring: ["double"], motion: ["none", "glow", "shimmer"], ictone: ["mono", "soft"], shape: ["rounded", "squircle"], ff: [14, 9, 2, 17], amb: ["off", "stars"] } },
+    { n: "Kawaii", t: ["playful", "soft", "vivid"], h: [[335, 360], [185, 200]], c: [0.1, 0.15], d: 0.08, lv: [60, 85], f: { shape: ["circle", "rounded"], ictone: "pastel", ring: ["halo", "hairlift"], motion: ["jelly", "bubbly", "hop"] } },
+    { n: "Solarpunk", t: ["nature", "calm", "vivid"], h: [[125, 155]], c: [0.1, 0.16], d: 0.3, lv: [45, 65], sch: ["analog", "split"], f: { ring: ["stitch", "soft", "hairlift"], amb: ["fireflies", "off"] } },
+    { n: "Noir Luxe", t: ["elegant", "minimal", "warm", "dramatic"], h: [[55, 85], [350, 15]], c: [0.07, 0.12], d: 0.88, lv: [40, 60], bold: 1, f: { ring: ["hair", "raisedline"], motion: ["none", "glow", "shimmer"], ictone: ["mono", "soft"], shape: ["rounded", "squircle"], ff: [14, 9, 2, 17], amb: ["off", "stars"] } },
     { n: "Zen", t: ["minimal", "calm", "elegant"], h: [[150, 175], [230, 250]], c: [0.012, 0.04], d: 0.3, lv: [30, 55], loud: 1, f: { ring: ["none", "soft"], motion: "none", depth: ["flat", "soft"], amb: "off", bgfx: ["plain", "grain", "linen"], tsw: ["fade", "ic-soft"] } },
     { n: "Retro Arcade", t: ["retro", "vivid", "playful", "tech"], h: [[320, 345], [190, 205], [85, 100]], c: [0.16, 0.22], d: 0.6, lv: [65, 85], sch: ["triad", "split"], bold: 1, loud: 5, f: { shape: ["square", "squircle"], ring: ["bevel", "neon"], ff: [8, 3, 5] } },
     { n: "Dreamcore", t: ["dreamy", "soft", "playful", "cosmic"], h: [[290, 340]], c: [0.08, 0.14], d: 0.3, lv: [50, 75], f: { bgfx: ["x-clouds", "grainient", "bokeh", "x-lava", "aurora"], ring: ["halo"], ictone: ["glass", "pastel"] } },
     { n: "Rain", t: ["calm", "dark", "soft", "cool"], h: [[225, 250]], c: [0.025, 0.06], d: 0.6, lv: [40, 60], f: { bgfx: ["x-rain", "x-ripple", "grain"], motion: ["none", "float", "breathe"], ring: ["soft", "none"] } },
-    { n: "Dark Academia", t: ["elegant", "warm", "dramatic", "calm"], h: [[50, 78]], c: [0.04, 0.08], d: 0.92, lv: [40, 55], sch: ["mono", "analog"], bold: 1, f: { ring: ["double"], ictone: "soft", shape: ["rounded", "square"], bgfx: ["linen", "grain", "x-marble", "x-tile"], motion: "none", amb: "off", ff: [2, 14, 9], hdr: "solid" } },
+    { n: "Dark Academia", t: ["elegant", "warm", "dramatic", "calm"], h: [[50, 78]], c: [0.04, 0.08], d: 0.92, lv: [40, 55], sch: ["mono", "analog"], bold: 1, f: { ring: ["hair", "raisedline"], ictone: "soft", shape: ["rounded", "square"], bgfx: ["linen", "grain", "x-marble", "x-tile"], motion: "none", amb: "off", ff: [2, 14, 9], hdr: "solid" } },
     { n: "Brutalist", t: ["minimal", "tech", "retro"], h: [[20, 35], [100, 110], [255, 265]], c: [0.17, 0.23], d: 0.3, lv: [30, 50], sch: ["comp", "mono"], bt: 0.3, loud: 1, f: { shape: "square", depth: "flat", ring: ["none", "accent"], ictone: ["mono", "vivid"], hdr: "solid", lst: "plain", motion: "none", bgfx: ["plain", "x-checker", "x-graph"], amb: "off", ff: [3, 4, 8], tabs: "underline", tsw: ["none", "zoom"] } },
-    { n: "Vaporwave", t: ["retro", "vivid", "dreamy", "cool"], h: [[330, 350], [195, 215]], c: [0.13, 0.19], d: 0.7, lv: [60, 85], sch: ["split", "comp"], loud: 4, f: { bgfx: ["x-synth", "x-sunburst", "x-prismglass"], ring: ["gradient", "neon"], ictone: ["glass", "pastel"], motion: ["float", "shimmer", "glow"] } },
+    { n: "Vaporwave", t: ["retro", "vivid", "dreamy", "cool"], h: [[330, 350], [195, 215]], c: [0.13, 0.19], d: 0.7, lv: [60, 85], sch: ["split", "comp"], loud: 4, f: { bgfx: ["x-synth", "x-sunburst", "x-prismglass"], ring: ["hairlift", "neon"], ictone: ["glass", "pastel"], motion: ["float", "shimmer", "glow"] } },
     { n: "Glasshouse", t: ["cool", "soft", "tech", "dreamy"], h: [[200, 260]], c: [0.08, 0.14], d: 0.4, lv: [45, 70], f: { ictone: "glass", ring: ["halo", "none"], bgfx: ["x-lagoon", "x-nebula", "bokeh", "grainient"], hdr: "blur", depth: "soft" } },
     { n: "Autumn Cafe", t: ["warm", "soft", "elegant", "nature"], h: [[38, 62]], c: [0.09, 0.14], d: 0.25, lv: [45, 65], sch: ["mono", "analog"], f: { bgfx: ["x-tile", "x-terrazzo", "linen", "grain", "x-gingham"], ring: ["stitch", "soft"], motion: ["none", "sway", "float"] } },
     { n: "Terminal", t: ["tech", "dark", "minimal"], h: [[140, 155]], c: [0.14, 0.2], d: 0.98, lv: [50, 70], sch: ["mono"], f: { ff: [3, 8, 4], bgfx: ["x-graph", "x-moire", "plain"], ring: ["neon", "none"], shape: ["square", "rounded"], amb: ["net", "off"], ictone: "mono" } }
@@ -13935,6 +13973,7 @@ setTimeout(() => {
     L.pin = q("pin", ["badge", "badge", "ring"]);
     if (L.motion === "bubbly" && L.amb === "bubbles") L.amb = "off";
     if (L.ring === "neon" && L.ictone === "glass") L.ictone = "vivid";
+    if (C.theme === "dark" && L.ring === "emboss") L.ring = "deepbevel";
     C.ff = pk("ff", FF);
     C.hf = F.hf !== void 0 ? pk("hf", FF) : Math.random() < 0.5 ? "same" : pk("ff", FF);
     L.lw = F.lw || (m.bold ? "bold" : P(["medium", "medium", "bold", "regular"]));
