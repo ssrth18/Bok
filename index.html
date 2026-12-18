@@ -5779,56 +5779,12 @@ body.quiet .col {
     scale: calc(1 - .08*var(--mk,1));
   }
 }
-@keyframes tZoom {
-  from {
-    opacity: 0;
-    scale: calc(1 - .3*var(--mk,1));
-  }
-}
-@keyframes tFocus {
-  from {
-    opacity: 0;
-    scale: calc(1 + .12*var(--mk,1));
-  }
-}
 @keyframes tTilt {
   from {
     opacity: 0;
     rotate: calc(-12deg*var(--mk,1));
     translate: 0 12px;
     scale: .88;
-  }
-}
-@keyframes tDrop {
-  0% {
-    opacity: 0;
-    translate: 0 calc(-70px*var(--mk,1));
-  }
-  55% {
-    opacity: 1;
-    translate: 0 7px;
-  }
-  78% {
-    translate: 0 -3px;
-  }
-  100% {
-    opacity: 1;
-    translate: 0 0;
-  }
-}
-@keyframes tSwing {
-  from {
-    opacity: 0;
-    rotate: calc(-16deg*var(--mk,1));
-    translate: 0 -12px;
-  }
-  60% {
-    rotate: 3deg;
-  }
-  to {
-    opacity: 1;
-    rotate: 0deg;
-    translate: 0 0;
   }
 }
 @keyframes tFlip {
@@ -5841,22 +5797,6 @@ body.quiet .col {
     opacity: 1;
     rotate: 0 1 0 0deg;
     scale: 1;
-  }
-}
-@keyframes tPop {
-  0% {
-    opacity: 0;
-    scale: .3;
-    rotate: -25deg;
-  }
-  65% {
-    opacity: 1;
-    scale: 1.12;
-    rotate: 4deg;
-  }
-  100% {
-    scale: 1;
-    rotate: 0deg;
   }
 }
 @keyframes tScatter {
@@ -5878,40 +5818,6 @@ body.quiet .col {
     scale: 1;
   }
 }
-@keyframes tVortex {
-  0% {
-    opacity: 0;
-    rotate: calc(-420deg*var(--mk,1));
-    translate: calc(var(--cx,0)*-1px) calc(var(--cy,0)*-1px);
-    scale: .1;
-  }
-  70% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 1;
-    rotate: 0deg;
-    translate: 0 0;
-    scale: 1;
-  }
-}
-@keyframes tWave {
-  0% {
-    opacity: 0;
-    translate: 0 calc(26px*var(--mk,1));
-    scale: .15;
-  }
-  60% {
-    opacity: 1;
-    translate: 0 -6px;
-    scale: 1.16;
-  }
-  100% {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
-  }
-}
 @keyframes wEnter {
   from {
     opacity: 0;
@@ -5923,7 +5829,7 @@ main.intro :is(.ic, .col, .pin) {
   animation-delay: calc(min(var(--i,0), 18)*18ms*var(--esp,1));
 }
 main.intro .wrow,
-body:is([data-tsw^=ic-], [data-tsw=wave]) main.sw .wrow {
+body:is([data-tsw^=ic-]) main.sw .wrow {
   animation: wEnter calc(.45s*var(--esp,1)) ease-out backwards;
   animation-delay: calc(min(var(--i,0), 14)*35ms*var(--esp,1));
 }
@@ -5939,46 +5845,17 @@ body[data-tsw=ic-cascade] :is(main.intro, main.sw) :is(.ic, .col, .pin) {
   animation: tEnter calc(0.38s*var(--esp,1)) cubic-bezier(.22, 1, .36, 1) backwards;
   animation-delay: calc(min(var(--i,0), 16)*32ms*var(--esp,1));
 }
-body[data-tsw=ic-zoom] :is(main.intro, main.sw) :is(.ic, .col, .pin) {
-  animation: tZoom calc(0.5s*var(--esp,1)) cubic-bezier(.34, 1.3, .64, 1) backwards;
-  animation-delay: calc(min(var(--i,0), 24)*20ms*var(--esp,1));
-}
-body[data-tsw=ic-blur] :is(main.intro, main.sw) :is(.ic, .col, .pin) {
-  animation: tFocus calc(0.6s*var(--esp,1)) ease-out backwards;
-  animation-delay: calc(min(var(--i,0), 24)*20ms*var(--esp,1));
-}
 body[data-tsw=ic-tilt] :is(main.intro, main.sw) :is(.ic, .col, .pin) {
   animation: tTilt calc(0.4s*var(--esp,1)) cubic-bezier(.22, 1, .36, 1) backwards;
   animation-delay: calc(min(var(--i,0), 14)*18ms*var(--esp,1));
-}
-body[data-tsw=ic-drop] :is(main.intro, main.sw) :is(.ic, .col, .pin) {
-  animation: tDrop calc(0.85s*var(--esp,1)) cubic-bezier(.3, .7, .4, 1) backwards;
-  animation-delay: calc(min(var(--i,0), 24)*30ms*var(--esp,1));
-}
-body[data-tsw=ic-swing] :is(main.intro, main.sw) :is(.ic, .col, .pin) {
-  animation: tSwing calc(0.7s*var(--esp,1)) cubic-bezier(.3, 1.2, .5, 1) backwards;
-  animation-delay: calc(min(var(--i,0), 24)*30ms*var(--esp,1));
-  transform-origin: 50% 0;
 }
 body[data-tsw=ic-flip3d] :is(main.intro, main.sw) :is(.ic, .col, .pin) {
   animation: tFlip calc(0.45s*var(--esp,1)) cubic-bezier(.2, .9, .3, 1) backwards;
   animation-delay: calc(min(var(--i,0), 14)*20ms*var(--esp,1));
 }
-body[data-tsw=ic-pop] :is(main.intro, main.sw) :is(.ic, .col, .pin) {
-  animation: tPop calc(0.65s*var(--esp,1)) cubic-bezier(.34, 1.4, .64, 1) backwards;
-  animation-delay: calc(min(var(--i,0), 24)*30ms*var(--esp,1));
-}
 body[data-tsw=ic-scatter] :is(main.intro, main.sw) :is(.ic, .col, .pin) {
   animation: tScatter calc(0.8s*var(--esp,1)) cubic-bezier(.2, .9, .25, 1.05) backwards;
   animation-delay: calc(min(var(--i,0), 18)*20ms*var(--esp,1));
-}
-body[data-tsw=ic-vortex] :is(main.intro, main.sw) :is(.ic, .col, .pin) {
-  animation: tVortex calc(1.15s*var(--esp,1)) cubic-bezier(.2, .8, .2, 1) backwards;
-  animation-delay: calc(var(--wd,0)*.5ms*var(--esp,1));
-}
-body[data-tsw=wave] main.sw :is(.ic, .col, .pin) {
-  animation: tWave calc(1s*var(--esp,1)) cubic-bezier(.22, 1.1, .4, 1) backwards;
-  animation-delay: calc(var(--wd,0)*1ms*var(--esp,1));
 }
 @keyframes pSlide {
   from {
@@ -5998,23 +5875,10 @@ body[data-tsw=wave] main.sw :is(.ic, .col, .pin) {
     scale: .92;
   }
 }
-@keyframes pGlide {
-  from {
-    opacity: 0;
-    translate: calc(30px*var(--sd,1)) 0;
-    scale: .97;
-  }
-}
 @keyframes pFocus {
   from {
     opacity: 0;
     scale: 1.04;
-  }
-}
-@keyframes pDrop {
-  from {
-    opacity: 0;
-    translate: 0 -30px;
   }
 }
 @keyframes pRise {
@@ -6034,14 +5898,6 @@ body[data-tsw=wave] main.sw :is(.ic, .col, .pin) {
     scale: 1;
   }
 }
-@keyframes pSwirl {
-  from {
-    opacity: 0;
-    translate: calc(34px*var(--sd,1)) 0;
-    rotate: calc(4deg*var(--sd,1));
-    scale: .92;
-  }
-}
 main.sw {
   animation-duration: calc(.32s*var(--esp,1));
   animation-timing-function: cubic-bezier(.22, 1, .36, 1);
@@ -6056,22 +5912,13 @@ body[data-tsw=fade] main.sw {
 body[data-tsw=zoom] main.sw {
   animation-name: pZoom;
 }
-body[data-tsw=flip] main.sw {
-  animation-name: pGlide;
-}
 body[data-tsw=blur] main.sw {
   animation-name: pFocus;
-}
-body[data-tsw=curtain] main.sw {
-  animation-name: pDrop;
 }
 body[data-tsw=rise] main.sw {
   animation-name: pRise;
 }
-body[data-tsw=swirl] main.sw {
-  animation-name: pSwirl;
-}
-body:is([data-tsw=none], [data-tsw^=ic-], [data-tsw=wave]) main.sw {
+body:is([data-tsw=none], [data-tsw^=ic-]) main.sw {
   animation: none;
 }
 html.vt main.sw {
@@ -8778,6 +8625,13 @@ body[data-tabs=underline] #tags .chip:not(.wv)::after {
   min-width: var(--ph) !important;
   padding: 0 !important;
 }
+#sdlg .fg.two > .mgh {
+  grid-column: 1 / -1;
+}
+#storL.on, #storC.on {
+  background: #22a559 !important;
+  color: #fff !important;
+}
 </style>
 
 <link rel="manifest" href="manifest-bookmarks.webmanifest">
@@ -8879,11 +8733,15 @@ addEventListener("error", (e) => {
 <div class="mgh">General</div><div class="f ro r"><b><span>Intensity</span><output id="v-lvl"></output></b><input id="motionLevel" type="range" min="0" max="100"></div><div class="f ro r"><b><span>Speed</span><output id="v-spd"></output></b><input id="motionSpeed" type="range" min="50" max="200" step="5"></div><div class="mgh">Touch</div><div class="f ro"><b>Icon motion</b><select id="motionStyle"><option value="none">None</option><option value="alive">Float and shine</option><option value="bubbly">Bubbles</option><option value="float">Float</option><option value="breathe">Breathe</option><option value="jelly">Jelly</option><option value="drift">Drift</option><option value="orbit">Orbit</option><option value="sway">Sway</option><option value="hop">Hop</option><option value="glow">Glow</option><option value="shimmer">Shimmer</option><option value="pulse">Pulse</option></select></div><div class="f ro"><b>Touch reaction</b><select id="iconReact"><option value="off">None</option><option value="magnet">Magnetic</option><option value="repel">Repel</option></select></div><div class="mgh">Transitions</div><div class="f ro"><b>Page transition</b><select id="tabSwitch"><option value="none">None</option><option value="slide">Slide</option><option value="fade">Fade</option><option value="zoom">Zoom</option><option value="rise">Rise</option><option value="blur">Focus</option><option value="ic-cascade">Cascade</option><option value="ic-spring">Spring</option><option value="ic-tilt">Tilt</option><option value="ic-flip3d">Flip</option><option value="ic-scatter">Scatter</option><option value="ic-soft">Gentle</option></select></div><div class="f ro"><b>Tab bar animation</b><select id="tabAnim"><option value="off">None</option><option value="slide">Slide</option><option value="pop">Pop</option><option value="drop">Drop</option><option value="fade">Fade</option></select></div><div class="f ro" data-seg><b>App launch</b><select id="launchAnim"><option value="auto">Auto</option><option value="on">On</option><option value="off">Off</option></select></div><div class="mgh">Accessibility &amp; performance</div><div class="f ro" data-seg><b>Reduced motion</b><select id="motionSystem"><option value="follow">Follow system</option><option value="ignore">Always animate</option></select></div><div class="f ro" data-seg><b>Performance</b><select id="perfMode"><option value="auto">Auto</option><option value="lite">Light</option><option value="full">Full</option></select></div><div class="f"><button type="button" class="btn" id="resetMotion">Reset motion</button></div>
 </div></div>
  <div class="apanel" data-t="data" role="tabpanel" hidden><div class="fg two">
-<div class="f full"><button class="btn p" id="sync" type="button">Sync</button></div>
-<div class="f"><button class="btn" id="conn" type="button">Database</button></div>
+<div class="mgh">Storage</div>
+<div class="f"><button class="btn" id="storL" type="button">This device</button></div>
+<div class="f"><button class="btn" id="storC" type="button">Cloud</button></div>
+<div class="f cld"><button class="btn p" id="sync" type="button">Sync</button></div>
+<div class="f cld"><button class="btn" id="conn" type="button">Database</button></div>
+<div class="mgh">Backup</div>
 <div class="f"><button class="btn" id="imp" type="button">Import</button></div>
 <div class="f"><button class="btn" id="exp" type="button">Export</button></div>
-<div class="f"><button class="btn" id="resetAppearance" type="button">Reset appearance</button></div>
+<div class="f full"><button class="btn" id="resetAppearance" type="button">Reset appearance</button></div>
 <p class="tip full">Version 2.4 · build L</p></div></div>
 
  <input type="file" id="file" accept=".json,.html,.htm,application/json,text/html" hidden>
@@ -8924,7 +8782,10 @@ addEventListener("error", (e) => {
 
 <script>
 /* js/02-core.js */
-const C = { url: localStorage.lp_url || "YOUR_SUPABASE_URL", key: localStorage.lp_key || "YOUR_SUPABASE_PUBLISHABLE_KEY" };
+try {
+  if (localStorage.lp_local == null && !localStorage.lp_url && !localStorage.lp_session && "YOUR_SUPABASE_URL".startsWith("YOUR_")) localStorage.lp_local = "1";
+} catch {}
+const C = { url: localStorage.lp_local === "1" ? "local://device" : localStorage.lp_url || "YOUR_SUPABASE_URL", key: localStorage.lp_key || "YOUR_SUPABASE_PUBLISHABLE_KEY" };
 "use strict";
 const SQL = `-- Little Space: full setup. Safe to run more than once.
 create table if not exists public.lp_bookmarks (
@@ -9004,6 +8865,7 @@ const lum = (h) => {
 };
 const CK = "lp_cache_bookmarks";
 let loadErr = "", S = (() => {
+  if (localStorage.lp_local === "1") return { access_token: "local", refresh_token: "", expires_at: 9e12 };
   try {
     return JSON.parse(ls.lp_session || "null");
   } catch {
@@ -9087,6 +8949,7 @@ const keep = (d) => {
   ls.lp_session = JSON.stringify(S);
 };
 async function ensure() {
+  if (ls.lp_local === "1") return;
   try {
     const t = JSON.parse(ls.lp_session || "null");
     if (t && (!S || t.expires_at > S.expires_at)) S = t;
@@ -9103,7 +8966,79 @@ async function ensure() {
   }
   throw Error("Please sign in again (Settings, then Sync across devices).");
 }
+const LDB = {
+  get(k, d) {
+    try {
+      return JSON.parse(ls[k] || "null") ?? d;
+    } catch {
+      return d;
+    }
+  },
+  set(k, v) {
+    try {
+      ls[k] = JSON.stringify(v);
+    } catch {
+      throw Error("This device's storage is full. Remove some custom icons or export a backup.");
+    }
+  }
+};
+async function localDb(path, o) {
+  const m = o.m || "GET", [tbl, qs = ""] = path.split("?"), q = new URLSearchParams(qs), p = o.p || "", ret = !/return=minimal/.test(p);
+  if (tbl === "rpc/lp_reorder") {
+    const ids = o.b.ids, rows = LDB.get("lp_ldb_b", []);
+    rows.forEach((r) => {
+      const i = ids.indexOf(r.id);
+      if (i >= 0) r.position = i;
+    });
+    LDB.set("lp_ldb_b", rows);
+    return null;
+  }
+  if (tbl === "lp_settings") {
+    if (m === "GET") {
+      const d = LDB.get("lp_ldb_s", null);
+      return d ? [{ data: d }] : [];
+    }
+    LDB.set("lp_ldb_s", o.b.data);
+    return null;
+  }
+  if (tbl !== "lp_bookmarks") throw Error("Not available on this device");
+  let rows = LDB.get("lp_ldb_b", []);
+  const idq = q.get("id") || "", hit = (r) => idq.startsWith("eq.") ? r.id === idq.slice(3) : idq.startsWith("in.(") ? idq.slice(4, -1).split(",").includes(r.id) : true, now = new Date().toISOString();
+  if (m === "GET") return rows.slice().sort((a, b) => (b.created_at || "") > (a.created_at || "") ? 1 : -1);
+  if (m === "PATCH") {
+    const out = [];
+    rows = rows.map((r) => {
+      if (!hit(r)) return r;
+      const n = { ...r, ...o.b };
+      out.push(n);
+      return n;
+    });
+    LDB.set("lp_ldb_b", rows);
+    return ret ? out : null;
+  }
+  if (m === "DELETE") {
+    LDB.set("lp_ldb_b", rows.filter((r) => !hit(r)));
+    return null;
+  }
+  const list = Array.isArray(o.b) ? o.b : [o.b], out = [], conflict = q.get("on_conflict");
+  for (const x of list) {
+    const i = rows.findIndex((r) => r.url === x.url);
+    if (i >= 0) {
+      if (!conflict) throw Error('duplicate key value violates unique constraint "lp_bookmarks_user_url"');
+      if (/ignore-duplicates/.test(p)) continue;
+      rows[i] = { ...rows[i], ...x, updated_at: now };
+      out.push(rows[i]);
+      continue;
+    }
+    const n = { id: crypto.randomUUID ? crypto.randomUUID() : "l" + Date.now().toString(36) + Math.random().toString(36).slice(2, 10), tags: [], pinned: false, icon_url: null, emoji: null, position: 0, open_count: 0, last_opened_at: null, created_at: now, updated_at: now, ...x };
+    rows.push(n);
+    out.push(n);
+  }
+  LDB.set("lp_ldb_b", rows);
+  return ret ? out : null;
+}
 async function db(path, o = {}) {
+  if (ls.lp_local === "1") return localDb(path, o);
   await ensure();
   const r = await fetch(`${C.url}/rest/v1/${path}`, { method: o.m || "GET", headers: { apikey: C.key, Authorization: "Bearer " + S.access_token, "Content-Type": "application/json", Prefer: o.p || "return=representation" }, body: o.b === void 0 ? void 0 : JSON.stringify(o.b) });
   const t = await r.text();
@@ -9442,7 +9377,7 @@ function draw() {
   const m = $("#main");
   m.className = (cfg.view === "list" ? "list " : "") + (canDrag() ? "manual" : "") + (sel ? " selecting" : "");
   if (C.url.startsWith("YOUR_")) {
-    m.innerHTML = '<div class="empty"><h3>Connect your database</h3>Add your Supabase project URL and key to start saving bookmarks.<br><button class="cta" data-setup>Set up</button></div>';
+    m.innerHTML = '<div class="empty"><h3>Connect your database</h3>Add your Supabase project URL and key to start saving bookmarks.<br><button class="cta" data-setup>Set up</button> <button class="cta" data-local>Use this device</button></div>';
     return;
   }
   if (!loaded && !B.length) {
@@ -13218,14 +13153,14 @@ else {
 <script>
 /* js/06-icon-react.js */
 (() => {
-  const main = document.getElementById("main"), sel = document.getElementById("iconReact"), de = document.documentElement, cl = (v, a, b) => Math.max(a, Math.min(b, v));
+  const main = document.getElementById("main"), sel = document.getElementById("iconReact"), de = document.documentElement;
   const rm = () => matchMedia("(prefers-reduced-motion:reduce)").matches && de.dataset.rm !== "ignore";
   const mode = () => {
     const m = looks.react === "depth" ? "off" : (looks.react || "off");
     return m === "off" || !+looks.level || rm() || document.body.dataset.lite === "1" ? "off" : m;
   };
   const st = /* @__PURE__ */ new WeakMap();
-  let ptr = null, running = false, last = 0, lastEv = 0, gx = 0, gy = 0;
+  let ptr = null, running = false, last = 0, lastEv = 0;
   function kick() {
     lastEv = performance.now();
     if (!running) {
@@ -13253,11 +13188,7 @@ else {
       let tx = 0, ty = 0, ts = 1;
       const g = G[i];
       if (g) {
-        if (m === "depth") {
-          tx = gx * 12 * s.z * amp;
-          ty = gy * 12 * s.z * amp;
-          ts = 1 + 0.02 * s.z;
-        } else if (ptr) {
+        if (ptr) {
           const dx = ptr.x - g[0], dy = ptr.y - g[1], d = Math.hypot(dx, dy);
           if (d < Rr) {
             const f = Math.pow(1 - d / Rr, 2), u = d > 1 ? 1 / d : 0;
@@ -13293,10 +13224,6 @@ else {
   const on = () => mode() !== "off";
   addEventListener("pointermove", (e) => {
     ptr = { x: e.clientX, y: e.clientY };
-    if (mode() === "depth" && e.pointerType === "mouse") {
-      gx = cl((e.clientX / innerWidth - 0.5) * 2, -1, 1);
-      gy = cl((e.clientY / innerHeight - 0.5) * 2, -1, 1);
-    }
     if (on()) kick();
   }, { passive: true });
   addEventListener("touchstart", (e) => {
@@ -13320,15 +13247,7 @@ else {
   addEventListener("touchend", rel);
   addEventListener("touchcancel", rel);
   document.addEventListener("mouseleave", rel);
-  addEventListener("deviceorientation", (e) => {
-    if (mode() !== "depth" || e.gamma == null) return;
-    gx = cl(e.gamma / 28, -1, 1);
-    gy = cl(((e.beta || 0) - 40) / 28, -1, 1);
-    kick();
-  });
   sel.addEventListener("change", () => {
-    if (sel.value === "depth" && typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") DeviceOrientationEvent.requestPermission().catch(() => {
-    });
     kick();
   });
 })();
@@ -13687,8 +13606,6 @@ else {
     looks[LK[id]] = v;
     theme();
     if (save) saveLooks();
-    if (id === "iconReact" && v === "depth" && typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") DeviceOrientationEvent.requestPermission().catch(() => {
-    });
     const c = CFG[id];
     if (c.rp) setTimeout(c.rp, 30);
   }
@@ -14963,6 +14880,50 @@ document.getElementById("txtColor").addEventListener("input", () => {
     fade();
   };
   lpHL(document.body.dataset.hl || looks.hl);
+})();
+</script>
+<script>
+(() => {
+  const bl = document.getElementById("storL"), bc = document.getElementById("storC"), cs = document.querySelectorAll("#sdlg .cld");
+  const show = (local) => {
+    bl.classList.toggle("on", local);
+    bc.classList.toggle("on", !local);
+    cs.forEach((e) => e.style.display = local ? "none" : "");
+  };
+  const swap = async (on) => {
+    if (on) {
+      if (!ls.lp_ldb_b) {
+        ls.lp_ldb_b = JSON.stringify(B);
+        ls.lp_ldb_s = JSON.stringify(cfg);
+      }
+      ls.lp_local = "1";
+      C.url = "local://device";
+      S = { access_token: "local", refresh_token: "", expires_at: 9e12 };
+    } else {
+      ls.lp_local = "0";
+      C.url = ls.lp_url || "YOUR_SUPABASE_URL";
+      try {
+        S = JSON.parse(ls.lp_session || "null");
+      } catch {
+        S = null;
+      }
+    }
+    show(on);
+    B = [];
+    if (S && !C.url.startsWith("YOUR_")) await load();
+    draw();
+    toast(on ? "Using this device" : S && !C.url.startsWith("YOUR_") ? "Using cloud" : "Cloud isn't set up yet. Tap Database");
+  };
+  bl.onclick = () => {
+    if (ls.lp_local !== "1") swap(true);
+  };
+  bc.onclick = () => {
+    if (ls.lp_local === "1") swap(false);
+  };
+  show(ls.lp_local === "1");
+  document.addEventListener("click", (e) => {
+    if (e.target.closest("[data-local]")) swap(true);
+  });
 })();
 </script>
 <script>
