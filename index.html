@@ -2,11 +2,31 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>
+(function () {
+  var d = document.documentElement;
+  try {
+    var c = localStorage.lp_lastbg;
+    if (c) {
+      d.style.background = c;
+      var m = document.querySelector("meta[name=theme-color]");
+      if (m) m.content = c;
+    }
+  } catch (e) {
+  }
+  d.classList.add("pre");
+  window.__preT = setTimeout(function () {
+    d.classList.remove("pre");
+  }, 2500);
+})();
+</script>
+<style>html.pre body{visibility:hidden}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7"><meta name="application-name" content="Bookmarks"><meta name="mobile-web-app-capable" content="yes">
 <meta name="description" content="Little Space Bookmarks: a fast, private launchpad for your favorite sites that syncs across devices."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bookmarks"><meta name="format-detection" content="telephone=no">
 <link rel="preconnect" href="https://www.google.com"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>Little Space — Bookmarks</title>
+<meta name="claude:search" content="Little Space is a bookmarks launchpad. Save links as app-style icons, group them into categories, search, pin favourites and customise colours, icon outlines, motion and transitions. Bookmarks are stored on your device. Similar to a home screen or start page.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23007aff'/%3E%3Ccircle cx='32' cy='32' r='12' fill='none' stroke='white' stroke-width='6'/%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:wght@400;500;600;800&family=Poppins:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Lora:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Outfit:wght@400;500;600;700&family=Sora:wght@400;500;600;700&family=Fraunces:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
@@ -138,49 +158,12 @@ header {
   stroke: currentColor;
   stroke-width: 3.2;
 }
-.search {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--fill);
-  border-radius: 11px;
-  padding: 0 10px;
-  height: 36px;
-  margin: 0;
-  transition: box-shadow .2s, background .2s;
-}
-.search:focus-within {
-  background: var(--sf);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 28%, transparent);
-}
-.search svg,
 .ib svg {
   fill: none;
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
   flex: none;
-}
-.search svg {
-  width: 16px;
-  height: 16px;
-  stroke: var(--mu);
-}
-.search input {
-  flex: 1;
-  min-width: 0;
-  background: none;
-  border: 0;
-  outline: 0;
-  font-size: calc(16px*var(--ts,1));
-}
-.search small {
-  color: var(--mu);
-  font-size: calc(12px*var(--ts,1));
-  flex: none;
-  font-variant-numeric: tabular-nums;
 }
 .ib {
   width: 36px;
@@ -807,12 +790,6 @@ dialog input[type=file] {
   place-items: center;
   margin: 12px 0 2px;
 }
-.ctl {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 12px;
-  margin-top: 4px;
-}
 .hint {
   color: var(--mu);
   font-size: calc(12.5px*var(--ts,1));
@@ -1063,24 +1040,6 @@ header {
   width: 22px;
   height: 22px;
 }
-.search {
-  height: 44px;
-  border-radius: 15px;
-  background: var(--sf);
-  border: 1px solid var(--bd);
-  padding: 0 14px;
-  box-shadow: 0 2px 5px rgba(67, 53, 36, .025);
-}
-.search:focus-within {
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 20%, transparent);
-  border-color: color-mix(in srgb, var(--ac) 55%, var(--bd));
-}
-.search input {
-  font-size: calc(15px*var(--ts,1));
-}
-.search input::placeholder {
-  color: var(--mu);
-}
 .ib {
   width: 44px;
   height: 44px;
@@ -1107,225 +1066,6 @@ header {
   border-color: var(--ac);
   color: var(--on);
   box-shadow: 0 5px 12px color-mix(in srgb, var(--ac) 20%, transparent);
-}
-.welcome {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  min-height: 248px;
-  margin: 28px 0 17px;
-  padding: 32px 36px;
-  border-radius: 30px;
-  background:
-    linear-gradient(
-      115deg,
-      #e9e9d9 0%,
-      #f2e8d8 56%,
-      #e8d9c5 100%);
-  color: #303b2e;
-  box-shadow: 0 12px 35px rgba(87, 76, 54, .07);
-  border: 1px solid rgba(255, 255, 255, .65);
-}
-[data-t=dark] .welcome {
-  background:
-    linear-gradient(
-      115deg,
-      #303a2e,
-      #3a352c 58%,
-      #44392f);
-  color: #f1eee6;
-  border-color: rgba(255, 255, 255, .06);
-}
-.welcome-copy {
-  position: relative;
-  z-index: 2;
-  max-width: 580px;
-}
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: calc(10px*var(--ts,1));
-  letter-spacing: .17em;
-  font-weight: 800;
-  color: #66745d;
-  margin-bottom: 17px;
-}
-.eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #718366;
-  box-shadow: 0 0 0 4px rgba(113, 131, 102, .13);
-}
-[data-t=dark] .eyebrow {
-  color: #c2d0b4;
-}
-.welcome h1 {
-  font-family: var(--hf,"Bricolage Grotesque",Inter,sans-serif);
-  font-size: calc(clamp(34px, 5vw, 53px)*var(--ts,1));
-  font-weight: 600;
-  line-height: .99;
-  letter-spacing: -.055em;
-  margin-bottom: 14px;
-}
-.welcome h1 em {
-  font-style: normal;
-  color: #77856b;
-}
-.welcome p {
-  font-size: calc(14px*var(--ts,1));
-  line-height: 1.65;
-  max-width: 390px;
-  color: #686c5d;
-}
-.welcome-meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-top: 21px;
-}
-.date-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 12px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, .56);
-  border: 1px solid rgba(91, 96, 76, .09);
-  font-size: calc(11px*var(--ts,1));
-  font-weight: 700;
-  color: #59634e;
-}
-.live-time {
-  font-size: calc(12px*var(--ts,1));
-  font-variant-numeric: tabular-nums;
-  color: #777866;
-}
-.welcome-art {
-  position: absolute;
-  right: 4%;
-  top: 0;
-  bottom: 0;
-  width: 34%;
-  min-width: 190px;
-  pointer-events: none;
-  opacity: .95;
-}
-.sun-orb {
-  position: absolute;
-  width: 178px;
-  height: 178px;
-  right: 14%;
-  top: 22px;
-  border-radius: 50%;
-  background:
-    linear-gradient(
-      145deg,
-      rgba(255, 252, 223, .9),
-      rgba(206, 187, 143, .36));
-  box-shadow:
-    inset -12px -12px 30px rgba(154, 132, 92, .1),
-    0 0 0 18px rgba(255, 255, 255, .13),
-    0 0 0 38px rgba(255, 255, 255, .09);
-}
-.art-plant {
-  position: absolute;
-  font-size: calc(58px*var(--ts,1));
-  color: #728268;
-  filter: drop-shadow(0 7px 8px rgba(75, 83, 56, .12));
-}
-.plant-one {
-  right: 16%;
-  bottom: 24px;
-  transform: rotate(-14deg);
-}
-.plant-two {
-  right: 53%;
-  bottom: 60px;
-  font-size: calc(30px*var(--ts,1));
-  color: #a98460;
-}
-.art-book {
-  position: absolute;
-  right: 47%;
-  top: 50px;
-  font-size: calc(36px*var(--ts,1));
-  color: #b58f68;
-  transform: rotate(-15deg);
-}
-.art-caption {
-  position: absolute;
-  right: 0;
-  bottom: 24px;
-  font-size: calc(9px*var(--ts,1));
-  line-height: 1.5;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  font-weight: 800;
-  color: #7d7c68;
-  transform: rotate(-5deg);
-}
-.quick-stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1.45fr;
-  gap: 12px;
-  margin: 0 0 25px;
-}
-.stat {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  padding: 15px 17px;
-  background: var(--sf);
-  border: 1px solid var(--bd);
-  border-radius: 19px;
-  box-shadow: 0 4px 12px rgba(67, 53, 36, .025);
-}
-.stat-icon {
-  display: grid;
-  place-items: center;
-  width: 37px;
-  height: 37px;
-  flex: none;
-  border-radius: 13px;
-  background: color-mix(in srgb, var(--ac) 13%, var(--sf));
-  color: var(--ac);
-  font-size: calc(17px*var(--ts,1));
-}
-.stat div {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  min-width: 0;
-}
-.stat strong {
-  font-size: calc(20px*var(--ts,1));
-  line-height: 1.1;
-  letter-spacing: -.04em;
-  font-weight: 750;
-}
-.stat span:not(.stat-icon) {
-  font-size: calc(11px*var(--ts,1));
-  color: var(--mu);
-}
-.stat-note strong {
-  font-size: calc(14px*var(--ts,1));
-  letter-spacing: -.02em;
-}
-.stat-note .stat-icon {
-  background: #f4e8d8;
-  color: #a47b50;
-}
-[data-t=dark] .stat-note .stat-icon {
-  background: #44382b;
-  color: #d6b58a;
 }
 main > h2 {
   font-family: var(--hf,"Bricolage Grotesque",Inter,sans-serif);
@@ -1453,9 +1193,6 @@ dialog select {
     padding-left: 30px;
     padding-right: 30px;
   }
-  .welcome {
-    padding-left: 42px;
-  }
   .grid {
     gap: 24px 12px;
   }
@@ -1478,99 +1215,12 @@ dialog select {
     width: 39px;
     height: 39px;
   }
-  .search {
-    height: 41px;
-    padding: 0 10px;
-  }
   .ib {
     width: 41px;
     height: 41px;
   }
   .tabs {
     padding: 11px 15px 13px;
-  }
-  .welcome {
-    min-height: 250px;
-    margin-top: 17px;
-    padding: 25px 23px 27px;
-    border-radius: 25px;
-    align-items: flex-start;
-  }
-  .welcome-copy {
-    max-width: 100%;
-  }
-  .welcome h1 {
-    font-size: calc(38px*var(--ts,1));
-    max-width: 310px;
-  }
-  .welcome p {
-    max-width: 275px;
-    font-size: calc(13px*var(--ts,1));
-  }
-  .welcome-art {
-    right: -52px;
-    width: 48%;
-    opacity: .55;
-  }
-  .sun-orb {
-    width: 140px;
-    height: 140px;
-    right: 22%;
-    top: 58px;
-  }
-  .art-caption {
-    display: none;
-  }
-  .plant-one {
-    right: 30%;
-    bottom: 22px;
-    font-size: calc(48px*var(--ts,1));
-  }
-  .plant-two {
-    right: 68%;
-    bottom: 50px;
-  }
-  .art-book {
-    right: 60%;
-    top: 50px;
-  }
-  .welcome-meta {
-    gap: 8px;
-    margin-top: 17px;
-  }
-  .date-pill {
-    font-size: calc(10px*var(--ts,1));
-  }
-  .live-time {
-    font-size: calc(11px*var(--ts,1));
-  }
-  .quick-stats {
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    margin-bottom: 20px;
-  }
-  .stat {
-    padding: 12px 11px;
-    gap: 9px;
-    border-radius: 16px;
-  }
-  .stat-icon {
-    width: 32px;
-    height: 32px;
-    border-radius: 11px;
-  }
-  .stat strong {
-    font-size: calc(18px*var(--ts,1));
-  }
-  .stat span:not(.stat-icon) {
-    font-size: calc(10px*var(--ts,1));
-  }
-  .stat-note {
-    grid-column: 1/-1;
-    padding: 10px 13px;
-  }
-  .stat-note strong {
-    font-size: calc(13px*var(--ts,1));
   }
   main > h2 {
     font-size: calc(19px*var(--ts,1));
@@ -1592,88 +1242,10 @@ dialog select {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html:not([data-rm=ignore]) .welcome,
-  html:not([data-rm=ignore]) .stat,
   html:not([data-rm=ignore]) .card,
-  html:not([data-rm=ignore]) .ic {
+html:not([data-rm=ignore]) .ic {
     transition: none !important;
   }
-}
-.custom-section {
-  margin-top: 20px;
-  padding: 16px;
-  border: 1px solid var(--bd);
-  border-radius: 20px;
-  background: color-mix(in srgb, var(--sf) 88%, transparent);
-}
-.custom-section h4 {
-  font-size: calc(16px*var(--ts,1));
-  letter-spacing: -.02em;
-  margin: 0;
-}
-.custom-section > summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  cursor: pointer;
-  list-style: none;
-}
-.custom-section > summary::-webkit-details-marker {
-  display: none;
-}
-.custom-section > summary::after {
-  content: "＋";
-  color: var(--ac);
-  font-size: calc(18px*var(--ts,1));
-}
-.custom-section[open] > summary {
-  margin-bottom: 14px;
-}
-.custom-section[open] > summary::after {
-  content: "−";
-}
-.custom-section > summary span {
-  font-size: calc(11px*var(--ts,1));
-  color: var(--mu);
-  text-align: right;
-}
-.custom-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-.custom-grid label {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  font-size: calc(12px*var(--ts,1));
-  color: var(--mu);
-}
-.custom-grid select,
-.custom-grid input[type=color] {
-  width: 100%;
-  min-width: 0;
-  height: 42px;
-  border: 1px solid var(--bd);
-  border-radius: 12px;
-  padding: 8px;
-  background: var(--sf);
-  color: var(--tx);
-}
-.custom-grid input[type=range] {
-  width: 100%;
-  accent-color: var(--ac);
-  min-height: 42px;
-}
-.custom-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 14px;
-}
-.custom-actions .btn {
-  font-size: calc(13px*var(--ts,1));
-  padding: 0 8px;
 }
 body[data-density=compact] {
   --dens:.55;
@@ -1689,14 +1261,6 @@ body[data-shape=squircle] .ic {
 }
 body[data-shape=square] .ic {
   border-radius: 12% !important;
-}
-@media (max-width: 480px) {
-  .custom-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .custom-section {
-    padding: 12px;
-  }
 }
 .advanced-fields {
   margin-top: 14px;
@@ -1745,9 +1309,6 @@ body[data-shape=square] .ic {
 .advanced-fields-body input[type=file] {
   margin-top: 2px;
 }
-.search {
-  min-height: 44px;
-}
 .chip {
   min-height: 36px;
   display: inline-flex;
@@ -1782,13 +1343,6 @@ body[data-shape=square] .ic {
     width: 30px;
     height: 30px;
   }
-  .welcome {
-    padding: 18px 18px !important;
-    margin-top: 12px !important;
-  }
-  .welcome-art {
-    opacity: .28;
-  }
   dialog {
     width: min(94vw, 440px);
     padding: 18px;
@@ -1819,13 +1373,6 @@ body[data-bgfx=aurora]::before {
       color-mix(in srgb, var(--ac) 9%, transparent),
       transparent 40%);
 }
-body[data-bgfx=glow]::before {
-  background:
-    radial-gradient(
-      ellipse at 50% 0%,
-      color-mix(in srgb, var(--ac) 15%, transparent),
-      transparent 55%);
-}
 body[data-bgfx=grain]::before {
   background-image: radial-gradient(color-mix(in srgb, var(--tx) 5%, transparent) .6px, transparent .6px);
   background-size: 5px 5px;
@@ -1843,70 +1390,6 @@ body[data-bgfx=plain]::before {
       145deg,
       color-mix(in srgb, var(--ac) 70%, #fff),
       var(--ac));
-}
-.quick-stats {
-  grid-template-columns: 1fr 1fr;
-}
-.welcome,
-[data-t=dark] .welcome {
-  min-height: 0;
-  margin: 18px 0 14px;
-  padding: 24px 28px;
-  color: var(--tx);
-  background:
-    linear-gradient(
-      115deg,
-      color-mix(in srgb, var(--ac) 16%, var(--sf)),
-      color-mix(in srgb, var(--ac) 6%, var(--bg)));
-}
-.welcome h1 {
-  margin-bottom: 8px;
-}
-.welcome h1 em {
-  color: var(--ac);
-}
-.welcome p {
-  color: var(--mu);
-}
-.eyebrow,
-[data-t=dark] .eyebrow {
-  color: var(--ac);
-}
-.eyebrow-dot {
-  background: var(--ac);
-}
-.date-pill {
-  background: var(--sf);
-  color: var(--tx);
-}
-.live-time {
-  color: var(--mu);
-}
-.custom-grid label {
-  margin: 0;
-}
-.custom-grid label:first-child {
-  grid-column: 1/-1;
-}
-.custom-grid select {
-  -webkit-appearance: none;
-  appearance: none;
-  padding: 8px 28px 8px 10px;
-  font-size: calc(14px*var(--ts,1));
-  background-color: var(--bg);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 16'%3E%3Cpath d='M1.5 5.5 5 2l3.5 3.5M1.5 10.5 5 14l3.5-3.5' fill='none' stroke='%238e8e93' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 10px center;
-  background-size: 9px 14px;
-}
-@media (max-width: 600px) {
-  .welcome,
-  [data-t=dark] .welcome {
-    padding: 20px 20px;
-  }
-  .welcome h1 {
-    font-size: calc(30px*var(--ts,1));
-  }
 }
 :root {
   --bg:#f3efe7;
@@ -1959,41 +1442,8 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, .55),
     inset 0 -1px 0 rgba(31, 54, 28, .12);
 }
-.search {
-  background: color-mix(in srgb, var(--sf) 92%, transparent);
-  border: 1px solid color-mix(in srgb, var(--bd) 80%, transparent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .68), 0 4px 12px rgba(49, 47, 37, .035);
-}
 .ib {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .65), 0 3px 10px rgba(49, 47, 37, .045);
-}
-.welcome {
-  border: 1px solid color-mix(in srgb, var(--bd) 70%, white);
-  box-shadow: 0 16px 42px rgba(66, 73, 52, .07), inset 0 1px 0 rgba(255, 255, 255, .68);
-  background:
-    linear-gradient(
-      118deg,
-      color-mix(in srgb, var(--ac) 13%, var(--sf)) 0%,
-      color-mix(in srgb, #e8d8bd 42%, var(--sf)) 56%,
-      color-mix(in srgb, var(--ac) 7%, var(--bg)) 100%);
-}
-[data-t=dark] .welcome {
-  border-color: rgba(255, 255, 255, .08);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, .15), inset 0 1px 0 rgba(255, 255, 255, .035);
-}
-.welcome h1 {
-  letter-spacing: -.06em;
-}
-.date-pill {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 2px 6px rgba(60, 55, 42, .035);
-  border-color: var(--bd);
-}
-.stat {
-  box-shadow: 0 6px 18px rgba(51, 51, 39, .035), inset 0 1px 0 rgba(255, 255, 255, .72);
-  transition: transform .2s ease, box-shadow .2s ease;
-}
-.stat-icon {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5);
 }
 .grid {
   gap: 19px 9px;
@@ -2011,10 +1461,6 @@ body {
   .card:hover .ic {
     transform: translateY(-3px) scale(1.025);
     box-shadow: 0 12px 24px rgba(43, 49, 36, .13), inset 0 1px 0 rgba(255, 255, 255, .4);
-  }
-  .stat:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 24px rgba(51, 51, 39, .06);
   }
 }
 .grid .more {
@@ -2078,8 +1524,7 @@ dialog {
   background: color-mix(in srgb, var(--sf) 97%, transparent);
   box-shadow: 0 30px 90px rgba(26, 29, 23, .28), inset 0 1px 0 rgba(255, 255, 255, .62);
 }
-.advanced-fields,
-.custom-section {
+.advanced-fields {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55);
 }
 .mnp {
@@ -2088,9 +1533,6 @@ dialog {
   box-shadow: 0 22px 58px rgba(24, 29, 22, .24), inset 0 1px 0 rgba(255, 255, 255, .6);
 }
 @media (max-width: 600px) {
-  .welcome {
-    border-radius: 24px;
-  }
   .grid {
     gap: 13px 3px;
   }
@@ -2109,11 +1551,10 @@ dialog {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html:not([data-rm=ignore]) .stat,
   html:not([data-rm=ignore]) .card,
-  html:not([data-rm=ignore]) .ic,
-  html:not([data-rm=ignore]) .btn,
-  html:not([data-rm=ignore]) .cta {
+html:not([data-rm=ignore]) .ic,
+html:not([data-rm=ignore]) .btn,
+html:not([data-rm=ignore]) .cta {
     transition: none !important;
   }
 }
@@ -2234,35 +1675,12 @@ body[data-tabs=minimal] #tags .chip.on b {
   min-height: 38px;
   padding: 0 18px;
 }
-.custom-section + .custom-section,
-.custom-section + .row {
-  margin-top: 12px;
-}
-.custom-section > .ctl {
-  margin-top: 0;
-}
-.custom-section .custom-actions {
-  margin-top: 12px;
-}
-.custom-section > summary b {
-  font-size: calc(16px*var(--ts,1));
-  letter-spacing: -.02em;
-  white-space: nowrap;
-}
 .shead .btn {
   flex: none;
   width: auto;
 }
 body[data-heads=hide] main .grid + h2 + .grid {
   margin-top: var(--gap,18px);
-}
-@media (max-width: 480px) {
-  .custom-section > summary span {
-    display: none;
-  }
-  .custom-section > summary {
-    min-height: 30px;
-  }
 }
 #tags .chip {
   transition:
@@ -2329,16 +1747,6 @@ body[data-ring=accent] .ic {
   outline: 2px solid color-mix(in srgb, var(--ac) 55%, transparent);
   outline-offset: 2px;
 }
-body[data-tsize=small] #tags .chip {
-  font-size: calc(12px*var(--ts,1));
-  min-height: 30px;
-  padding: 3px 10px;
-}
-body[data-tsize=large] #tags .chip {
-  font-size: calc(15.5px*var(--ts,1));
-  min-height: 42px;
-  padding: 8px 17px;
-}
 body.showhost .grid .h {
   display: block;
   font-size: calc(var(--fs)*.82);
@@ -2371,13 +1779,6 @@ body[data-bgfx=aurora]::before {
       color-mix(in srgb, var(--ac) 10%, transparent),
       transparent 50%);
 }
-body[data-bgfx=glow]::before {
-  background:
-    radial-gradient(
-      ellipse at 50% -5%,
-      color-mix(in srgb, var(--ac) 32%, transparent),
-      transparent 58%);
-}
 body[data-bgfx=grain]::before {
   background-image: radial-gradient(color-mix(in srgb, var(--tx) 11%, transparent) .8px, transparent .9px), radial-gradient(color-mix(in srgb, var(--tx) 6%, transparent) .7px, transparent .8px);
   background-size: 4px 4px, 7px 7px;
@@ -2386,14 +1787,6 @@ body[data-bgfx=grain]::before {
 body[data-bgfx=dots]::before {
   background-image: radial-gradient(color-mix(in srgb, var(--ac) 30%, transparent) 1.2px, transparent 1.4px);
   background-size: 20px 20px;
-}
-body[data-bgfx=wash]::before {
-  background:
-    linear-gradient(
-      165deg,
-      color-mix(in srgb, var(--ac) 20%, transparent) 0%,
-      transparent 48%,
-      color-mix(in srgb, var(--ac) 14%, transparent) 100%);
 }
 body[data-hdr=blur] .top {
   background: color-mix(in srgb, var(--bg) 52%, transparent);
@@ -2406,22 +1799,8 @@ body[data-hdr=solid] .top {
   backdrop-filter: none;
   box-shadow: 0 1px 0 var(--sep), 0 8px 22px rgba(0, 0, 0, .06);
 }
-.custom-grid select {
-  font-size: calc(14px*var(--ts,1));
-  padding: 0 8px 0 10px;
-  text-overflow: ellipsis;
-}
-.custom-grid label {
-  justify-content: flex-end;
-}
 dialog {
   transition: opacity .25s ease;
-}
-dialog.peek,
-dialog.peek::backdrop {
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .2s ease;
 }
 html {
   overflow-x: hidden;
@@ -2465,12 +1844,10 @@ svg {
 @supports (-webkit-touch-callout:none) {
   @media (hover: none), (pointer: coarse) {
     input,
-    select,
-    textarea,
-    .search input,
-    .custom-grid select,
-    dialog input,
-    dialog select {
+select,
+textarea,
+dialog input,
+dialog select {
       font-size: max(16px, calc(16px*var(--ts,1))) !important;
     }
   }
@@ -2480,42 +1857,6 @@ body:has(dialog[open]) {
 }
 dialog {
   max-width: calc(100vw - 24px);
-}
-#pvb {
-  position: fixed;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
-  width: max-content;
-  max-width: calc(100vw - 24px);
-  bottom: calc(92px + env(safe-area-inset-bottom));
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  gap: 2px;
-  padding: 6px 8px 6px 16px;
-  border-radius: 99px;
-  background: color-mix(in srgb, var(--sf) 88%, transparent);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  box-shadow: 0 0 0 .5px var(--bd), 0 12px 32px rgba(0, 0, 0, .25);
-  white-space: nowrap;
-}
-#pvb span {
-  font-weight: 600;
-  font-size: calc(14px*var(--ts,1));
-  margin-right: 6px;
-  color: var(--mu);
-}
-#pvb button {
-  padding: 10px 12px;
-  border-radius: 99px;
-  font-size: calc(14px*var(--ts,1));
-  font-weight: 600;
-  color: var(--ac);
-}
-#pvb button:active {
-  background: var(--fill);
 }
 #sdlg {
   margin: auto auto 0;
@@ -2543,31 +1884,6 @@ dialog {
   z-index: 3;
   background: var(--sf);
   padding: 6px 0 8px;
-}
-.quick {
-  display: grid;
-  gap: 14px;
-  margin: 8px 0 4px;
-}
-.swt {
-  display: flex;
-  gap: 11px;
-  flex-wrap: wrap;
-}
-.swt button {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--c);
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55), 0 2px 6px rgba(0, 0, 0, .15);
-  transition: transform .25s var(--sp);
-}
-.swt button:active {
-  transform: scale(.88);
-}
-.swt button.on {
-  outline: 3px solid var(--tx);
-  outline-offset: 2px;
 }
 .seg {
   display: flex;
@@ -2622,11 +1938,6 @@ dialog {
   position: static;
   padding: 0 0 6px;
   background: none;
-}
-.custom-actions .btn {
-  white-space: nowrap;
-  font-size: calc(13px*var(--ts,1));
-  padding: 0 8px;
 }
 body {
   --bp:22px;
@@ -2723,40 +2034,10 @@ body[data-hdr=clear] .top {
   font-weight: 600;
   font-size: calc(13px*var(--ts,1));
 }
-.wl {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  max-width: 760px;
-  margin: 6px auto 0;
-}
-.wrow {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
-  padding: 14px;
-  background: var(--sf);
-  border: 1px solid var(--bd);
-  border-radius: 18px;
-  box-shadow: 0 4px 14px rgba(43, 49, 36, .04);
-  --tile:44px;
-}
-.wrow.done {
-  opacity: .6;
-}
-.wrow.done .wt {
-  text-decoration: line-through;
-}
 .wic {
   flex: none;
   display: block;
   text-decoration: none;
-}
-.wrow .ic {
-  width: 44px;
-  height: 44px;
-  aspect-ratio: auto;
-  margin: 0;
 }
 .wt {
   display: block;
@@ -2766,34 +2047,6 @@ body[data-hdr=clear] .top {
   color: var(--tx);
   text-decoration: none;
   overflow-wrap: anywhere;
-}
-.wchk {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-}
-.wchk::before {
-  content: "";
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  box-shadow: inset 0 0 0 2px var(--mu);
-  display: grid;
-  place-items: center;
-  color: var(--on);
-  font-size: calc(14px*var(--ts,1));
-  font-weight: 700;
-  transition: background .2s, box-shadow .2s;
-}
-.wchk[aria-pressed=true]::before {
-  content: "✓";
-  background: var(--ac);
-  box-shadow: none;
-}
-.wchk:active {
-  background: var(--fill);
 }
 dialog textarea {
   display: block;
@@ -2817,28 +2070,9 @@ dialog .toast {
   bottom: auto;
   top: calc(14px + env(safe-area-inset-top));
 }
-.qrow {
-  display: grid;
-  gap: 6px;
-}
-.qrow > span {
-  font-size: calc(12.5px*var(--ts,1));
-  font-weight: 500;
-  color: var(--mu);
-  padding: 0 2px;
-}
 .seg button {
   white-space: nowrap;
   padding: 0 6px;
-}
-#adv {
-  margin-top: 16px;
-}
-#adv .custom-section {
-  background: none;
-  box-shadow: none;
-  margin-top: 10px;
-  padding: 12px;
 }
 h2.cg small {
   font:
@@ -2872,144 +2106,6 @@ noscript .ns {
   text-align: center;
   font-family: system-ui, sans-serif;
 }
-header .search {
-  position: relative;
-  flex: 1 1 auto;
-  max-width: 44px;
-  margin-left: auto;
-  height: 41px;
-  padding: 0;
-  gap: 0;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 15px;
-  cursor: pointer;
-  background: color-mix(in srgb, var(--ac) 16%, var(--sf));
-  border: 1px solid color-mix(in srgb, var(--ac) 45%, var(--bd));
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--ac) 22%, transparent);
-  transition:
-    max-width .32s cubic-bezier(.3, 1, .4, 1),
-    padding .2s,
-    background .2s,
-    box-shadow .2s;
-}
-header .search svg {
-  width: 20px;
-  height: 20px;
-  stroke: var(--ac);
-  stroke-width: 2.4;
-}
-header .search input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  opacity: 0;
-  cursor: pointer;
-  padding: 0;
-}
-header .search input::placeholder {
-  color: transparent;
-}
-header .search small {
-  display: none;
-}
-header .search:focus-within,
-header .search:has(input:not(:placeholder-shown)) {
-  max-width: 640px;
-  padding: 0 14px;
-  gap: 8px;
-  justify-content: flex-start;
-  cursor: text;
-  background: var(--sf);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 24%, transparent);
-}
-header .search:focus-within input,
-header .search:has(input:not(:placeholder-shown)) input {
-  position: static;
-  opacity: 1;
-  cursor: text;
-  flex: 1;
-  min-width: 0;
-  width: auto;
-}
-header .search:focus-within small,
-header .search:has(input:not(:placeholder-shown)) small {
-  display: block;
-}
-header .search {
-  background: none;
-  border: 0;
-  box-shadow: none;
-  max-width: 40px;
-  margin-right: 6px;
-  border-radius: 50%;
-}
-header .search svg {
-  width: 22px;
-  height: 22px;
-}
-header .search:focus-within,
-header .search:has(input:not(:placeholder-shown)) {
-  background: var(--fill);
-  border: 0;
-  box-shadow: none;
-  margin-right: 0;
-  border-radius: 15px;
-}
-.custom-section > summary {
-  justify-content: flex-start;
-}
-.custom-section > summary .ci {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 12px;
-  display: grid;
-  place-items: center;
-  background: color-mix(in srgb, var(--ac) 16%, var(--sf));
-  color: var(--ac);
-}
-.custom-section > summary .ci svg {
-  width: 19px;
-  height: 19px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.custom-section > summary span {
-  margin-left: auto;
-  text-align: right;
-}
-#sdlg .custom-grid label:first-child {
-  grid-column: auto;
-}
-#qk {
-  display: grid;
-  gap: 10px;
-  margin: 0;
-}
-.qrow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 46px;
-  padding: 4px 4px 4px 14px;
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--fill) 70%, transparent);
-}
-.qrow > span {
-  font-size: calc(14px*var(--ts,1));
-  font-weight: 600;
-  color: var(--tx);
-}
-.dd {
-  position: relative;
-  flex: none;
-  min-width: 132px;
-}
 #sdlg select {
   -webkit-appearance: none;
   appearance: none;
@@ -3035,9 +2131,6 @@ header .search:has(input:not(:placeholder-shown)) {
   border-color: var(--ac);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 22%, transparent);
 }
-.quick {
-  gap: 10px;
-}
 #sdlg select[hidden],
 #sdlg .set[hidden],
 .apanel[hidden] {
@@ -3062,8 +2155,7 @@ header .search:has(input:not(:placeholder-shown)) {
   border-top: 1px solid var(--bd);
 }
 #sdlg .apanel > .hint + .set,
-#sdlg .apanel > .hint + .pal + select + .set,
-#sdlg .gh + .set {
+#sdlg .apanel > .hint + .pal + select + .set {
   border-top: 0;
 }
 #sdlg .sl {
@@ -3078,21 +2170,10 @@ header .search:has(input:not(:placeholder-shown)) {
   color: var(--tx);
   letter-spacing: -.01em;
 }
-#sdlg .sl small,
-#sdlg .rh {
+#sdlg .sl small {
   font-size: calc(12.5px*var(--ts,1));
   line-height: 1.35;
   color: var(--mu);
-}
-#sdlg .set.inl {
-  grid-template-columns: 1fr auto;
-  align-items: center;
-  gap: 12px;
-}
-#sdlg .set.inl select {
-  width: auto;
-  min-width: 140px;
-  max-width: 190px;
 }
 #sdlg .set .seg button {
   min-height: 36px;
@@ -3115,13 +2196,6 @@ header .search:has(input:not(:placeholder-shown)) {
   width: 100%;
   accent-color: var(--ac);
   min-height: 30px;
-}
-#sdlg .ends {
-  display: flex;
-  justify-content: space-between;
-  font-size: calc(12px*var(--ts,1));
-  color: var(--mu);
-  margin-top: -6px;
 }
 .pal {
   display: grid;
@@ -3196,48 +2270,13 @@ header .search:has(input:not(:placeholder-shown)) {
   padding: 4px;
   background: var(--sf);
 }
-#sdlg .gh {
-  font-size: calc(12px*var(--ts,1));
-  font-weight: 700;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--ac);
-  margin: 14px 2px 0;
-}
-#sdlg .gh:first-of-type {
-  margin-top: 2px;
-}
-.rmn {
-  margin: 0 0 6px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--ac) 14%, var(--sf));
-  font-size: calc(13px*var(--ts,1));
-  line-height: 1.4;
-}
-.rmn[hidden] {
-  display: none;
-}
-#sdlg .custom-section > .custom-actions {
-  margin-top: 14px;
-}
 .apanel > .hint,
-.apanel .sl small,
-.apanel .rh,
-.apanel .ends,
-#sdlg .custom-section .sl small,
-#sdlg .custom-section .rh,
-#sdlg .custom-section .ends {
+.apanel .sl small {
   display: none;
 }
 #sdlg .set {
   padding: 7px 2px;
   gap: 6px;
-}
-#sdlg .set.inl2 {
-  grid-template-columns: minmax(78px, .8fr) 2fr;
-  align-items: center;
-  gap: 10px;
 }
 #sdlg .set .seg {
   padding: 2px;
@@ -3271,10 +2310,6 @@ header .search:has(input:not(:placeholder-shown)) {
   grid-column: 3;
   text-align: right;
 }
-#sdlg .set.inl select {
-  height: 36px;
-  min-width: 120px;
-}
 .pal {
   grid-template-columns: repeat(8, 1fr);
   gap: 2px;
@@ -3303,9 +2338,6 @@ header .search:has(input:not(:placeholder-shown)) {
 #sdlg .cl input[type=color] {
   height: 36px;
   border-radius: 11px;
-}
-#sdlg .gh {
-  margin-top: 10px;
 }
 .list {
   --li:clamp(36px,calc(var(--tile)*.72),58px);
@@ -3366,9 +2398,6 @@ body.showhost .list .grid .h {
 #sdlg .set.rng output {
   grid-row: 1;
 }
-#sdlg .set.inl2 .sl b {
-  line-height: 1.2;
-}
 #sdlg .set.rng {
   grid-template-columns: minmax(92px, .9fr) 2fr 44px;
 }
@@ -3394,17 +2423,9 @@ body.showhost .list .grid .h {
 .btn {
   min-height: max(36px, calc(44px*var(--us,1)));
 }
-body[data-tsize=small] #tags .chip {
-  min-height: max(26px, calc(28px*var(--us,1)));
-  font-size: calc(12px*var(--ts,1));
-}
 body[data-tsize=medium] #tags .chip {
   min-height: max(28px, calc(33px*var(--us,1)));
   font-size: calc(13px*var(--ts,1));
-}
-body[data-tsize=large] #tags .chip {
-  min-height: max(30px, calc(37px*var(--us,1)));
-  font-size: calc(14.5px*var(--ts,1));
 }
 #tags .chip {
   max-height: max(30px, calc(39px*var(--us,1)));
@@ -3689,12 +2710,6 @@ dialog.closing[open]::backdrop {
 #sdlg.closing[open] {
   animation: sheetDown .24s ease forwards;
 }
-html.vt main {
-  view-transition-name: pane;
-}
-html.vt .tabs {
-  view-transition-name: tabs;
-}
 ::view-transition-old(pane) {
   animation: vtOut .28s ease both;
 }
@@ -3787,9 +2802,6 @@ body[data-bar=bottom] .fab {
 body[data-bar=bottom] #sb {
   bottom: calc(var(--barh,130px) + 12px);
 }
-body[data-bar=bottom] #pvb {
-  bottom: calc(var(--barh,130px) + 12px);
-}
 body[data-bar=bottom] > .toast {
   bottom: calc(var(--barh,130px) + 20px);
 }
@@ -3841,40 +2853,6 @@ body[data-amb]:not([data-amb=off]) .fab {
 #sdlg .f.r > b output {
   min-width: 34px;
   text-align: right;
-}
-#sdlg .mpg {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-}
-#sdlg .mpg button {
-  display: grid;
-  justify-items: center;
-  gap: 3px;
-  min-width: 0;
-  padding: 8px 2px 7px;
-  border-radius: 13px;
-  background: var(--fill);
-  color: var(--tx);
-  font-size: calc(11px*var(--ts,1));
-  font-weight: 600;
-  transition:
-    transform .3s var(--sp),
-    background .2s,
-    color .2s;
-}
-#sdlg .mpg button i {
-  font-style: normal;
-  font-size: calc(19px*var(--ts,1));
-  line-height: 1;
-}
-#sdlg .mpg button:active {
-  transform: scale(.94);
-}
-#sdlg .mpg button.on {
-  background: var(--ac);
-  color: var(--on);
-  box-shadow: 0 3px 10px color-mix(in srgb, var(--ac) 28%, transparent);
 }
 body.quiet .card,
 body.quiet .ic,
@@ -3963,11 +2941,6 @@ body[data-ictone=glass] .ic[style*=linear-gradient] {
     --ra:360deg;
   }
 }
-@keyframes ringH {
-  to {
-    --rh:360;
-  }
-}
 @keyframes ringB {
   to {
     --rp:1;
@@ -3989,13 +2962,8 @@ body[data-ring=neon] {
 body[data-ring=pulse] {
   animation: ringB calc(2s*var(--esp,1)) ease-out infinite;
 }
-body[data-ring=spin],
-body[data-ring=aurora],
-body[data-ring=dash] {
+body[data-ring=spin] {
   animation: ringA calc(5s*var(--esp,1)) linear infinite;
-}
-body[data-ring=rainbow] {
-  animation: ringA calc(5s*var(--esp,1)) linear infinite, ringH calc(10s*var(--esp,1)) linear infinite;
 }
 body.quiet {
   animation-play-state: paused !important;
@@ -4003,10 +2971,10 @@ body.quiet {
 body[data-motion=off] {
   animation: none !important;
 }
-body:is([data-ring=glow], [data-ring=neon], [data-ring=pulse], [data-ring=spin], [data-ring=aurora], [data-ring=rainbow], [data-ring=dash]) .ic {
+body:is([data-ring=glow], [data-ring=neon], [data-ring=pulse], [data-ring=spin]) .ic {
   outline: none;
 }
-body:is([data-ring=neon], [data-ring=spin], [data-ring=aurora], [data-ring=rainbow], [data-ring=dash]) .ic::after {
+body:is([data-ring=neon], [data-ring=spin]) .ic::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -4043,20 +3011,6 @@ body[data-ring=spin] .ic {
       from calc(var(--ra) + var(--i,0)*25deg),transparent 0 35%,color-mix(in srgb,var(--ac) 30%,transparent) 55%,var(--ac) 92%,color-mix(in srgb,var(--ac) 55%,#fff) 100%);
   box-shadow: 0 0 14px color-mix(in srgb, var(--ac) 32%, transparent), var(--ish);
 }
-body[data-ring=aurora] .ic {
-  --rbg:conic-gradient(
-      from calc(var(--ra) + var(--i,0)*25deg),hsl(var(--ah) 90% 62%),hsl(calc(var(--ah) + 55) 90% 66%),hsl(calc(var(--ah) + 120) 90% 64%),hsl(calc(var(--ah) + 55) 90% 66%),hsl(var(--ah) 90% 62%));
-  box-shadow: 0 0 16px color-mix(in srgb, var(--ac) 35%, transparent), var(--ish);
-}
-body[data-ring=rainbow] .ic {
-  --rbg:conic-gradient(
-      from calc(var(--ra) + var(--i,0)*25deg),#ff3b30,#ff9500,#ffcc00,#34c759,#5ac8fa,#007aff,#af52de,#ff3b30);
-  box-shadow: 0 0 16px hsl(calc(var(--rh) + var(--i,0)*14) 95% 60%/.55), var(--ish);
-}
-body[data-ring=dash] .ic {
-  --rbg:repeating-conic-gradient(
-      from calc(var(--ra)*-1),var(--ac) 0 11deg,transparent 11deg 24deg);
-}
 @media (prefers-reduced-motion: reduce) {
   html:not([data-rm=ignore]) body[data-ring] {
     animation: none !important;
@@ -4073,180 +3027,10 @@ body[data-ring=dash] .ic {
 body::before {
   opacity: var(--bgs,1);
 }
-body[data-bgfx=mesh]::before {
-  background:
-    radial-gradient(
-      at 12% 8%,
-      hsl(var(--ah) 80% var(--bl)/.4),
-      transparent 45%),
-    radial-gradient(
-      at 88% 18%,
-      hsl(calc(var(--ah) + 60) 80% var(--bl)/.34),
-      transparent 45%),
-    radial-gradient(
-      at 70% 92%,
-      hsl(calc(var(--ah) + 130) 75% var(--bl)/.32),
-      transparent 50%),
-    radial-gradient(
-      at 8% 80%,
-      hsl(calc(var(--ah) + 200) 75% var(--bl)/.28),
-      transparent 45%);
-}
-body[data-bgfx=spotlight]::before {
-  background:
-    radial-gradient(
-      ellipse 70% 55% at 50% 0%,
-      color-mix(in srgb, var(--ac) 30%, transparent),
-      transparent 70%),
-    radial-gradient(
-      ellipse at 50% 120%,
-      color-mix(in srgb, var(--ac) 16%, transparent),
-      transparent 60%);
-}
-body[data-bgfx=haze]::before {
-  background:
-    conic-gradient(
-      from 200deg at 50% 40%,
-      hsl(0 90% var(--bl)/.24),
-      hsl(60 90% var(--bl)/.22),
-      hsl(140 80% var(--bl)/.24),
-      hsl(220 90% var(--bl)/.26),
-      hsl(300 85% var(--bl)/.24),
-      hsl(360 90% var(--bl)/.24));
-}
-body[data-bgfx=sunset]::before {
-  background:
-    linear-gradient(
-      180deg,
-      hsl(255 60% var(--bl2)/.5) 0%,
-      hsl(330 75% var(--bl)/.42) 38%,
-      hsl(25 95% var(--bl)/.46) 72%,
-      hsl(45 100% 70%/.38) 100%);
-}
-body[data-bgfx=midnight]::before {
-  background:
-    radial-gradient(
-      1.5px 1.5px at 12% 14%,
-      #fff,
-      transparent),
-    radial-gradient(
-      1px 1px at 28% 32%,
-      #fff,
-      transparent),
-    radial-gradient(
-      1.5px 1.5px at 46% 10%,
-      #fff,
-      transparent),
-    radial-gradient(
-      1px 1px at 63% 26%,
-      #fff,
-      transparent),
-    radial-gradient(
-      2px 2px at 81% 12%,
-      #fff,
-      transparent),
-    radial-gradient(
-      1px 1px at 90% 38%,
-      #fff,
-      transparent),
-    radial-gradient(
-      1px 1px at 18% 52%,
-      #fff,
-      transparent),
-    radial-gradient(
-      1.5px 1.5px at 72% 58%,
-      #fff,
-      transparent),
-    radial-gradient(
-      ellipse at 50% 0%,
-      hsl(235 60% 32%/.6),
-      transparent 70%),
-    linear-gradient(
-      180deg,
-      hsl(240 50% 18%/.55),
-      hsl(268 45% 22%/.35));
-}
-:root:not([data-t=dark]) body[data-bgfx=midnight]::before {
-  opacity: calc(var(--bgs,1)*.38);
-}
-body[data-bgfx=oceanbg]::before {
-  background:
-    linear-gradient(
-      180deg,
-      hsl(195 85% var(--bl)/.2) 0%,
-      hsl(205 80% calc(var(--bl) - 8%)/.34) 55%,
-      hsl(220 75% calc(var(--bl) - 18%)/.46) 100%);
-}
-body[data-bgfx=forestbg]::before {
-  background:
-    radial-gradient(
-      ellipse at 50% 100%,
-      hsl(140 45% calc(var(--bl) - 12%)/.4),
-      transparent 65%),
-    linear-gradient(
-      180deg,
-      hsl(150 40% var(--bl)/.2),
-      hsl(135 45% calc(var(--bl) - 10%)/.36));
-}
-body[data-bgfx=candy]::before {
-  background:
-    radial-gradient(
-      circle at 15% 15%,
-      hsl(330 90% calc(var(--bl) + 12%)/.5),
-      transparent 40%),
-    radial-gradient(
-      circle at 85% 25%,
-      hsl(190 90% calc(var(--bl) + 10%)/.45),
-      transparent 40%),
-    radial-gradient(
-      circle at 70% 85%,
-      hsl(50 100% calc(var(--bl) + 8%)/.45),
-      transparent 42%),
-    radial-gradient(
-      circle at 20% 85%,
-      hsl(270 85% calc(var(--bl) + 12%)/.4),
-      transparent 40%);
-}
-body[data-bgfx=grid]::before {
-  background:
-    linear-gradient(color-mix(in srgb, var(--tx) 8%, transparent) 1px, transparent 1px),
-    linear-gradient(
-      90deg,
-      color-mix(in srgb, var(--tx) 8%, transparent) 1px,
-      transparent 1px);
-  background-size: 28px 28px;
-}
-body[data-bgfx=lines]::before {
-  background:
-    repeating-linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--ac) 12%, transparent) 0 2px,
-      transparent 2px 14px);
-}
-body[data-bgfx=waves]::before {
-  background: color-mix(in srgb, var(--ac) 18%, transparent);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 150'%3E%3Cpath d='M0 70 Q90 10 180 70 T360 70 T540 70 T720 70 V150 H0Z'/%3E%3C/svg%3E") repeat-x 0 100%/720px 150px, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 120'%3E%3Cpath d='M0 60 Q67 100 135 60 T270 60 T405 60 T540 60 V120 H0Z'/%3E%3C/svg%3E") repeat-x 200px 88%/540px 120px;
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 150'%3E%3Cpath d='M0 70 Q90 10 180 70 T360 70 T540 70 T720 70 V150 H0Z'/%3E%3C/svg%3E") repeat-x 0 100%/720px 150px, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 540 120'%3E%3Cpath d='M0 60 Q67 100 135 60 T270 60 T405 60 T540 60 V120 H0Z'/%3E%3C/svg%3E") repeat-x 200px 88%/540px 120px;
-}
-body[data-bgfx=starsbg]::before {
-  background:
-    radial-gradient(
-      circle,
-      color-mix(in srgb, var(--ac) 60%, transparent) 1px,
-      transparent 1.6px) 0 0/97px 97px,
-    radial-gradient(
-      circle,
-      color-mix(in srgb, var(--ac) 45%, transparent) 1.3px,
-      transparent 2px) 31px 53px/131px 131px,
-    radial-gradient(
-      circle,
-      color-mix(in srgb, var(--tx) 30%, transparent) 1px,
-      transparent 1.6px) 67px 17px/173px 173px;
-}
-body:is([data-ring=halo], [data-ring=lifted], [data-ring=stitch], [data-ring=holo], [data-ring=gold], [data-ring=silver], [data-ring=rose], [data-ring=glassedge], [data-ring=bevel], [data-ring=frame], [data-ring=pearl], [data-ring=candy], [data-ring=gem]) .ic {
+body:is([data-ring=halo], [data-ring=lifted], [data-ring=stitch], [data-ring=bevel], [data-ring=gem]) .ic {
   outline: none;
 }
-body:is([data-ring=holo], [data-ring=gold], [data-ring=silver], [data-ring=rose], [data-ring=frame], [data-ring=candy], [data-ring=gem]) .ic::after {
+body:is([data-ring=gem]) .ic::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -4260,41 +3044,6 @@ body:is([data-ring=holo], [data-ring=gold], [data-ring=silver], [data-ring=rose]
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   mask-composite: exclude;
-}
-body[data-ring=holo] {
-  animation: ringA calc(9s*var(--esp,1)) linear infinite;
-}
-body[data-ring=holo] .ic {
-  --rbg:conic-gradient(
-      from calc(var(--ra) + var(--i,0)*18deg),#ff9ad5,#ffd36b,#9dffb0,#7fe0ff,#b79bff,#ff9ad5);
-  box-shadow: 0 0 14px rgba(183, 155, 255, .4), var(--ish);
-}
-body[data-ring=gold] .ic {
-  --rbg:conic-gradient(
-      from 20deg,#fff3b0,#e0b030,#8a6508,#f7d774,#fff3b0,#c9971c,#7a5a06,#f7d774,#fff3b0);
-  box-shadow: 0 0 12px rgba(212, 160, 23, .38), var(--ish);
-}
-body[data-ring=silver] .ic {
-  --rbg:conic-gradient(
-      from 10deg,#fff,#b9c0c9,#6e7782,#e9edf2,#fff,#a6adb7,#5f6975,#e9edf2,#fff);
-  box-shadow: 0 0 10px rgba(170, 182, 200, .45), var(--ish);
-}
-body[data-ring=rose] .ic {
-  --rbg:conic-gradient(
-      from 40deg,#ffe3dc,#e8a598,#b76e6e,#f6c8bd,#ffe3dc,#d98e86,#9c5a5a,#f6c8bd,#ffe3dc);
-  box-shadow: 0 0 12px rgba(220, 140, 130, .4), var(--ish);
-}
-body[data-ring=candy] .ic {
-  --rbg:repeating-conic-gradient(
-      from 0deg,#ff7aa8 0 12deg,#fff 12deg 24deg);
-  box-shadow: 0 0 12px rgba(255, 122, 168, .35), var(--ish);
-}
-body[data-ring=frame] .ic {
-  --rbg:color-mix(in srgb,var(--sf) 90%,#fff);
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, .09), 0 8px 18px rgba(0, 0, 0, .2);
-}
-body[data-ring=frame] .ic::after {
-  padding: calc(var(--rw,3px) + 3px);
 }
 body[data-ring=halo] .ic {
   box-shadow:
@@ -4311,8 +3060,7 @@ body[data-ring=stitch] .ic {
   outline: var(--rw,3px) solid var(--ac);
   outline-offset: -1px;
 }
-body[data-ring=stitch] .ic::after,
-body[data-ring=pearl] .ic::after {
+body[data-ring=stitch] .ic::after {
   content: "";
   position: absolute;
   inset: 4px;
@@ -4325,26 +3073,6 @@ body[data-ring=pearl] .ic::after {
 }
 body[data-ring=stitch] .ic::after {
   border: 1.5px dashed rgba(255, 255, 255, .95);
-}
-body[data-ring=pearl] .ic::after {
-  inset: 2px;
-  border: calc(var(--rw,3px) + 1px) dotted #fff8ee;
-}
-body[data-ring=glassedge] .ic {
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tx) 14%, transparent), var(--ish);
-}
-body[data-ring=glassedge] .ic::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: none !important;
-  pointer-events: none;
-  z-index: 3;
-  box-shadow:
-    inset 0 0 0 var(--rw,3px) rgba(255, 255, 255, .28),
-    inset 0 0 0 1px rgba(255, 255, 255, .9),
-    inset 0 8px 14px -8px rgba(255, 255, 255, .7) !important;
 }
 body[data-ring=hair] .ic {
   outline: 1px solid color-mix(in srgb, var(--ac) 80%, transparent);
@@ -4419,1065 +3147,10 @@ body[data-ring=bevel] .ic::after {
     inset 2px 0 0 rgba(255, 255, 255, .35),
     inset -2px 0 0 rgba(0, 0, 0, .1) !important;
 }
-#sdlg .mph {
-  grid-column: 1/-1;
-  margin: 8px 2px 0;
-  font-size: calc(10.5px*var(--ts,1));
-  font-weight: 700;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--mu);
-}
-#sdlg .mph:first-child {
-  margin-top: 0;
-}
 #sdlg .fg > .mgh:first-child {
   border-top: 0;
   padding-top: 0;
   margin-top: 0;
-}
-body[data-bgfx=sc-mountains]::before {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23ffd9a0' stop-opacity='0.9'/%3E%3Cstop offset='0.4' stop-color='%23ffd9a0' stop-opacity='0.25'/%3E%3Cstop offset='1' stop-color='%23ffd9a0' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='m0' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd0c0' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23ffd0c0' stop-opacity='0.28'/%3E%3C/linearGradient%3E%3ClinearGradient id='m1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd0c0' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23ffd0c0' stop-opacity='0.28'/%3E%3C/linearGradient%3E%3ClinearGradient id='m2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffd0c0' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23ffd0c0' stop-opacity='0.28'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='400' cy='300' r='150' fill='url(%23g)'/%3E%3Ccircle cx='400' cy='300' r='44' fill='%23ffe6b0'/%3E%3Cpath d='M0 500 L0 320 L58 217 L117 295 L185 185 L247 296 L303 225 L347 276 L424 249 L495 285 L545 229 L607 288 L670 198 L709 281 L785 173 L800 299 L800 500Z' fill='%237a5aa0'/%3E%3Crect x='0' y='300' width='800' height='90' fill='url(%23m0)' /%3E%3Cpath d='M0 500 L0 350 L53 236 L127 318 L182 234 L223 317 L284 217 L321 322 L358 216 L421 329 L498 203 L559 315 L599 281 L656 328 L697 263 L731 318 L784 213 L800 314 L800 500Z' fill='%235a3f86'/%3E%3Crect x='0' y='330' width='800' height='90' fill='url(%23m1)' /%3E%3Cpath d='M0 500 L0 390 L54 284 L116 369 L150 305 L195 355 L258 288 L316 358 L355 300 L395 353 L431 273 L467 358 L515 303 L585 372 L621 266 L676 370 L752 264 L790 363 L800 309 L800 500Z' fill='%233a2a66'/%3E%3Crect x='0' y='370' width='800' height='90' fill='url(%23m2)' /%3E%3Cpath d='M0 500 L0 440 L44 349 L107 410 L149 377 L188 421 L253 383 L310 421 L356 364 L426 414 L459 374 L499 409 L567 342 L637 412 L711 342 L756 410 L800 345 L800 500Z' fill='%231d1538'/%3E%3C/svg%3E") center bottom/max(100%, 96vh) auto no-repeat,
-    radial-gradient(
-      1px 1px at 79% 3%,
-      rgba(255, 255, 255, 0.78),
-      transparent),
-    radial-gradient(
-      1px 1px at 45% 26%,
-      rgba(255, 255, 255, 0.75),
-      transparent),
-    radial-gradient(
-      1px 1px at 5% 34%,
-      rgba(255, 255, 255, 0.55),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 76% 28%,
-      rgba(255, 255, 255, 0.80),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 24% 38%,
-      rgba(255, 255, 255, 0.86),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 4% 22%,
-      rgba(255, 255, 255, 0.52),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 95% 29%,
-      rgba(255, 255, 255, 0.84),
-      transparent),
-    radial-gradient(
-      2px 2px at 44% 20%,
-      rgba(255, 255, 255, 0.61),
-      transparent),
-    radial-gradient(
-      1px 1px at 67% 31%,
-      rgba(255, 255, 255, 0.67),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 42% 37%,
-      rgba(255, 255, 255, 0.96),
-      transparent),
-    radial-gradient(
-      1px 1px at 97% 35%,
-      rgba(255, 255, 255, 0.59),
-      transparent),
-    radial-gradient(
-      1px 1px at 88% 39%,
-      rgba(255, 255, 255, 0.87),
-      transparent),
-    radial-gradient(
-      2px 2px at 43% 33%,
-      rgba(255, 255, 255, 0.97),
-      transparent),
-    radial-gradient(
-      1px 1px at 58% 35%,
-      rgba(255, 255, 255, 0.65),
-      transparent),
-    radial-gradient(
-      2px 2px at 84% 20%,
-      rgba(255, 255, 255, 0.70),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 19% 22%,
-      rgba(255, 255, 255, 0.71),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 66% 5%,
-      rgba(255, 255, 255, 0.54),
-      transparent),
-    radial-gradient(
-      1px 1px at 40% 20%,
-      rgba(255, 255, 255, 0.76),
-      transparent),
-    radial-gradient(
-      1px 1px at 32% 34%,
-      rgba(255, 255, 255, 0.73),
-      transparent),
-    radial-gradient(
-      2px 2px at 40% 8%,
-      rgba(255, 255, 255, 0.80),
-      transparent),
-    radial-gradient(
-      2px 2px at 3% 9%,
-      rgba(255, 255, 255, 0.61),
-      transparent),
-    radial-gradient(
-      2px 2px at 51% 38%,
-      rgba(255, 255, 255, 0.62),
-      transparent),
-    radial-gradient(
-      2px 2px at 89% 27%,
-      rgba(255, 255, 255, 0.68),
-      transparent),
-    radial-gradient(
-      2px 2px at 3% 32%,
-      rgba(255, 255, 255, 0.98),
-      transparent),
-    radial-gradient(
-      2px 2px at 52% 23%,
-      rgba(255, 255, 255, 0.90),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 48% 15%,
-      rgba(255, 255, 255, 0.97),
-      transparent),
-    linear-gradient(
-      180deg,
-      #171244 0%,
-      #43266b 30%,
-      #c2477b 58%,
-      #ff9a5a 82%,
-      #ffd08a 100%);
-}
-body[data-bgfx=sc-lake]::before {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23cfe3ff' stop-opacity='0.9'/%3E%3Cstop offset='0.4' stop-color='%23cfe3ff' stop-opacity='0.25'/%3E%3Cstop offset='1' stop-color='%23cfe3ff' stop-opacity='0'/%3E%3C/radialGradient%3E%3ClinearGradient id='l' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2316335f' stop-opacity='1'/%3E%3Cstop offset='1' stop-color='%23050d1d' stop-opacity='1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='560' cy='140' r='130' fill='url(%23g)'/%3E%3Ccircle cx='560' cy='140' r='38' fill='%23f6f2de'/%3E%3Ccircle cx='548' cy='132' r='7' fill='%23e2dcc0'/%3E%3Ccircle cx='572' cy='150' r='5' fill='%23e2dcc0'/%3E%3Cpath d='M0 500 L0 330 L66 272 L166 315 L235 268 L347 315 L438 289 L492 316 L588 296 L699 318 L770 297 L800 312 L800 500Z' fill='%230b1d38'/%3E%3Crect x='0' y='330' width='800' height='170' fill='url(%23l)'/%3E%3Cellipse cx='560' cy='345' rx='34' ry='2.4' fill='%23f6f2de' opacity='0.55'/%3E%3Cellipse cx='560' cy='362' rx='31' ry='2.4' fill='%23f6f2de' opacity='0.50'/%3E%3Cellipse cx='560' cy='379' rx='48' ry='2.4' fill='%23f6f2de' opacity='0.44'/%3E%3Cellipse cx='560' cy='396' rx='45' ry='2.4' fill='%23f6f2de' opacity='0.39'/%3E%3Cellipse cx='560' cy='413' rx='62' ry='2.4' fill='%23f6f2de' opacity='0.33'/%3E%3Cellipse cx='560' cy='430' rx='59' ry='2.4' fill='%23f6f2de' opacity='0.28'/%3E%3Cellipse cx='560' cy='447' rx='76' ry='2.4' fill='%23f6f2de' opacity='0.22'/%3E%3Cellipse cx='560' cy='464' rx='73' ry='2.4' fill='%23f6f2de' opacity='0.17'/%3E%3Cpath d='M-23 322 L30 256 L83 322Z' fill='%23030c18'/%3E%3Cpath d='M-11 274 L30 208 L71 274Z' fill='%23030c18'/%3E%3Cpath d='M0 227 L30 160 L60 227Z' fill='%23030c18'/%3E%3Crect x='28' y='322' width='4' height='38' fill='%23030c18'/%3E%3Cpath d='M48 330 L90 278 L132 330Z' fill='%23030c18'/%3E%3Cpath d='M57 292 L90 240 L123 292Z' fill='%23030c18'/%3E%3Cpath d='M66 255 L90 202 L114 255Z' fill='%23030c18'/%3E%3Crect x='88' y='330' width='4' height='30' fill='%23030c18'/%3E%3Cpath d='M91 318 L150 244 L209 318Z' fill='%23030c18'/%3E%3Cpath d='M104 266 L150 192 L196 266Z' fill='%23030c18'/%3E%3Cpath d='M117 213 L150 140 L183 213Z' fill='%23030c18'/%3E%3Crect x='148' y='318' width='4' height='42' fill='%23030c18'/%3E%3Cpath d='M179 334 L215 288 L251 334Z' fill='%23030c18'/%3E%3Cpath d='M187 302 L215 256 L243 302Z' fill='%23030c18'/%3E%3Cpath d='M195 269 L215 224 L235 269Z' fill='%23030c18'/%3E%3Crect x='213' y='334' width='4' height='26' fill='%23030c18'/%3E%3Cpath d='M714 320 L770 250 L826 320Z' fill='%23030c18'/%3E%3Cpath d='M726 270 L770 200 L814 270Z' fill='%23030c18'/%3E%3Cpath d='M739 220 L770 150 L801 220Z' fill='%23030c18'/%3E%3Crect x='768' y='320' width='4' height='40' fill='%23030c18'/%3E%3Cpath d='M673 330 L715 278 L757 330Z' fill='%23030c18'/%3E%3Cpath d='M682 292 L715 240 L748 292Z' fill='%23030c18'/%3E%3Cpath d='M691 255 L715 202 L739 255Z' fill='%23030c18'/%3E%3Crect x='713' y='330' width='4' height='30' fill='%23030c18'/%3E%3Cpath d='M595 317 L655 242 L715 317Z' fill='%23030c18'/%3E%3Cpath d='M608 263 L655 188 L702 263Z' fill='%23030c18'/%3E%3Cpath d='M621 210 L655 134 L689 210Z' fill='%23030c18'/%3E%3Crect x='653' y='317' width='4' height='43' fill='%23030c18'/%3E%3Cpath d='M565 335 L600 291 L635 335Z' fill='%23030c18'/%3E%3Cpath d='M573 304 L600 260 L627 304Z' fill='%23030c18'/%3E%3Cpath d='M580 272 L600 229 L620 272Z' fill='%23030c18'/%3E%3Crect x='598' y='335' width='4' height='25' fill='%23030c18'/%3E%3C/svg%3E") center bottom/max(100%, 96vh) auto no-repeat,
-    radial-gradient(
-      1px 1px at 37% 10%,
-      rgba(255, 255, 255, 0.55),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 22% 3%,
-      rgba(255, 255, 255, 0.63),
-      transparent),
-    radial-gradient(
-      1px 1px at 63% 44%,
-      rgba(255, 255, 255, 1.00),
-      transparent),
-    radial-gradient(
-      2px 2px at 54% 25%,
-      rgba(255, 255, 255, 0.97),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 86% 21%,
-      rgba(255, 255, 255, 0.95),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 43% 49%,
-      rgba(255, 255, 255, 0.95),
-      transparent),
-    radial-gradient(
-      1px 1px at 25% 2%,
-      rgba(255, 255, 255, 0.78),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 51% 20%,
-      rgba(255, 255, 255, 0.59),
-      transparent),
-    radial-gradient(
-      2px 2px at 19% 49%,
-      rgba(255, 255, 255, 0.84),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 89% 42%,
-      rgba(255, 255, 255, 0.87),
-      transparent),
-    radial-gradient(
-      2px 2px at 96% 53%,
-      rgba(255, 255, 255, 0.68),
-      transparent),
-    radial-gradient(
-      1px 1px at 40% 41%,
-      rgba(255, 255, 255, 0.98),
-      transparent),
-    radial-gradient(
-      2px 2px at 29% 28%,
-      rgba(255, 255, 255, 0.62),
-      transparent),
-    radial-gradient(
-      2px 2px at 36% 49%,
-      rgba(255, 255, 255, 0.92),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 72% 31%,
-      rgba(255, 255, 255, 0.68),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 23% 19%,
-      rgba(255, 255, 255, 0.74),
-      transparent),
-    radial-gradient(
-      1px 1px at 61% 43%,
-      rgba(255, 255, 255, 0.94),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 94% 39%,
-      rgba(255, 255, 255, 0.65),
-      transparent),
-    radial-gradient(
-      2px 2px at 51% 34%,
-      rgba(255, 255, 255, 0.78),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 22% 29%,
-      rgba(255, 255, 255, 0.66),
-      transparent),
-    radial-gradient(
-      2px 2px at 77% 19%,
-      rgba(255, 255, 255, 0.94),
-      transparent),
-    radial-gradient(
-      1px 1px at 20% 41%,
-      rgba(255, 255, 255, 0.95),
-      transparent),
-    radial-gradient(
-      1px 1px at 7% 33%,
-      rgba(255, 255, 255, 0.79),
-      transparent),
-    radial-gradient(
-      1px 1px at 15% 15%,
-      rgba(255, 255, 255, 0.88),
-      transparent),
-    radial-gradient(
-      1px 1px at 8% 49%,
-      rgba(255, 255, 255, 0.97),
-      transparent),
-    radial-gradient(
-      1px 1px at 37% 14%,
-      rgba(255, 255, 255, 0.53),
-      transparent),
-    radial-gradient(
-      1px 1px at 94% 2%,
-      rgba(255, 255, 255, 0.54),
-      transparent),
-    radial-gradient(
-      1px 1px at 14% 52%,
-      rgba(255, 255, 255, 0.69),
-      transparent),
-    radial-gradient(
-      1px 1px at 2% 33%,
-      rgba(255, 255, 255, 0.76),
-      transparent),
-    radial-gradient(
-      1px 1px at 5% 20%,
-      rgba(255, 255, 255, 0.58),
-      transparent),
-    radial-gradient(
-      2px 2px at 74% 16%,
-      rgba(255, 255, 255, 0.81),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 45% 42%,
-      rgba(255, 255, 255, 0.52),
-      transparent),
-    radial-gradient(
-      1px 1px at 75% 48%,
-      rgba(255, 255, 255, 0.95),
-      transparent),
-    radial-gradient(
-      1px 1px at 24% 37%,
-      rgba(255, 255, 255, 0.74),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 4% 44%,
-      rgba(255, 255, 255, 0.92),
-      transparent),
-    radial-gradient(
-      1px 1px at 77% 27%,
-      rgba(255, 255, 255, 0.76),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 94% 15%,
-      rgba(255, 255, 255, 0.57),
-      transparent),
-    radial-gradient(
-      2px 2px at 65% 39%,
-      rgba(255, 255, 255, 0.99),
-      transparent),
-    radial-gradient(
-      1px 1px at 26% 8%,
-      rgba(255, 255, 255, 0.84),
-      transparent),
-    radial-gradient(
-      1px 1px at 63% 28%,
-      rgba(255, 255, 255, 0.55),
-      transparent),
-    radial-gradient(
-      1px 1px at 24% 25%,
-      rgba(255, 255, 255, 1.00),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 24% 44%,
-      rgba(255, 255, 255, 0.54),
-      transparent),
-    radial-gradient(
-      2px 2px at 27% 24%,
-      rgba(255, 255, 255, 0.85),
-      transparent),
-    radial-gradient(
-      2px 2px at 17% 22%,
-      rgba(255, 255, 255, 0.88),
-      transparent),
-    radial-gradient(
-      1px 1px at 71% 14%,
-      rgba(255, 255, 255, 0.56),
-      transparent),
-    radial-gradient(
-      1px 1px at 74% 7%,
-      rgba(255, 255, 255, 0.51),
-      transparent),
-    radial-gradient(
-      1px 1px at 47% 18%,
-      rgba(255, 255, 255, 0.76),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 89% 53%,
-      rgba(255, 255, 255, 0.61),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 4% 33%,
-      rgba(255, 255, 255, 0.71),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 58% 51%,
-      rgba(255, 255, 255, 0.96),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 52% 51%,
-      rgba(255, 255, 255, 0.68),
-      transparent),
-    radial-gradient(
-      2px 2px at 68% 51%,
-      rgba(255, 255, 255, 0.68),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 68% 6%,
-      rgba(255, 255, 255, 0.51),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 76% 46%,
-      rgba(255, 255, 255, 0.60),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 63% 26%,
-      rgba(255, 255, 255, 0.53),
-      transparent),
-    radial-gradient(
-      2px 2px at 3% 2%,
-      rgba(255, 255, 255, 0.81),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 9% 42%,
-      rgba(255, 255, 255, 0.97),
-      transparent),
-    radial-gradient(
-      1px 1px at 38% 40%,
-      rgba(255, 255, 255, 0.56),
-      transparent),
-    radial-gradient(
-      1px 1px at 40% 8%,
-      rgba(255, 255, 255, 0.88),
-      transparent),
-    radial-gradient(
-      1px 1px at 61% 19%,
-      rgba(255, 255, 255, 0.56),
-      transparent),
-    linear-gradient(
-      180deg,
-      #040817 0%,
-      #0a1838 45%,
-      #16335f 80%,
-      #1f4a73 100%);
-}
-body[data-bgfx=sc-aurora]::before {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'%3E%3Cdefs%3E%3Cfilter id='b' x='-30%25' y='-60%25' width='160%25' height='220%25'%3E%3CfeGaussianBlur stdDeviation='14'/%3E%3C/filter%3E%3ClinearGradient id='a1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%232fffc4' stop-opacity='0'/%3E%3Cstop offset='0.45' stop-color='%232fffc4' stop-opacity='0.85'/%3E%3Cstop offset='1' stop-color='%232fffc4' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='a2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%237bff6a' stop-opacity='0'/%3E%3Cstop offset='0.5' stop-color='%237bff6a' stop-opacity='0.7'/%3E%3Cstop offset='1' stop-color='%237bff6a' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='a3' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23b46bff' stop-opacity='0'/%3E%3Cstop offset='0.5' stop-color='%23b46bff' stop-opacity='0.75'/%3E%3Cstop offset='1' stop-color='%23b46bff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 150 C150 30 300 210 450 70 S700 10 800 100 L800 250 C650 180 500 280 350 200 S100 280 0 210Z' fill='url(%23a3)' filter='url(%23b)'/%3E%3Cpath d='M0 200 C150 80 300 260 450 120 S700 60 800 150 L800 300 C650 230 500 330 350 250 S100 330 0 260Z' fill='url(%23a1)' filter='url(%23b)'/%3E%3Cpath d='M0 240 C150 120 300 300 450 160 S700 100 800 190 L800 340 C650 270 500 370 350 290 S100 370 0 300Z' fill='url(%23a2)' filter='url(%23b)'/%3E%3Cpath d='M0 500 L0 404 Q0 404 100 397 Q200 390 300 399 Q400 409 500 390 Q600 372 700 389 L800 405 V500Z' fill='%239fb8d0'/%3E%3Cpath d='M0 500 L0 407 Q0 407 80 429 Q160 451 240 435 Q320 419 400 425 Q480 431 560 420 Q640 409 720 422 L800 434 V500Z' fill='%23dfeaf5'/%3E%3Cpath d='M0 500 L0 476 Q0 476 100 472 Q200 468 300 474 Q400 481 500 477 Q600 473 700 470 L800 466 V500Z' fill='%23f4f9ff'/%3E%3Cpath d='M39 433 L70 394 L101 433Z' fill='%230a1f2e'/%3E%3Cpath d='M46 406 L70 367 L94 406Z' fill='%230a1f2e'/%3E%3Cpath d='M53 378 L70 340 L87 378Z' fill='%230a1f2e'/%3E%3Crect x='68' y='433' width='4' height='22' fill='%230a1f2e'/%3E%3Cpath d='M98 439 L120 411 L142 439Z' fill='%230a1f2e'/%3E%3Cpath d='M103 419 L120 391 L137 419Z' fill='%230a1f2e'/%3E%3Cpath d='M107 399 L120 371 L133 399Z' fill='%230a1f2e'/%3E%3Crect x='118' y='439' width='4' height='16' fill='%230a1f2e'/%3E%3Cpath d='M656 431 L690 389 L724 431Z' fill='%230a1f2e'/%3E%3Cpath d='M664 401 L690 359 L716 401Z' fill='%230a1f2e'/%3E%3Cpath d='M671 371 L690 329 L709 371Z' fill='%230a1f2e'/%3E%3Crect x='688' y='431' width='4' height='24' fill='%230a1f2e'/%3E%3Cpath d='M715 437 L740 406 L765 437Z' fill='%230a1f2e'/%3E%3Cpath d='M720 414 L740 383 L760 414Z' fill='%230a1f2e'/%3E%3Cpath d='M726 392 L740 360 L754 392Z' fill='%230a1f2e'/%3E%3Crect x='738' y='437' width='4' height='18' fill='%230a1f2e'/%3E%3Cpath d='M620 441 L640 416 L660 441Z' fill='%230a1f2e'/%3E%3Cpath d='M625 424 L640 399 L655 424Z' fill='%230a1f2e'/%3E%3Cpath d='M629 406 L640 382 L651 406Z' fill='%230a1f2e'/%3E%3Crect x='638' y='441' width='4' height='14' fill='%230a1f2e'/%3E%3C/svg%3E") center bottom/max(100%, 96vh) auto no-repeat,
-    radial-gradient(
-      2px 2px at 36% 42%,
-      rgba(255, 255, 255, 0.63),
-      transparent),
-    radial-gradient(
-      2px 2px at 47% 57%,
-      rgba(255, 255, 255, 0.51),
-      transparent),
-    radial-gradient(
-      1px 1px at 13% 29%,
-      rgba(255, 255, 255, 0.95),
-      transparent),
-    radial-gradient(
-      1px 1px at 12% 16%,
-      rgba(255, 255, 255, 0.69),
-      transparent),
-    radial-gradient(
-      1px 1px at 19% 52%,
-      rgba(255, 255, 255, 0.70),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 79% 9%,
-      rgba(255, 255, 255, 0.58),
-      transparent),
-    radial-gradient(
-      2px 2px at 15% 58%,
-      rgba(255, 255, 255, 0.72),
-      transparent),
-    radial-gradient(
-      1px 1px at 23% 59%,
-      rgba(255, 255, 255, 0.60),
-      transparent),
-    radial-gradient(
-      1px 1px at 94% 33%,
-      rgba(255, 255, 255, 0.64),
-      transparent),
-    radial-gradient(
-      1px 1px at 95% 13%,
-      rgba(255, 255, 255, 0.59),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 37% 11%,
-      rgba(255, 255, 255, 0.65),
-      transparent),
-    radial-gradient(
-      1px 1px at 34% 49%,
-      rgba(255, 255, 255, 0.63),
-      transparent),
-    radial-gradient(
-      2px 2px at 67% 21%,
-      rgba(255, 255, 255, 0.50),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 31% 42%,
-      rgba(255, 255, 255, 0.68),
-      transparent),
-    radial-gradient(
-      1px 1px at 70% 4%,
-      rgba(255, 255, 255, 0.74),
-      transparent),
-    radial-gradient(
-      1px 1px at 36% 25%,
-      rgba(255, 255, 255, 0.97),
-      transparent),
-    radial-gradient(
-      2px 2px at 37% 35%,
-      rgba(255, 255, 255, 0.89),
-      transparent),
-    radial-gradient(
-      1px 1px at 70% 38%,
-      rgba(255, 255, 255, 0.73),
-      transparent),
-    radial-gradient(
-      1px 1px at 26% 49%,
-      rgba(255, 255, 255, 0.56),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 36% 32%,
-      rgba(255, 255, 255, 0.67),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 74% 48%,
-      rgba(255, 255, 255, 0.55),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 93% 6%,
-      rgba(255, 255, 255, 0.52),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 37% 10%,
-      rgba(255, 255, 255, 0.76),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 54% 19%,
-      rgba(255, 255, 255, 0.96),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 79% 38%,
-      rgba(255, 255, 255, 0.65),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 18% 4%,
-      rgba(255, 255, 255, 1.00),
-      transparent),
-    radial-gradient(
-      2px 2px at 41% 15%,
-      rgba(255, 255, 255, 0.77),
-      transparent),
-    radial-gradient(
-      2px 2px at 26% 39%,
-      rgba(255, 255, 255, 0.67),
-      transparent),
-    radial-gradient(
-      1px 1px at 90% 3%,
-      rgba(255, 255, 255, 0.53),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 22% 59%,
-      rgba(255, 255, 255, 0.67),
-      transparent),
-    radial-gradient(
-      2px 2px at 63% 47%,
-      rgba(255, 255, 255, 0.97),
-      transparent),
-    radial-gradient(
-      1px 1px at 38% 4%,
-      rgba(255, 255, 255, 0.58),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 46% 60%,
-      rgba(255, 255, 255, 0.65),
-      transparent),
-    radial-gradient(
-      1px 1px at 46% 30%,
-      rgba(255, 255, 255, 0.99),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 30% 25%,
-      rgba(255, 255, 255, 0.74),
-      transparent),
-    radial-gradient(
-      1px 1px at 81% 32%,
-      rgba(255, 255, 255, 0.56),
-      transparent),
-    radial-gradient(
-      1px 1px at 50% 21%,
-      rgba(255, 255, 255, 0.81),
-      transparent),
-    radial-gradient(
-      1px 1px at 51% 33%,
-      rgba(255, 255, 255, 0.75),
-      transparent),
-    radial-gradient(
-      2px 2px at 77% 47%,
-      rgba(255, 255, 255, 0.68),
-      transparent),
-    radial-gradient(
-      2px 2px at 75% 22%,
-      rgba(255, 255, 255, 0.83),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 27% 59%,
-      rgba(255, 255, 255, 0.92),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 35% 12%,
-      rgba(255, 255, 255, 0.98),
-      transparent),
-    radial-gradient(
-      1px 1px at 76% 20%,
-      rgba(255, 255, 255, 0.74),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 80% 39%,
-      rgba(255, 255, 255, 0.73),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 64% 45%,
-      rgba(255, 255, 255, 0.67),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 83% 52%,
-      rgba(255, 255, 255, 0.68),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 94% 32%,
-      rgba(255, 255, 255, 0.99),
-      transparent),
-    radial-gradient(
-      2px 2px at 21% 22%,
-      rgba(255, 255, 255, 0.99),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 10% 41%,
-      rgba(255, 255, 255, 0.64),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 77% 35%,
-      rgba(255, 255, 255, 0.59),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 55% 52%,
-      rgba(255, 255, 255, 0.65),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 5% 10%,
-      rgba(255, 255, 255, 0.86),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 19% 46%,
-      rgba(255, 255, 255, 0.81),
-      transparent),
-    radial-gradient(
-      1px 1px at 6% 29%,
-      rgba(255, 255, 255, 0.82),
-      transparent),
-    radial-gradient(
-      1px 1px at 88% 8%,
-      rgba(255, 255, 255, 0.58),
-      transparent),
-    radial-gradient(
-      1px 1px at 55% 26%,
-      rgba(255, 255, 255, 0.74),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 61% 36%,
-      rgba(255, 255, 255, 0.69),
-      transparent),
-    radial-gradient(
-      1px 1px at 38% 22%,
-      rgba(255, 255, 255, 0.86),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 85% 42%,
-      rgba(255, 255, 255, 0.93),
-      transparent),
-    radial-gradient(
-      2px 2px at 5% 37%,
-      rgba(255, 255, 255, 0.69),
-      transparent),
-    radial-gradient(
-      1px 1px at 51% 57%,
-      rgba(255, 255, 255, 0.65),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 81% 26%,
-      rgba(255, 255, 255, 0.98),
-      transparent),
-    radial-gradient(
-      2px 2px at 37% 9%,
-      rgba(255, 255, 255, 0.82),
-      transparent),
-    radial-gradient(
-      2px 2px at 48% 13%,
-      rgba(255, 255, 255, 0.69),
-      transparent),
-    radial-gradient(
-      1px 1px at 36% 54%,
-      rgba(255, 255, 255, 0.80),
-      transparent),
-    radial-gradient(
-      1px 1px at 33% 55%,
-      rgba(255, 255, 255, 0.69),
-      transparent),
-    radial-gradient(
-      2px 2px at 62% 54%,
-      rgba(255, 255, 255, 0.57),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 96% 30%,
-      rgba(255, 255, 255, 0.71),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 38% 58%,
-      rgba(255, 255, 255, 0.99),
-      transparent),
-    radial-gradient(
-      1px 1px at 27% 59%,
-      rgba(255, 255, 255, 0.80),
-      transparent),
-    linear-gradient(
-      180deg,
-      #02060f 0%,
-      #07162b 48%,
-      #0b2a3f 80%,
-      #0e3a4a 100%);
-}
-body[data-bgfx=sc-galaxy]::before {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 800'%3E%3Cdefs%3E%3CradialGradient id='p'%3E%3Cstop offset='0' stop-color='%234b37b0' stop-opacity='1'/%3E%3Cstop offset='0.8' stop-color='%23150d45' stop-opacity='1'/%3E%3Cstop offset='1' stop-color='%2307041a' stop-opacity='1'/%3E%3C/radialGradient%3E%3Cfilter id='b' x='-10%25' y='-10%25' width='120%25' height='120%25'%3E%3CfeGaussianBlur stdDeviation='9'/%3E%3C/filter%3E%3C/defs%3E%3Ccircle cx='-330' cy='400' r='575' fill='none' stroke='%239a86ff' stroke-width='26' opacity='.55' filter='url(%23b)'/%3E%3Ccircle cx='-330' cy='400' r='560' fill='url(%23p)'/%3E%3Ccircle cx='-330' cy='400' r='560' fill='none' stroke='%23b9acff' stroke-width='3' opacity='.85'/%3E%3C/svg%3E") center/cover no-repeat,
-    radial-gradient(
-      2px 2px at 49% 20%,
-      rgba(255, 255, 255, 0.91),
-      transparent),
-    radial-gradient(
-      1px 1px at 58% 72%,
-      rgba(255, 255, 255, 0.57),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 4% 37%,
-      rgba(255, 255, 255, 0.66),
-      transparent),
-    radial-gradient(
-      1px 1px at 42% 41%,
-      rgba(255, 255, 255, 0.86),
-      transparent),
-    radial-gradient(
-      1px 1px at 55% 61%,
-      rgba(255, 255, 255, 0.60),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 61% 8%,
-      rgba(255, 255, 255, 0.83),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 11% 60%,
-      rgba(255, 255, 255, 0.67),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 11% 16%,
-      rgba(255, 255, 255, 0.72),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 6% 68%,
-      rgba(255, 255, 255, 0.55),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 82% 15%,
-      rgba(255, 255, 255, 0.74),
-      transparent),
-    radial-gradient(
-      2px 2px at 69% 61%,
-      rgba(255, 255, 255, 0.82),
-      transparent),
-    radial-gradient(
-      1px 1px at 26% 33%,
-      rgba(255, 255, 255, 0.82),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 11% 66%,
-      rgba(255, 255, 255, 0.79),
-      transparent),
-    radial-gradient(
-      2px 2px at 60% 21%,
-      rgba(255, 255, 255, 0.60),
-      transparent),
-    radial-gradient(
-      1px 1px at 23% 45%,
-      rgba(255, 255, 255, 0.69),
-      transparent),
-    radial-gradient(
-      2px 2px at 77% 2%,
-      rgba(255, 255, 255, 0.51),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 66% 47%,
-      rgba(255, 255, 255, 0.78),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 39% 10%,
-      rgba(255, 255, 255, 0.69),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 43% 56%,
-      rgba(255, 255, 255, 0.53),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 44% 61%,
-      rgba(255, 255, 255, 0.55),
-      transparent),
-    radial-gradient(
-      1px 1px at 66% 67%,
-      rgba(255, 255, 255, 0.95),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 38% 7%,
-      rgba(255, 255, 255, 0.89),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 70% 31%,
-      rgba(255, 255, 255, 0.74),
-      transparent),
-    radial-gradient(
-      1px 1px at 67% 34%,
-      rgba(255, 255, 255, 0.60),
-      transparent),
-    radial-gradient(
-      1px 1px at 54% 20%,
-      rgba(255, 255, 255, 0.51),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 50% 25%,
-      rgba(255, 255, 255, 0.59),
-      transparent),
-    radial-gradient(
-      2px 2px at 41% 66%,
-      rgba(255, 255, 255, 0.63),
-      transparent),
-    radial-gradient(
-      2px 2px at 60% 50%,
-      rgba(255, 255, 255, 0.74),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 38% 24%,
-      rgba(255, 255, 255, 0.57),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 65% 73%,
-      rgba(255, 255, 255, 0.66),
-      transparent),
-    radial-gradient(
-      2px 2px at 60% 25%,
-      rgba(255, 255, 255, 0.69),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 72% 13%,
-      rgba(255, 255, 255, 0.99),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 62% 72%,
-      rgba(255, 255, 255, 0.78),
-      transparent),
-    radial-gradient(
-      1px 1px at 76% 9%,
-      rgba(255, 255, 255, 0.52),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 92% 64%,
-      rgba(255, 255, 255, 0.68),
-      transparent),
-    radial-gradient(
-      1px 1px at 17% 21%,
-      rgba(255, 255, 255, 0.96),
-      transparent),
-    radial-gradient(
-      1px 1px at 77% 61%,
-      rgba(255, 255, 255, 0.71),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 24% 28%,
-      rgba(255, 255, 255, 0.54),
-      transparent),
-    radial-gradient(
-      1px 1px at 25% 25%,
-      rgba(255, 255, 255, 0.84),
-      transparent),
-    radial-gradient(
-      1px 1px at 11% 9%,
-      rgba(255, 255, 255, 0.81),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 88% 48%,
-      rgba(255, 255, 255, 0.73),
-      transparent),
-    radial-gradient(
-      2px 2px at 82% 7%,
-      rgba(255, 255, 255, 0.56),
-      transparent),
-    radial-gradient(
-      2px 2px at 27% 63%,
-      rgba(255, 255, 255, 0.82),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 4% 48%,
-      rgba(255, 255, 255, 0.75),
-      transparent),
-    radial-gradient(
-      1px 1px at 44% 59%,
-      rgba(255, 255, 255, 0.95),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 48% 44%,
-      rgba(255, 255, 255, 0.78),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 29% 71%,
-      rgba(255, 255, 255, 0.99),
-      transparent),
-    radial-gradient(
-      1px 1px at 28% 21%,
-      rgba(255, 255, 255, 0.75),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 91% 3%,
-      rgba(255, 255, 255, 0.72),
-      transparent),
-    radial-gradient(
-      1px 1px at 60% 19%,
-      rgba(255, 255, 255, 0.62),
-      transparent),
-    radial-gradient(
-      1px 1px at 34% 3%,
-      rgba(255, 255, 255, 0.87),
-      transparent),
-    radial-gradient(
-      1px 1px at 35% 7%,
-      rgba(255, 255, 255, 0.85),
-      transparent),
-    radial-gradient(
-      1px 1px at 15% 56%,
-      rgba(255, 255, 255, 0.70),
-      transparent),
-    radial-gradient(
-      1px 1px at 36% 73%,
-      rgba(255, 255, 255, 0.56),
-      transparent),
-    radial-gradient(
-      1px 1px at 16% 22%,
-      rgba(255, 255, 255, 0.76),
-      transparent),
-    radial-gradient(
-      1px 1px at 84% 60%,
-      rgba(255, 255, 255, 0.75),
-      transparent),
-    radial-gradient(
-      1px 1px at 71% 10%,
-      rgba(255, 255, 255, 0.85),
-      transparent),
-    radial-gradient(
-      1px 1px at 97% 43%,
-      rgba(255, 255, 255, 0.88),
-      transparent),
-    radial-gradient(
-      1px 1px at 57% 15%,
-      rgba(255, 255, 255, 0.89),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 53% 2%,
-      rgba(255, 255, 255, 0.93),
-      transparent),
-    radial-gradient(
-      2px 2px at 66% 54%,
-      rgba(255, 255, 255, 0.78),
-      transparent),
-    radial-gradient(
-      2px 2px at 38% 50%,
-      rgba(255, 255, 255, 0.90),
-      transparent),
-    radial-gradient(
-      1px 1px at 62% 29%,
-      rgba(255, 255, 255, 0.58),
-      transparent),
-    radial-gradient(
-      1px 1px at 47% 5%,
-      rgba(255, 255, 255, 0.51),
-      transparent),
-    radial-gradient(
-      2px 2px at 37% 3%,
-      rgba(255, 255, 255, 0.55),
-      transparent),
-    radial-gradient(
-      2px 2px at 41% 58%,
-      rgba(255, 255, 255, 0.61),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 9% 43%,
-      rgba(255, 255, 255, 0.55),
-      transparent),
-    radial-gradient(
-      1px 1px at 65% 10%,
-      rgba(255, 255, 255, 0.58),
-      transparent),
-    radial-gradient(
-      1px 1px at 19% 52%,
-      rgba(255, 255, 255, 0.85),
-      transparent),
-    radial-gradient(
-      1px 1px at 67% 55%,
-      rgba(255, 255, 255, 0.88),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 24% 61%,
-      rgba(255, 255, 255, 0.63),
-      transparent),
-    radial-gradient(
-      2px 2px at 23% 45%,
-      rgba(255, 255, 255, 0.89),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 72% 73%,
-      rgba(255, 255, 255, 0.76),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 11% 45%,
-      rgba(255, 255, 255, 0.89),
-      transparent),
-    radial-gradient(
-      1px 1px at 68% 18%,
-      rgba(255, 255, 255, 0.68),
-      transparent),
-    radial-gradient(
-      1px 1px at 68% 26%,
-      rgba(255, 255, 255, 0.68),
-      transparent),
-    radial-gradient(
-      1px 1px at 5% 26%,
-      rgba(255, 255, 255, 0.67),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 82% 7%,
-      rgba(255, 255, 255, 0.50),
-      transparent),
-    radial-gradient(
-      2px 2px at 24% 10%,
-      rgba(255, 255, 255, 0.81),
-      transparent),
-    radial-gradient(
-      2px 2px at 96% 29%,
-      rgba(255, 255, 255, 0.59),
-      transparent),
-    radial-gradient(
-      2px 2px at 52% 62%,
-      rgba(255, 255, 255, 0.71),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 31% 3%,
-      rgba(255, 255, 255, 0.63),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 19% 9%,
-      rgba(255, 255, 255, 0.55),
-      transparent),
-    radial-gradient(
-      1px 1px at 14% 45%,
-      rgba(255, 255, 255, 0.76),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 85% 58%,
-      rgba(255, 255, 255, 0.74),
-      transparent),
-    radial-gradient(
-      2px 2px at 47% 63%,
-      rgba(255, 255, 255, 0.91),
-      transparent),
-    radial-gradient(
-      1.6px 1.6px at 90% 65%,
-      rgba(255, 255, 255, 0.58),
-      transparent),
-    radial-gradient(
-      1px 1px at 26% 11%,
-      rgba(255, 255, 255, 0.67),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 67% 18%,
-      rgba(255, 255, 255, 0.79),
-      transparent),
-    radial-gradient(
-      1.3px 1.3px at 41% 47%,
-      rgba(255, 255, 255, 0.59),
-      transparent),
-    radial-gradient(
-      ellipse at 28% 22%,
-      rgba(180, 80, 255, .55),
-      transparent 55%),
-    radial-gradient(
-      ellipse at 78% 38%,
-      rgba(255, 80, 160, .42),
-      transparent 50%),
-    radial-gradient(
-      ellipse at 50% 75%,
-      rgba(60, 120, 255, .42),
-      transparent 55%),
-    #05030f;
-}
-body[data-bgfx=sc-hills]::before {
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 500'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23fff3a8' stop-opacity='0.9'/%3E%3Cstop offset='0.4' stop-color='%23fff3a8' stop-opacity='0.25'/%3E%3Cstop offset='1' stop-color='%23fff3a8' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='620' cy='150' r='110' fill='url(%23g)'/%3E%3Ccircle cx='620' cy='150' r='36' fill='%23fff6b0'/%3E%3Cg fill='%23fff' opacity='.92'%3E%3Cellipse cx='160' cy='110' rx='60' ry='20'/%3E%3Cellipse cx='190' cy='96' rx='36' ry='20'/%3E%3Cellipse cx='130' cy='102' rx='30' ry='16'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.92'%3E%3Cellipse cx='380' cy='70' rx='48' ry='16'/%3E%3Cellipse cx='404' cy='59' rx='29' ry='16'/%3E%3Cellipse cx='356' cy='64' rx='24' ry='13'/%3E%3C/g%3E%3Cg fill='%23fff' opacity='.92'%3E%3Cellipse cx='700' cy='60' rx='42' ry='14'/%3E%3Cellipse cx='721' cy='50' rx='25' ry='14'/%3E%3Cellipse cx='679' cy='54' rx='21' ry='11'/%3E%3C/g%3E%3Cpath d='M0 500 L0 315 Q0 315 80 305 Q160 294 240 306 Q320 319 400 297 Q480 275 560 289 Q640 303 720 308 L800 313 V500Z' fill='%23b5e07a'/%3E%3Cpath d='M0 500 L0 350 Q0 350 80 348 Q160 345 240 335 Q320 325 400 345 Q480 364 560 364 Q640 364 720 349 L800 335 V500Z' fill='%238fd163'/%3E%3Cpath d='M0 500 L0 367 Q0 367 80 396 Q160 425 240 395 Q320 364 400 392 Q480 420 560 411 Q640 403 720 386 L800 370 V500Z' fill='%235fb455'/%3E%3Cpath d='M0 500 L0 448 Q0 448 80 453 Q160 457 240 439 Q320 420 400 433 Q480 446 560 458 Q640 470 720 450 L800 430 V500Z' fill='%233f9b4a'/%3E%3Cpath d='M0 500 L0 486 Q0 486 80 483 Q160 480 240 484 Q320 488 400 479 Q480 470 560 486 Q640 502 720 485 L800 467 V500Z' fill='%232a7a3a'/%3E%3C/svg%3E") center bottom/max(100%, 96vh) auto no-repeat,
-    linear-gradient(transparent, transparent),
-    linear-gradient(
-      180deg,
-      #5cb9ff 0%,
-      #a8e0ff 45%,
-      #ffeec8 85%,
-      #fff7e0 100%);
 }
 :root:not([data-t=dark]) body[data-bgfx^=sc-]::before {
   opacity: calc(var(--bgs,1)*.55);
@@ -5818,20 +3491,9 @@ body.quiet .col {
     scale: 1;
   }
 }
-@keyframes wEnter {
-  from {
-    opacity: 0;
-    translate: 0 10px;
-  }
-}
 main.intro :is(.ic, .col, .pin) {
   animation: tEnter calc(.5s*var(--esp,1)) cubic-bezier(.22, 1, .36, 1) backwards;
   animation-delay: calc(min(var(--i,0), 18)*18ms*var(--esp,1));
-}
-main.intro .wrow,
-body:is([data-tsw^=ic-]) main.sw .wrow {
-  animation: wEnter calc(.45s*var(--esp,1)) ease-out backwards;
-  animation-delay: calc(min(var(--i,0), 14)*35ms*var(--esp,1));
 }
 body[data-tsw=ic-soft] :is(main.intro, main.sw) :is(.ic, .col, .pin) {
   animation: tEnter calc(0.35s*var(--esp,1)) ease-out backwards;
@@ -5921,14 +3583,11 @@ body[data-tsw=rise] main.sw {
 body:is([data-tsw=none], [data-tsw^=ic-]) main.sw {
   animation: none;
 }
-html.vt main.sw {
-  animation: none;
-}
 main.sw,
 main.intro {
   will-change: transform, opacity;
 }
-body:is([data-motion=off], [data-lite="1"]) :is(.card, .ic, .col, .pin, .wrow) {
+body:is([data-motion=off], [data-lite="1"]) :is(.card, .ic, .col, .pin) {
   animation: none !important;
 }
 body:is([data-motion=off], [data-lite="1"]) .ic::before {
@@ -5949,7 +3608,7 @@ body[data-lite="1"] main.sw {
   animation-duration: .3s !important;
 }
 @media (prefers-reduced-motion: reduce) {
-  html:not([data-rm=ignore]) :is(.card, .ic, .col, .pin, .wrow, main.sw, main.intro) {
+  html:not([data-rm=ignore]) :is(.card, .ic, .col, .pin, main.sw, main.intro) {
     animation: none !important;
   }
   html:not([data-rm=ignore]) .ic::before {
@@ -6017,23 +3676,6 @@ body[data-lite="1"] main.sw {
   display: grid;
   gap: 10px;
 }
-#bgb .r1 {
-  display: grid;
-  grid-template-columns: 48px 1fr 48px;
-  align-items: center;
-  gap: 8px;
-}
-#bgb .r1 button {
-  height: 46px;
-  border-radius: 14px;
-  background: var(--fill);
-  font-size: 24px;
-  line-height: 1;
-  color: var(--tx);
-}
-#bgb .r1 button:active {
-  background: var(--fill2);
-}
 #bgb .nm {
   text-align: center;
   min-width: 0;
@@ -6049,16 +3691,6 @@ body[data-lite="1"] main.sw {
   color: var(--mu);
   font-size: calc(12px*var(--ts,1));
 }
-#bgb .r2 {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  gap: 8px;
-}
-#bgb .r2 .btn {
-  min-height: 40px;
-  font-size: calc(13px*var(--ts,1));
-  padding: 0 6px;
-}
 .top {
   transition: opacity .25s;
 }
@@ -6069,9 +3701,6 @@ body.browsing :is(.top, .fab) {
 body.browsing.hideicons main {
   opacity: 0;
   transition: opacity .25s;
-}
-#bgb .r2:has(.btn[hidden]) {
-  grid-template-columns: 1fr 1fr;
 }
 header {
   min-width: 0;
@@ -6150,9 +3779,7 @@ body {
 }
 #tags .chip,
 body[data-tsize] #tags .chip,
-body[data-tsize=small] #tags .chip,
-body[data-tsize=medium] #tags .chip,
-body[data-tsize=large] #tags .chip {
+body[data-tsize=medium] #tags .chip {
   height: var(--ph);
   min-height: var(--ph);
   max-height: var(--ph);
@@ -6219,7 +3846,6 @@ body::before {
   height: auto;
 }
 .card,
-.wrow,
 .chip,
 .fab,
 .ib {
@@ -6388,24 +4014,6 @@ body.browsing.keeptop .top {
 body[data-bar=bottom].keeptop #bgb {
   bottom: calc(var(--barh,130px) + 12px);
 }
-body[data-bgfx=twilight]::before {
-  background:
-    linear-gradient(
-      180deg,
-      hsl(calc(var(--ah) + 200) 55% var(--bl2)/.42),
-      hsl(calc(var(--ah) + 250) 60% var(--bl)/.34) 45%,
-      hsl(calc(var(--ah) + 20) 85% var(--bl)/.38));
-}
-body[data-bgfx=prism]::before {
-  background:
-    conic-gradient(
-      from 210deg at 20% 15%,
-      hsl(var(--ah) 80% var(--bl)/.32),
-      hsl(calc(var(--ah) + 90) 80% var(--bl)/.28),
-      hsl(calc(var(--ah) + 180) 80% var(--bl)/.3),
-      hsl(calc(var(--ah) + 270) 80% var(--bl)/.28),
-      hsl(var(--ah) 80% var(--bl)/.32));
-}
 .keep {
   display: flex;
   flex-wrap: wrap;
@@ -6495,40 +4103,11 @@ main .wt,
 main .empty h3 {
   color: var(--ptx,var(--tx));
 }
-main :is(.h, .wh) {
+main :is(.h) {
   color: var(--pmu,var(--mu)) !important;
 }
 body[data-bgfx=photo]::before {
   background: var(--wall,none) center/cover no-repeat;
-}
-body[data-bgfx=shaderwaves]::before {
-  background:
-    linear-gradient(
-      0deg,
-      #15231F 0%,
-      #2256E6 25%,
-      #3F7DFF 45%,
-      #B9BDF7 72%,
-      #F7F6FF 100%);
-}
-#wgl {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100lvh;
-  z-index: -1;
-  pointer-events: none;
-  display: none;
-  opacity: var(--bgs,1);
-}
-body[data-bgfx=shaderwaves] #wgl {
-  display: block;
-}
-:root:not([data-t=dark]) body[data-bgfx=shaderwaves]::before,
-:root:not([data-t=dark]) body[data-bgfx=shaderwaves] #wgl {
-  opacity: calc(var(--bgs,1)*.5);
 }
 .cards .grid {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
@@ -6627,142 +4206,6 @@ body[data-bgfx=shaderwaves] #wgl {
     right: 5px;
     font-size: 15px;
   }
-}
-.wrow.xpost-row,
-.wrow.ytpost-row {
-  display: flex;
-  align-items: stretch;
-  gap: 0;
-  padding: 0 !important;
-  overflow: hidden;
-  border-radius: 22px;
-  background: var(--sf);
-  border: 1px solid var(--bd);
-  box-shadow: 0 8px 26px rgba(0, 0, 0, .075);
-}
-.wsource {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  max-width: 100%;
-  margin: 9px 2px 0;
-  color: var(--ac);
-  font-size: calc(12px*var(--ts,1));
-  font-weight: 650;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-}
-.wsource:active {
-  text-decoration: underline;
-}
-.wsource:hover {
-  text-decoration: underline;
-}
-.wrow {
-  border-radius: 20px !important;
-  padding: 12px !important;
-  gap: 10px !important;
-  box-shadow: 0 7px 22px rgba(0, 0, 0, .055) !important;
-}
-.wrow.xpost-row,
-.wrow.ytpost-row {
-  padding: 10px !important;
-  gap: 0 !important;
-}
-.xpost-expand {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 10px;
-  padding: 6px 10px;
-  border: 1px solid var(--bd);
-  border-radius: 999px;
-  background: var(--fill);
-  color: var(--tx);
-  font-size: calc(11px*var(--ts,1));
-  font-weight: 700;
-}
-.xpost-expand span {
-  font-size: 15px;
-  line-height: 1;
-}
-.wsource {
-  margin: 7px 2px 0;
-}
-.wrow.preview-collapsed .wsource {
-  display: none !important;
-}
-.wrow.preview-collapsed .wt {
-  display: block !important;
-}
-.wrow.preview-collapsed .wic {
-  display: block !important;
-}
-.wrow.preview-collapsed.xpost-row .wt,
-.wrow.preview-collapsed.ytpost-row .wt {
-  display: block !important;
-}
-.wrow.preview-collapsed.xpost-row .wic,
-.wrow.preview-collapsed.ytpost-row .wic {
-  display: block !important;
-}
-@media (max-width: 600px) {
-  .wrow {
-    border-radius: 18px !important;
-  }
-}
-.wl {
-  gap: 8px !important;
-}
-.wl .wrow {
-  --tile:34px;
-  display: block !important;
-  position: relative;
-  padding: 0 !important;
-  gap: 0 !important;
-  overflow: hidden;
-  background: var(--sf) !important;
-  border: 1.5px solid color-mix(in srgb, var(--ac) 62%, transparent) !important;
-  border-radius: 16px !important;
-  box-shadow: none !important;
-}
-.wl .wrow.done {
-  opacity: 1;
-  border-color: var(--bd) !important;
-}
-.wl .wrow.done .wt {
-  text-decoration: line-through;
-  text-decoration-color: var(--mu);
-  color: var(--mu);
-}
-.wl .wrow .wic {
-  display: block !important;
-  flex: none;
-}
-.wl .wrow .ic {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  font-size: 15px;
-}
-.wl .wrow .wt {
-  display: block !important;
-  font-size: calc(14.5px*var(--ts,1));
-  font-weight: 650;
-  letter-spacing: -.015em;
-  line-height: 1.25;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.wl .xpost-expand {
-  margin-top: 8px;
-  padding: 5px 10px;
-}
-.chip.wv {
-  margin-left: auto;
-  border-style: dashed;
-  color: var(--ac);
 }
 :root {
   --ac2:hsl(calc(var(--ah,130) + 38) 60% 50%);
@@ -6863,55 +4306,6 @@ main {
   flex: none;
   width: 1px;
 }
-#tags .chip.wv {
-  flex: none;
-  position: sticky;
-  right: 0;
-  z-index: 2;
-  margin-left: auto;
-  width: var(--ph);
-  padding: 0;
-  justify-content: center;
-  border-style: solid;
-  color: var(--ac);
-  background: var(--sf);
-  box-shadow: -12px 0 12px -6px var(--bg);
-}
-.chip.wv svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.wl .wrow {
-  background:
-    linear-gradient(
-      165deg,
-      color-mix(in srgb, var(--ac) 9%, var(--sf)),
-      var(--sf) 62%) padding-box,
-    linear-gradient(
-      135deg,
-      var(--ac),
-      var(--ac2)) border-box !important;
-  border: 1.5px solid transparent !important;
-  box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--ac) 55%, transparent) !important;
-}
-.wl .wrow.done {
-  background: linear-gradient(var(--sf), var(--sf)) padding-box, linear-gradient(var(--bd), var(--bd)) border-box !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
-}
-.wl .xpost-expand {
-  margin-top: 10px;
-  padding: 6px 12px;
-  border: 1.5px solid color-mix(in srgb, var(--ac) 45%, transparent);
-  background: color-mix(in srgb, var(--ac) 10%, transparent);
-  color: var(--ac);
-  font-weight: 700;
-}
 body[data-lst=cards] .list .grid {
   border: 0 !important;
 }
@@ -6939,14 +4333,10 @@ body[data-lst=cards] .list .grid {
 .fab {
   box-shadow: 0 6px 14px color-mix(in srgb, var(--ac) 28%, transparent) !important;
 }
-.search,
 .ib,
 .chip,
 .btn,
-.date-pill,
-.stat-icon,
-.advanced-fields,
-.custom-section {
+.advanced-fields {
   box-shadow: none;
 }
 .chip.on {
@@ -6955,15 +4345,6 @@ body[data-lst=cards] .list .grid {
 .btn.p,
 .cta {
   box-shadow: 0 5px 13px color-mix(in srgb, var(--ac) 18%, transparent);
-}
-.stat {
-  box-shadow: 0 6px 18px rgba(51, 51, 39, .035);
-}
-.welcome {
-  box-shadow: 0 16px 42px rgba(66, 73, 52, .07);
-}
-[data-t=dark] .welcome {
-  box-shadow: 0 18px 42px rgba(0, 0, 0, .15);
 }
 dialog {
   box-shadow: 0 24px 80px rgba(33, 29, 23, .28);
@@ -7007,118 +4388,18 @@ body {
       var(--ac),
       var(--ac2));
 }
-body #tags .chip.wv {
-  width: auto;
-  padding: 0 12px;
-  gap: 6px;
-  white-space: nowrap;
-}
-.chip.wv svg {
-  flex: none;
-}
-button.ytpost-thumb {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  cursor: pointer;
-  color: inherit;
-}
 .card {
   contain: layout style;
-}
-.wl .wrow {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 64px;
-}
-.wl .wrow:not(.preview-collapsed) {
-  contain-intrinsic-size: auto 280px;
-}
-body #tags .chip.wv {
-  width: var(--ph);
-  min-width: var(--ph);
-  padding: 0;
-  gap: 0;
-  justify-content: center;
-}
-body #tags .chip.wv span {
-  display: none;
-}
-.wl .wrow .wic .ic:not(:has(img)) {
-  font-size: 18px;
 }
 span.wic,
 span.wt {
   cursor: default;
-}
-.wl .wrow.lift {
-  opacity: .35;
-}
-.wl {
-  gap: calc(9px*var(--dens,1)) !important;
-}
-.wl .wrow,
-.wl .wrow.done {
-  background: var(--sf) !important;
-  border: 1px solid var(--bd) !important;
-  border-radius: 18px !important;
-  box-shadow: var(--sh) !important;
-}
-.wl .wrow.done .wt {
-  color: var(--mu);
-}
-.wl .wrow .ic {
-  width: 52px;
-  height: 52px;
-  border-radius: 22%;
-  font-size: 20px;
-  box-shadow: var(--ish);
-}
-.wl .wrow .wic .ic:not(:has(img)) {
-  font-size: 24px;
-}
-.wl .wrow .wt {
-  font-size: clamp(14px, calc(var(--fs)*1.2), 19px);
-  font-weight: 650;
-  letter-spacing: -.02em;
-}
-@media (hover: hover) {
-  .wl .wrow:hover {
-    border-color: color-mix(in srgb, var(--ac) 32%, var(--bd));
-  }
 }
 .top,
 body[data-hdr=blur] .top,
 body[data-amb]:not([data-amb=off]):not([data-hdr=solid]):not([data-hdr=clear]) .top {
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-}
-.wl.selecting .wrow {
-  cursor: pointer;
-}
-.wl.selecting .wrow::after {
-  content: "";
-  position: absolute;
-  right: 16px;
-  top: 26px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--sf);
-  box-shadow: 0 0 0 1.5px var(--mu);
-}
-.wl.selecting .wrow.sel::after {
-  content: "✓";
-  background: var(--ac);
-  color: var(--on);
-  box-shadow: 0 0 0 2px var(--bg);
-  text-align: center;
-  line-height: 24px;
-  font-weight: 700;
-  font-size: 14px;
-}
-.wl.selecting .wrow.sel {
-  border-color: var(--ac) !important;
 }
 dialog[open] {
   animation-duration: .2s;
@@ -7380,14 +4661,6 @@ body[data-bgfx=linen]::before {
     transform: rotate(360deg);
   }
 }
-@keyframes lsFloat {
-  from {
-    transform: translate(0, 0) scale(1);
-  }
-  to {
-    transform: translate(-28px, 22px) scale(1.15);
-  }
-}
 .top::after {
   display: none;
 }
@@ -7463,55 +4736,13 @@ body:not([data-tabs=underline]):not([data-tabs=minimal]) #tags .chip.on {
   border-color: transparent;
   color: var(--on);
 }
-h2,
-.welcome h1 {
+h2 {
   font-family: var(--disp) !important;
   font-weight: 700;
   letter-spacing: -.035em;
 }
 h2 {
   font-size: calc(24px*var(--ts,1));
-}
-.welcome {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  border-radius: 32px !important;
-}
-.welcome::before,
-.welcome::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  border-radius: 50%;
-  filter: blur(10px);
-  pointer-events: none;
-}
-.welcome::before {
-  width: 280px;
-  height: 280px;
-  right: -70px;
-  top: -110px;
-  background:
-    radial-gradient(
-      circle at 35% 35%,
-      var(--ac2,var(--ac)),
-      transparent 68%);
-  opacity: .38;
-  animation: lsFloat 14s ease-in-out infinite alternate;
-}
-.welcome::after {
-  width: 220px;
-  height: 220px;
-  left: -60px;
-  bottom: -110px;
-  background:
-    radial-gradient(
-      circle at 60% 40%,
-      var(--ac),
-      transparent 68%);
-  opacity: .25;
-  animation: lsFloat 18s ease-in-out infinite alternate-reverse;
 }
 @media (hover: hover) {
   .card:hover .ic {
@@ -7551,9 +4782,7 @@ dialog::backdrop {
 }
 @media (prefers-reduced-motion: reduce) {
   .logo::after,
-  .welcome::before,
-  .welcome::after,
-  .grid .card.in {
+.grid .card.in {
     animation: none !important;
   }
 }
@@ -7568,7 +4797,7 @@ body[data-tabs=minimal] #tags .chip {
 body[data-tabs=underline] #tags {
   gap: 4px;
 }
-body[data-tabs=underline] #tags .chip:not(.wv) {
+body[data-tabs=underline] #tags .chip {
   position: relative;
   background: transparent !important;
   border: 0 !important;
@@ -7577,10 +4806,10 @@ body[data-tabs=underline] #tags .chip:not(.wv) {
   padding: 0 14px;
   color: var(--mu);
 }
-body[data-tabs=underline] #tags .chip:not(.wv).on {
+body[data-tabs=underline] #tags .chip.on {
   color: var(--tx) !important;
 }
-body[data-tabs=underline] #tags .chip:not(.wv)::after {
+body[data-tabs=underline] #tags .chip::after {
   content: "";
   position: absolute;
   left: 14px;
@@ -7597,7 +4826,7 @@ body[data-tabs=underline] #tags .chip:not(.wv)::after {
   transform-origin: left;
   transition: transform .45s var(--ease);
 }
-body[data-tabs=underline] #tags .chip:not(.wv).on::after {
+body[data-tabs=underline] #tags .chip.on::after {
   transform: scaleX(1);
 }
 body[data-tabs=minimal] #tags .chip.on {
@@ -7612,8 +4841,7 @@ dialog input:not([type=checkbox]):not([type=range]):not([type=file]),
 dialog select {
   border-radius: 16px !important;
 }
-.sbox,
-.search {
+.sbox {
   border-radius: 999px;
 }
 .ib {
@@ -8478,9 +5706,6 @@ html body[data-hl=headless] header #tags.tabs.sl {
 html body[data-hl=headless] header .ib {
   flex: none;
 }
-html body[data-hl=headless] header .search {
-  flex: none;
-}
 html body[data-hl=headless][data-bar=bottom] .top {
   padding-bottom: calc(6px + env(safe-area-inset-bottom));
 }
@@ -8524,38 +5749,6 @@ html body[data-hdr=clear] .top header {
   -webkit-backdrop-filter: blur(22px) saturate(170%) !important;
   backdrop-filter: blur(22px) saturate(170%) !important;
 }
-body[data-ring=lightring] .ic {
-  outline: none;
-  box-shadow: 0 0 12px color-mix(in srgb, var(--ac) 28%, #fff), var(--ish);
-}
-body[data-ring=lightring] .ic::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: var(--rw,3px);
-  background:
-    linear-gradient(
-      135deg,
-      color-mix(in srgb, var(--ac) 30%, #fff),
-      #fff 45%,
-      color-mix(in srgb, var(--ac2,var(--ac)) 38%, #fff)) !important;
-  box-shadow: none !important;
-  pointer-events: none;
-  z-index: 3;
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  mask-composite: exclude;
-}
-body[data-ring=lightglow] .ic {
-  outline: 1.5px solid rgba(255, 255, 255, .85);
-  outline-offset: 1px;
-  box-shadow:
-    0 0 16px 3px color-mix(in srgb, var(--ac) 40%, #fff),
-    0 0 4px rgba(255, 255, 255, .8),
-    var(--ish);
-}
 body {
   --hh:calc(34px*var(--us,1));
   --ph:calc(28px*var(--us,1));
@@ -8588,9 +5781,6 @@ header {
   width: 16px;
   height: 16px;
 }
-header .search {
-  height: 32px;
-}
 header .apptitle {
   font-size: calc(16px*min(var(--ts,1), 1.1));
 }
@@ -8611,7 +5801,7 @@ body[data-tsize] #tags .chip,
 body[data-tabs] #tags .chip {
   padding: 0 11px !important;
 }
-body[data-tabs=underline] #tags .chip:not(.wv)::after {
+body[data-tabs=underline] #tags .chip::after {
   left: 11px;
   right: 11px;
   height: 2px;
@@ -8619,11 +5809,6 @@ body[data-tabs=underline] #tags .chip:not(.wv)::after {
 #tags .chip b {
   margin-left: 4px;
   font-size: .9em;
-}
-#tags .chip.wv {
-  width: var(--ph) !important;
-  min-width: var(--ph) !important;
-  padding: 0 !important;
 }
 #sdlg .fg.two > .mgh {
   grid-column: 1 / -1;
@@ -8872,6 +6057,37 @@ let loadErr = "", S = (() => {
     return null;
   }
 })(), B = [], cfg = { theme: "auto", accent: "blue", view: "grid", sort: "manual", v: 2 }, tag = "all", editing = null, loaded = false, anim = true, sel = null, swDir = 0;
+function lpAsk(msg, def) {
+  return new Promise((res) => {
+    const d = document.createElement("dialog"), isP = def !== void 0;
+    d.style.maxWidth = "340px";
+    d.innerHTML = '<p style="font-weight:600;line-height:1.35;margin-bottom:' + (isP ? 10 : 16) + 'px"></p>' + (isP ? '<input style="width:100%;margin-bottom:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--fill);color:var(--tx);font:inherit">' : "") + '<div style="display:flex;gap:10px;justify-content:flex-end"><button type="button" class="btn" data-v="0">Cancel</button><button type="button" class="btn p" data-v="1">OK</button></div>';
+    d.querySelector("p").textContent = msg;
+    const inp = d.querySelector("input");
+    if (inp) inp.value = def;
+    const fin = (v) => {
+      d.close();
+      d.remove();
+      res(v);
+    };
+    d.onclick = (e) => {
+      const v = e.target.dataset && e.target.dataset.v;
+      if (v === "1") fin(isP ? inp.value : true);
+      else if (v === "0") fin(isP ? null : false);
+    };
+    d.oncancel = (e) => {
+      e.preventDefault();
+      fin(isP ? null : false);
+    };
+    if (inp) inp.onkeydown = (e) => {
+      if (e.key === "Enter") fin(inp.value);
+    };
+    document.body.appendChild(d);
+    d.showModal();
+    (inp || d.querySelector(".p")).focus();
+  });
+}
+const askc = (m) => lpAsk(m), askp = (m, d) => lpAsk(m, d || "");
 const LV = 2, OLD = ["tile", "gap", "rad", "fs", "lines", "ff", "cols"], renew = (o) => {
   if (!o || o.v === LV) return o;
   const n = { ...o };
@@ -8888,7 +6104,8 @@ const host = (u) => {
 };
 const norm = (v) => {
   v = v.trim();
-  if (v && !/^[a-z][a-z0-9+.-]*:/i.test(v)) v = "https://" + v;
+  const bare = v && !/^[a-z][a-z0-9+.-]*:/i.test(v);
+  if (bare) v = "https://" + v;
   let u;
   try {
     u = new URL(v);
@@ -8896,9 +6113,9 @@ const norm = (v) => {
     throw Error("Enter a valid link.");
   }
   if (!/^https?:$/.test(u.protocol)) throw Error("Only http and https links work.");
+  if (bare && (/\s/.test(v) || !/\.|^localhost$|^\[/.test(u.hostname))) throw Error("Enter a valid link.");
   return u.href;
 };
-const parse = (v) => [...new Set(v.split(/[,\n]/).map((x) => x.trim().toLowerCase()).filter(Boolean))].slice(0, 12);
 let tt;
 async function copyText(text, okMsg, title) {
   let ok = false;
@@ -9195,6 +6412,10 @@ function theme() {
   const w = dark ? "255,255,255" : "88,78,58", lv = Number(L.level) || 0;
   d.dataset.t = dark ? "dark" : "light";
   v("--bg", bg);
+  try {
+    ls.lp_lastbg = bg;
+  } catch {
+  }
   v("--sf", sf);
   v("--ac", ac);
   v("--ah", hexHue(ac));
@@ -9293,7 +6514,7 @@ const allTagsX = () => {
   B.forEach((b) => (b.tags || []).forEach((t) => m[t] = (m[t] || 0) + 1));
   return Object.entries(m).filter((x) => isC(x[0])).sort((a, b) => isC(b[0]) - isC(a[0]) || b[1] - a[1] || a[0].localeCompare(b[0]));
 };
-const allTags = () => allTagsX().filter((x) => !isC(x[0])), allCats = () => allTagsX().filter((x) => isC(x[0]));
+const allCats = () => allTagsX().filter((x) => isC(x[0]));
 const catTag = (v) => {
   v = (v || "").trim().replace(/^@+/, "").replace(/,/g, " ").trim().slice(0, 30);
   if (!v) return [];
@@ -9464,7 +6685,7 @@ $("#f").onsubmit = async (e) => {
   btn.disabled = false;
 };
 $("#del").onclick = async () => {
-  if (!confirm("Delete this bookmark?")) return;
+  if (!await askc("Delete this bookmark?")) return;
   try {
     await db(`lp_bookmarks?id=eq.${editing}`, { m: "DELETE", p: "return=minimal" });
     B = B.filter((x) => x.id !== editing);
@@ -9753,7 +6974,7 @@ function menu(id, el) {
         toast(er.message);
       }
     } else if (a === "del") {
-      if (!confirm("Delete this bookmark?")) return;
+      if (!await askc("Delete this bookmark?")) return;
       try {
         await db(`lp_bookmarks?id=eq.${id}`, { m: "DELETE", p: "return=minimal" });
         B = B.filter((x) => x.id !== id);
@@ -9865,7 +7086,7 @@ bar.onclick = async (e) => {
     draw();
     selUI();
   } else if (a === "del" && sel.size) {
-    if (!confirm(`Delete ${sel.size} bookmark${sel.size > 1 ? "s" : ""}? This can't be undone.`)) return;
+    if (!await askc(`Delete ${sel.size} bookmark${sel.size > 1 ? "s" : ""}? This can't be undone.`)) return;
     const ids = [...sel];
     try {
       for (let i = 0; i < ids.length; i += 50) await db(`lp_bookmarks?id=in.(${ids.slice(i, i + 50).join(",")})`, { m: "DELETE", p: "return=minimal" });
@@ -9925,7 +7146,7 @@ const tagsEl = $("#tags"), realTag = (c) => c && !["all", "★"].includes(c.data
 async function delTag(t) {
   const hit2 = B.filter((b) => (b.tags || []).includes(t));
   if (!hit2.length) return;
-  if (!confirm(`Delete ${t[0] === "@" ? 'the category "' + t.slice(1) + '"' : 'the tag "' + t + '"'} from ${hit2.length} bookmark${hit2.length > 1 ? "s" : ""}? The bookmarks themselves stay.`)) return;
+  if (!await askc(`Delete ${t[0] === "@" ? 'the category "' + t.slice(1) + '"' : 'the tag "' + t + '"'} from ${hit2.length} bookmark${hit2.length > 1 ? "s" : ""}? The bookmarks themselves stay.`)) return;
   try {
     for (let i = 0; i < hit2.length; i += 8) await Promise.all(hit2.slice(i, i + 8).map((b) => db(`lp_bookmarks?id=eq.${b.id}`, { m: "PATCH", b: { tags: b.tags.filter((x) => x !== t), updated_at: (/* @__PURE__ */ new Date()).toISOString() }, p: "return=minimal" })));
     hit2.forEach((b) => b.tags = b.tags.filter((x) => x !== t));
@@ -10004,7 +7225,6 @@ function setTag(n) {
   window.lpAlign?.();
   document.querySelector("#tags .chip.on")?.scrollIntoView({ inline: "center", block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches && looks.rm !== "ignore" ? "auto" : "smooth" });
 }
-let pvT, pvT2;
 function replayChips() {
   const tb = $("#tags");
   tb.querySelectorAll(".chip").forEach((c) => c.classList.remove("vis"));
@@ -10016,25 +7236,6 @@ function playAnim(mode) {
   draw();
   replayChips();
 }
-function pvOpen() {
-  $("#sdlg").close();
-  pvb.hidden = false;
-  setTimeout(playAnim, 150);
-}
-const pvb = document.createElement("div");
-pvb.id = "pvb";
-pvb.hidden = true;
-pvb.innerHTML = '<span>Preview</span><button data-a="re">▶ Replay</button><button data-a="back">Back to settings</button>';
-document.body.appendChild(pvb);
-pvb.onclick = (e) => {
-  const a = e.target.dataset.a;
-  if (a === "re") playAnim();
-  else if (a === "back") {
-    pvb.hidden = true;
-    settingsUI();
-    $("#sdlg").showModal();
-  }
-};
 $("#rmPlay").onclick = () => {
   looks.rm = "ignore";
   theme();
@@ -10067,9 +7268,6 @@ $("#tags").addEventListener("scroll", (e) => {
     tabLast = x;
   }
 }, { passive: true });
-function mark(id, v) {
-  document.querySelectorAll(`#${id} button`).forEach((b) => b.classList.toggle("on", b.dataset.v === v));
-}
 const D = { ts: 100, hf: "same", cols: 0, tile: 50, gap: 12, rad: 24, fs: 12, lines: 2, ff: 0, host: 0, open: "new", start: "first" }, gv = (k) => cfg[k] ?? D[k];
 const FF = ["'Bricolage Grotesque',system-ui,sans-serif", "-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif", "Georgia,serif", "ui-monospace,Menlo,monospace", "Inter,system-ui,sans-serif", "Poppins,system-ui,sans-serif", "Nunito,system-ui,sans-serif", "'DM Sans',system-ui,sans-serif", "'Space Grotesk',system-ui,sans-serif", "Lora,Georgia,serif", "ui-rounded,'SF Pro Rounded',Nunito,system-ui,sans-serif", "'Trebuchet MS',system-ui,sans-serif", "Verdana,system-ui,sans-serif", "'Palatino Linotype',Palatino,serif", "'Playfair Display',Georgia,serif", "Outfit,system-ui,sans-serif", "Sora,system-ui,sans-serif", "Fraunces,Georgia,serif"];
 const CT = [["ts", "App text size", "rng", 50, 100], ["hf", "Headings", "sel", [["same", "Same"]]], ["theme", "Theme", "sel", [["auto", "Auto"], ["light", "Light"], ["dark", "Dark"]]], ["view", "Layout", "sel", [["grid", "Grid"], ["cards", "Cards"], ["list", "List"]]], ["sort", "Sort by", "sel", [["manual", "Custom"], ["recent", "Newest"], ["popular", "Most used"], ["az", "A–Z"]]], ["cols", "Columns", "sel", [[0, "Auto"], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [8, 8]]], ["tile", "Icon size", "rng", 44, 96], ["gap", "Spacing", "rng", 8, 40], ["rad", "Corners", "rng", 0, 50], ["fs", "Text size", "rng", 10, 18], ["lines", "Text lines", "sel", [[0, "Hidden"], [1, "1 line"], [2, "2 lines"], [3, "3 lines"]]], ["ff", "Font", "sel", [[1, "Apple system"], [0, "Bricolage"], [2, "Serif"], [3, "Mono"]]], ["host", "Website under name", "sel", [[0, "Hidden"], [1, "Shown"]]], ["open", "Open links", "sel", [["new", "New tab"], ["same", "Same tab"]]], ["start", "Open on", "sel", [["first", "First tab"], ["last", "Last used tab"]]]];
@@ -10093,8 +7291,8 @@ for (const [k] of CT) $("#c-" + k).oninput = (e) => {
   saveCfg();
 };
 const AK = ["preset", "accent", "bg", "surface", "density", "depth", "shape", "ictone", "width", "fab", "heads", "dark", "lw", "pin", "ring", "rw", "hdr", "bar", "lst", "txt", "txc", "mix", "hl", "hs"];
-$("#resetAppearance").onclick = () => {
-  if (!confirm("Reset colors, page, icon and card settings to their defaults? Animation and tab settings stay as they are.")) return;
+$("#resetAppearance").onclick = async () => {
+  if (!await askc("Reset colors, page, icon and card settings to their defaults? Animation and tab settings stay as they are.")) return;
   AK.forEach((k) => {
     looks[k] = LD[k];
   });
@@ -10346,7 +7544,7 @@ $("#file").onchange = async (e) => {
     if (!nb.length) throw Error("No bookmarks found in this file.");
     toast("Importing " + nb.length + " items");
     for (let i = 0; i < nb.length; i += 200) await db("lp_bookmarks?on_conflict=user_id,url", { m: "POST", b: nb.slice(i, i + 200), p: "resolution=ignore-duplicates,return=minimal" });
-    if (st && confirm("Also restore the appearance settings saved in this file?")) {
+    if (st && await askc("Also restore the appearance settings saved in this file?")) {
       cfg = { ...cfg, ...renew(st) };
       if (cfg.looks) looks = { ...LD, ...cfg.looks };
       try {
@@ -10560,8 +7758,8 @@ $("#x4").onclick = () => $("#ydlg").close();
 $("#ycopy").onclick = async () => {
   copyText(fc(ls.lp_code), "Code copied", "Your sync code");
 };
-$("#yout").onclick = () => {
-  if (!confirm("Turn off sync on this device? Your bookmarks stay saved under your code.")) return;
+$("#yout").onclick = async () => {
+  if (!await askc("Turn off sync on this device? Your bookmarks stay saved under your code.")) return;
   for (const k of ["lp_session", "lp_code", "lp_cache", "lp_cache_bookmarks", "lp_cache_saved"]) delete ls[k];
   location.reload();
 };
@@ -10640,6 +7838,13 @@ try {
   }, { passive: true });
 }
 theme();
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  const show = () => {
+    document.documentElement.classList.remove("pre");
+    clearTimeout(window.__preT);
+  };
+  Promise.race([document.fonts ? document.fonts.ready : 0, new Promise((r) => setTimeout(r, 1200))]).then(show, show);
+}));
 document.body.classList.add("boot");
 setTimeout(() => document.body.classList.remove("boot"), 1200);
 initTag();
@@ -10795,7 +8000,7 @@ else {
   cv.setAttribute("aria-hidden", "true");
   document.body.prepend(cv);
   const cx = cv.getContext("2d"), de = document.documentElement, TAU = Math.PI * 2, R = (a, b) => a + Math.random() * (b - a), cl = (v, a, b) => Math.max(a, Math.min(b, v));
-  let W = 0, H = 0, P = [], mode = "", t0 = performance.now(), last = 0, fr = 0, ptr = null, ptrT = 0, hue = 130, sat = 45, dk = false, ss = null, T = 0;
+  let W = 0, H = 0, P = [], mode = "", last = 0, fr = 0, ptr = null, ptrT = 0, hue = 130, sat = 45, dk = false, ss = null, T = 0;
   const rm = () => matchMedia("(prefers-reduced-motion:reduce)").matches && de.dataset.rm !== "ignore";
   function readColor() {
     const v = getComputedStyle(de).getPropertyValue("--ac").trim();
@@ -10825,7 +8030,6 @@ else {
   function init(m) {
     P = [];
     ss = null;
-    SC = null;
     const A = W * H;
     if (m === "fireflies") for (let i = 0, n = cl(Math.round(A / 14e3), 18, 70); i < n; i++) P.push({ x: R(0, W), y: R(0, H), vx: 0, vy: 0, r: R(4, 12), ph: R(0, TAU), sp: R(0.5, 1.3), h: R(-40, 40) });
     else if (m === "stars") for (let i = 0, n = cl(Math.round(A / 5200), 50, 170); i < n; i++) P.push({ x: R(0, W), y: R(0, H), z: R(0.25, 1), ph: R(0, TAU), tw: R(0.6, 1.6) });
@@ -10833,2085 +8037,10 @@ else {
     else if (m === "net") for (let i = 0, n = cl(Math.round(A / 17e3), 24, 62); i < n; i++) P.push({ x: R(0, W), y: R(0, H), vx: R(-18, 18), vy: R(-18, 18) });
     else if (m === "orbs") for (let i = 0; i < 7; i++) P.push({ fx: R(0.08, 0.2), fy: R(0.07, 0.18), px: R(0, TAU), py: R(0, TAU), r: R(0.22, 0.4), h: i * 26 - 40 });
     else if (m === "warp") for (let i = 0, n = cl(Math.round(A / 800), 140, 420); i < n; i++) P.push({ a: R(0, TAU), d: Math.random() ** 1.6, v: R(0.4, 1), h: i % 7 });
-    else if (SCN[m]) mkScene(m);
-  }
-  const hs = (h, s, l, a) => `hsla(${h},${s}%,${l}%,${a})`, KK = () => cl(Math.min(W, H) / 420, 0.75, 1.5), FLR = () => H - (document.body.dataset.bar === "bottom" && !document.body.classList.contains("browsing") ? parseFloat(de.style.getPropertyValue("--barh")) || 110 : 0) - 2, ink = (a) => hs(225, 25, dk ? 72 : 42, a);
-  let SC = null, CK = 1;
-  function rr(x, y, w, h, r) {
-    cx.beginPath();
-    cx.moveTo(x + r, y);
-    cx.arcTo(x + w, y, x + w, y + h, r);
-    cx.arcTo(x + w, y + h, x, y + h, r);
-    cx.arcTo(x, y + h, x, y, r);
-    cx.arcTo(x, y, x + w, y, r);
-    cx.closePath();
-  }
-  function fishShape(s, dir, col, tail) {
-    cx.save();
-    cx.scale(dir * s, s);
-    cx.fillStyle = col;
-    cx.beginPath();
-    cx.ellipse(0, 0, 11, 6, 0, 0, TAU);
-    cx.fill();
-    cx.beginPath();
-    cx.moveTo(-9, 0);
-    cx.lineTo(-18, -6 * tail);
-    cx.lineTo(-18, 6 * tail);
-    cx.closePath();
-    cx.fill();
-    cx.fillStyle = "rgba(255,255,255,.92)";
-    cx.beginPath();
-    cx.arc(6, -1.5, 1.9, 0, TAU);
-    cx.fill();
-    cx.fillStyle = "rgba(15,25,45,.9)";
-    cx.beginPath();
-    cx.arc(6.6, -1.5, 0.95, 0, TAU);
-    cx.fill();
-    cx.restore();
-  }
-  function sphere(x, y, r, h, s, l) {
-    const g = cx.createRadialGradient(x - r * 0.4, y - r * 0.4, r * 0.1, x, y, r);
-    g.addColorStop(0, hs(h, s, Math.min(88, l + 22), 1));
-    g.addColorStop(1, hs(h, s, Math.max(14, l - 24), 1));
-    cx.fillStyle = g;
-    cx.beginPath();
-    cx.arc(x, y, r, 0, TAU);
-    cx.fill();
-  }
-  function lighthouse(x, y, k) {
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(k, k);
-    cx.fillStyle = dk ? "#5d6672" : "#8b9099";
-    cx.beginPath();
-    cx.moveTo(-48, 8);
-    cx.quadraticCurveTo(-34, -14, -16, -12);
-    cx.lineTo(22, -14);
-    cx.quadraticCurveTo(42, -8, 54, 8);
-    cx.closePath();
-    cx.fill();
-    const hw = (v) => 14 - (-10 - v) / 100 * 5;
-    for (let i = 0; i < 5; i++) {
-      const y1 = -10 - i * 20, y2 = y1 - 20;
-      cx.fillStyle = i % 2 ? hs(5, 70, 52, 0.95) : "#f6f3ec";
-      cx.beginPath();
-      cx.moveTo(-hw(y1), y1);
-      cx.lineTo(hw(y1), y1);
-      cx.lineTo(hw(y2), y2);
-      cx.lineTo(-hw(y2), y2);
-      cx.closePath();
-      cx.fill();
-    }
-    cx.strokeStyle = ink(0.55);
-    cx.lineWidth = 1.5;
-    cx.beginPath();
-    cx.moveTo(-14, -10);
-    cx.lineTo(14, -10);
-    cx.lineTo(9, -110);
-    cx.lineTo(-9, -110);
-    cx.closePath();
-    cx.stroke();
-    cx.fillStyle = ink(0.85);
-    cx.fillRect(-15, -114, 30, 5);
-    cx.fillStyle = hs(46, 100, 62, 0.65 + 0.35 * Math.sin(T * 3));
-    cx.fillRect(-7, -128, 14, 14);
-    cx.strokeStyle = ink(0.6);
-    cx.strokeRect(-7, -128, 14, 14);
-    cx.fillStyle = hs(5, 70, 48, 0.95);
-    cx.beginPath();
-    cx.moveTo(-10, -128);
-    cx.lineTo(0, -142);
-    cx.lineTo(10, -128);
-    cx.closePath();
-    cx.fill();
-    const c2 = Math.cos(T * 0.9), L = Math.abs(c2) * 300, d = c2 > 0 ? 1 : -1;
-    if (L > 20) {
-      const g = cx.createLinearGradient(0, 0, d * L, 0);
-      g.addColorStop(0, hs(48, 100, 60, 0.6 * Math.abs(c2)));
-      g.addColorStop(1, hs(48, 100, 60, 0));
-      cx.fillStyle = g;
-      cx.beginPath();
-      cx.moveTo(0, -121);
-      cx.lineTo(d * L, -139);
-      cx.lineTo(d * L, -103);
-      cx.closePath();
-      cx.fill();
-    }
-    cx.restore();
-  }
-  function boat(x, y, k) {
-    cx.save();
-    cx.translate(x, y);
-    cx.rotate(Math.sin(T * 1.1) * 0.05);
-    cx.scale(k, k);
-    cx.fillStyle = "#9a6240";
-    cx.beginPath();
-    cx.moveTo(-30, 0);
-    cx.lineTo(32, 0);
-    cx.lineTo(23, 12);
-    cx.lineTo(-22, 12);
-    cx.closePath();
-    cx.fill();
-    cx.strokeStyle = ink(0.7);
-    cx.lineWidth = 1.8;
-    cx.beginPath();
-    cx.moveTo(1, 0);
-    cx.lineTo(1, -52);
-    cx.stroke();
-    cx.fillStyle = "#f8f5ee";
-    cx.strokeStyle = ink(0.5);
-    cx.lineWidth = 1.2;
-    cx.beginPath();
-    cx.moveTo(3, -50);
-    cx.lineTo(3, -5);
-    cx.lineTo(30, -5);
-    cx.closePath();
-    cx.fill();
-    cx.stroke();
-    cx.beginPath();
-    cx.moveTo(-1, -44);
-    cx.lineTo(-1, -5);
-    cx.lineTo(-22, -5);
-    cx.closePath();
-    cx.fill();
-    cx.stroke();
-    cx.fillStyle = hs(5, 75, 52, 0.95);
-    cx.beginPath();
-    cx.moveTo(1, -52);
-    cx.lineTo(13, -48);
-    cx.lineTo(1, -44);
-    cx.closePath();
-    cx.fill();
-    cx.restore();
-  }
-  function whale(x, y, k, dir) {
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(dir * k, k);
-    const w = Math.sin(T * 1.8) * 0.28, c1 = hs(212, 38, dk ? 52 : 46, 0.95), c2 = hs(205, 45, dk ? 78 : 80, 0.9);
-    cx.save();
-    cx.translate(-70, -2);
-    cx.rotate(w);
-    cx.fillStyle = c1;
-    cx.beginPath();
-    cx.moveTo(8, 0);
-    cx.quadraticCurveTo(-8, -14, -28, -26);
-    cx.quadraticCurveTo(-18, -6, -14, 0);
-    cx.quadraticCurveTo(-18, 6, -28, 24);
-    cx.quadraticCurveTo(-8, 14, 8, 0);
-    cx.fill();
-    cx.restore();
-    cx.fillStyle = c1;
-    cx.beginPath();
-    cx.moveTo(64, 6);
-    cx.bezierCurveTo(56, -34, 6, -42, -42, -12);
-    cx.quadraticCurveTo(-60, -6, -72, -2);
-    cx.quadraticCurveTo(-60, 6, -42, 12);
-    cx.bezierCurveTo(-8, 34, 42, 36, 64, 6);
-    cx.closePath();
-    cx.fill();
-    cx.fillStyle = c2;
-    cx.beginPath();
-    cx.moveTo(62, 8);
-    cx.bezierCurveTo(40, 22, 0, 26, -34, 12);
-    cx.bezierCurveTo(-4, 32, 40, 32, 62, 8);
-    cx.closePath();
-    cx.fill();
-    cx.save();
-    cx.translate(14, 14);
-    cx.rotate(0.5 + Math.sin(T * 1.8 + 1) * 0.15);
-    cx.fillStyle = c1;
-    cx.beginPath();
-    cx.ellipse(0, 8, 5, 14, 0, 0, TAU);
-    cx.fill();
-    cx.restore();
-    cx.fillStyle = "#13233a";
-    cx.beginPath();
-    cx.arc(46, -2, 2.6, 0, TAU);
-    cx.fill();
-    cx.fillStyle = "#fff";
-    cx.beginPath();
-    cx.arc(47, -3, 0.9, 0, TAU);
-    cx.fill();
-    cx.strokeStyle = "rgba(20,35,60,.55)";
-    cx.lineWidth = 1.6;
-    cx.beginPath();
-    cx.moveTo(62, 7);
-    cx.quadraticCurveTo(48, 12, 36, 6);
-    cx.stroke();
-    cx.restore();
-  }
-  function jelly(x, y, k, ph) {
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(k, k);
-    const p = 1 + 0.14 * Math.sin(T * 2 + ph);
-    cx.fillStyle = hs(305, 75, dk ? 72 : 68, 0.6);
-    cx.beginPath();
-    cx.ellipse(0, 0, 12, 10 * p, 0, Math.PI, TAU);
-    cx.closePath();
-    cx.fill();
-    cx.strokeStyle = hs(305, 70, dk ? 78 : 60, 0.7);
-    cx.lineWidth = 1.6;
-    cx.lineCap = "round";
-    for (let j = -2; j <= 2; j++) {
-      cx.beginPath();
-      cx.moveTo(j * 4.5, 0);
-      for (let i = 1; i <= 5; i++) cx.lineTo(j * 4.5 + Math.sin(T * 2.2 + i * 0.9 + j + ph) * 3, i * 5.5);
-      cx.stroke();
-    }
-    cx.restore();
-  }
-  function anchor(x, y, k, rot) {
-    cx.save();
-    cx.translate(x, y);
-    cx.rotate(rot + Math.sin(T * 0.7) * 0.03);
-    cx.scale(k, k);
-    cx.strokeStyle = dk ? "#9aa6b4" : "#556070";
-    cx.fillStyle = cx.strokeStyle;
-    cx.lineWidth = 3.6;
-    cx.lineCap = "round";
-    cx.beginPath();
-    cx.arc(0, -34, 4.5, 0, TAU);
-    cx.stroke();
-    cx.beginPath();
-    cx.moveTo(-9, -25);
-    cx.lineTo(9, -25);
-    cx.moveTo(0, -29.5);
-    cx.lineTo(0, 14);
-    cx.stroke();
-    cx.beginPath();
-    cx.arc(0, 2, 17, 0.12, Math.PI - 0.12);
-    cx.stroke();
-    for (const s of [-1, 1]) {
-      cx.beginPath();
-      cx.moveTo(s * 17, 2);
-      cx.lineTo(s * 23, -6);
-      cx.lineTo(s * 11, -2);
-      cx.closePath();
-      cx.fill();
-    }
-    cx.lineWidth = 2;
-    cx.setLineDash([4, 3]);
-    cx.beginPath();
-    cx.moveTo(0, -38);
-    cx.bezierCurveTo(14, -70, -18, -90, 4, -130);
-    cx.stroke();
-    cx.setLineDash([]);
-    cx.restore();
-  }
-  function coralBranch(x, y, len, ang, d) {
-    const sw = Math.sin(T * 0.9 + x * 0.05 + d) * 0.05, ex = x + Math.cos(ang + sw) * len, ey = y + Math.sin(ang + sw) * len;
-    cx.lineWidth = Math.max(2, d * 1.7) * CK;
-    cx.beginPath();
-    cx.moveTo(x, y);
-    cx.lineTo(ex, ey);
-    cx.stroke();
-    if (d > 1) {
-      coralBranch(ex, ey, len * 0.72, ang - 0.5, d - 1);
-      coralBranch(ex, ey, len * 0.72, ang + 0.5, d - 1);
-    } else {
-      cx.fillStyle = cx.strokeStyle;
-      cx.beginPath();
-      cx.arc(ex, ey, 2.6 * CK, 0, TAU);
-      cx.fill();
-    }
-  }
-  function dome(x, y, k) {
-    cx.fillStyle = hs(12, 70, dk ? 58 : 64, 0.95);
-    cx.beginPath();
-    cx.arc(x, y, 18 * k, Math.PI, 0);
-    cx.fill();
-    cx.strokeStyle = hs(12, 60, dk ? 75 : 80, 0.7);
-    cx.lineWidth = 1.6;
-    for (const r of [6, 12]) {
-      cx.beginPath();
-      cx.arc(x, y, r * k, Math.PI, 0);
-      cx.stroke();
-    }
-  }
-  function weed(x, y, h, k) {
-    cx.strokeStyle = hs(150, 45, dk ? 36 : 40, 0.9);
-    cx.lineWidth = 4.5 * k;
-    cx.lineCap = "round";
-    cx.beginPath();
-    cx.moveTo(x, y);
-    for (let i = 1; i <= 9; i++) {
-      const t = i / 9;
-      cx.lineTo(x + Math.sin(T * 1.1 + i * 0.6 + x * 0.02) * t * 12 * k, y - h * t);
-    }
-    cx.stroke();
-  }
-  function mkOcean() {
-    const f = [];
-    for (let i = 0; i < 16; i++) f.push({ x: R(0, W), y: R(0.05, 0.95), s: R(0.7, 1.25), v: R(12, 34) * (i % 3 ? 1 : -1), h: [16, 48, 192, 335, 160, 275][i % 6], ph: R(0, TAU), grp: i % 4 });
-    return { fish: f, bub: [], wx: W * 0.15, wd: 1, sx: R(0, W * 0.6) };
-  }
-  const DEC = [[0.05, "w"], [0.11, "c", 345], [0.2, "d"], [0.27, "a"], [0.37, "w"], [0.46, "c", 18], [0.55, "w"], [0.64, "d"], [0.72, "c", 282], [0.8, "w"], [0.9, "c", 345], [0.96, "w"]];
-  function sceneOcean(dt, spd, A) {
-    const s = SC, k = KK(), fl = FLR(), ys = Math.max(H * 0.46, fl - Math.min(H * 0.5, 420 * k)), dep = fl - ys;
-    CK = k;
-    cx.globalAlpha = cl(A * 0.85, 0.4, 1);
-    const gr = cx.createLinearGradient(0, ys, 0, fl);
-    gr.addColorStop(0, hs(198, 80, dk ? 45 : 60, 0.05));
-    gr.addColorStop(1, hs(215, 70, dk ? 30 : 40, dk ? 0.36 : 0.28));
-    cx.fillStyle = gr;
-    cx.fillRect(0, ys, W, H - ys);
-    lighthouse(W * 0.87, ys + 4 * k, k * 1.05);
-    s.sx += dt * 13 * spd;
-    if (s.sx > W + 80) s.sx = -80;
-    boat(s.sx, ys + 2 * k + Math.sin(T * 1.2) * 2 * k, k);
-    for (let i = 0; i < 2; i++) {
-      cx.beginPath();
-      cx.moveTo(0, ys + 34 * k);
-      for (let x = 0; x <= W + 10; x += 10) cx.lineTo(x, ys + Math.sin(x * 0.012 * (1 + i * 0.2) + T * (0.9 + i * 0.3) * (i ? -1 : 1) + i) * (4 + i * 2) * k);
-      cx.lineTo(W, ys + 34 * k);
-      cx.closePath();
-      cx.fillStyle = hs(200 + i * 8, 75, dk ? 46 : 56, 0.2 + i * 0.08);
-      cx.fill();
-    }
-    s.wx += s.wd * dt * 17 * spd;
-    if (s.wx > W + 150) s.wd = -1;
-    else if (s.wx < -150) s.wd = 1;
-    const wy2 = ys + dep * 0.44 + Math.sin(T * 0.5) * 14 * k;
-    whale(s.wx, wy2, k * 0.85, s.wd);
-    if (Math.random() < dt * 1.2 * spd && s.bub.length < 45) s.bub.push({ x: s.wx + s.wd * 58 * k * 0.85, y: wy2, r: R(2, 5), vy: R(24, 50) });
-    for (const f of s.fish) {
-      f.x += f.v * dt * spd;
-      if (f.x > W + 30) f.x = -30;
-      else if (f.x < -30) f.x = W + 30;
-      const yy = ys + 20 * k + (dep - 70 * k) * f.y + Math.sin(T * 1.2 + f.ph) * 6 * k;
-      if (ptr) {
-        const dx = f.x - ptr.x;
-        if (Math.hypot(dx, yy - ptr.y) < 120) f.x += Math.sign(dx || 1) * dt * 150;
-      }
-      cx.save();
-      cx.translate(f.x, yy);
-      fishShape(k * f.s * (f.grp ? 1 : 1.35), Math.sign(f.v), hs(f.h, 85, dk ? 62 : 56, 0.92), 1 + 0.3 * Math.sin(T * 9 + f.ph));
-      cx.restore();
-    }
-    for (let i = 0; i < 3; i++) jelly(W * (0.2 + 0.3 * i) + Math.sin(T * 0.3 + i * 2) * 30 * k, ys + dep * (0.3 + 0.1 * i) + Math.sin(T * 0.55 + i) * 20 * k, k * (1 + 0.2 * i), i * 1.7);
-    if (Math.random() < dt * 2 * spd && s.bub.length < 45) s.bub.push({ x: R(0, W), y: fl - 10 * k, r: R(2, 4.5), vy: R(20, 40) });
-    for (let i = s.bub.length - 1; i >= 0; i--) {
-      const b = s.bub[i];
-      b.y -= b.vy * dt * spd;
-      b.x += Math.sin(T * 2 + b.y * 0.05) * dt * 10;
-      if (b.y < ys) {
-        s.bub.splice(i, 1);
-        continue;
-      }
-      cx.strokeStyle = hs(200, 80, dk ? 78 : 48, 0.6);
-      cx.fillStyle = hs(200, 80, dk ? 78 : 60, 0.12);
-      cx.lineWidth = 1.2;
-      cx.beginPath();
-      cx.arc(b.x, b.y, b.r * k, 0, TAU);
-      cx.fill();
-      cx.stroke();
-    }
-    const sy = (x) => fl - 10 * k - Math.sin(x * 0.012 + 1) * 6 * k;
-    cx.fillStyle = hs(38, dk ? 22 : 52, dk ? 32 : 66, 0.9);
-    cx.beginPath();
-    cx.moveTo(0, H);
-    for (let x = 0; x <= W + 20; x += 20) cx.lineTo(x, sy(x));
-    cx.lineTo(W, H);
-    cx.closePath();
-    cx.fill();
-    for (const [fx, t, h] of DEC) {
-      const x = W * fx, y = sy(x) + 4 * k;
-      if (t === "w") weed(x, y, 60 * k + fx * 997 % 1 * 50 * k, k);
-      else if (t === "c") {
-        cx.strokeStyle = hs(h, 75, 60, 0.95);
-        cx.lineCap = "round";
-        coralBranch(x, y, 24 * k, -Math.PI / 2, 3);
-      } else if (t === "d") dome(x, y, k);
-      else anchor(x, y - 12 * k, k * 0.9, 0.45);
-    }
-    cx.globalAlpha = 1;
-  }
-  function pad(x, y, r, rot) {
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(1, 0.42);
-    cx.rotate(rot);
-    cx.beginPath();
-    cx.moveTo(0, 0);
-    cx.arc(0, 0, r, 0.28, TAU - 0.28);
-    cx.closePath();
-    cx.fillStyle = hs(130, 48, dk ? 30 : 40, 0.95);
-    cx.fill();
-    cx.strokeStyle = hs(130, 45, dk ? 55 : 62, 0.7);
-    cx.lineWidth = 1.6;
-    cx.stroke();
-    cx.strokeStyle = hs(130, 40, dk ? 60 : 70, 0.3);
-    cx.lineWidth = 1;
-    for (let a = 0.7; a < TAU - 0.5; a += 0.9) {
-      cx.beginPath();
-      cx.moveTo(0, 0);
-      cx.lineTo(Math.cos(a) * r * 0.9, Math.sin(a) * r * 0.9);
-      cx.stroke();
-    }
-    cx.restore();
-  }
-  function lotus(x, y, k) {
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(k, k);
-    for (const a of [-0.9, 0.9, -0.45, 0.45, 0]) {
-      cx.save();
-      cx.rotate(a);
-      cx.fillStyle = hs(335, 78, dk ? 78 : 82, 0.95);
-      cx.strokeStyle = hs(335, 55, dk ? 60 : 58, 0.7);
-      cx.lineWidth = 1.2;
-      cx.beginPath();
-      cx.ellipse(0, -11, 6, 13, 0, 0, TAU);
-      cx.fill();
-      cx.stroke();
-      cx.restore();
-    }
-    cx.fillStyle = hs(48, 95, 60, 1);
-    cx.beginPath();
-    cx.arc(0, -3, 3.2, 0, TAU);
-    cx.fill();
-    cx.restore();
-  }
-  function frog(x, y, k, st) {
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(k * st.sx, k * st.sy);
-    const lc = hs(105, 52, dk ? 50 : 44, 0.98), dc = hs(105, 50, dk ? 34 : 32, 1);
-    cx.fillStyle = dc;
-    for (const s of [-1, 1]) {
-      cx.beginPath();
-      cx.ellipse(s * 17, 6, 9, 5, s * 0.3, 0, TAU);
-      cx.fill();
-    }
-    cx.fillStyle = lc;
-    cx.beginPath();
-    cx.ellipse(0, 0, 17, 13, 0, 0, TAU);
-    cx.fill();
-    cx.fillStyle = hs(70, 70, dk ? 78 : 80, 0.85);
-    cx.beginPath();
-    cx.ellipse(0, 6, 9, 5 * (1 + st.br), 0, 0, TAU);
-    cx.fill();
-    cx.fillStyle = dc;
-    for (const s of [-1, 1]) {
-      cx.beginPath();
-      cx.ellipse(s * 7, 13, 5, 3, 0, 0, TAU);
-      cx.fill();
-    }
-    for (const s of [-1, 1]) {
-      cx.fillStyle = lc;
-      cx.beginPath();
-      cx.arc(s * 8, -11, 6, 0, TAU);
-      cx.fill();
-      if (st.blink) {
-        cx.strokeStyle = dc;
-        cx.lineWidth = 1.8;
-        cx.beginPath();
-        cx.moveTo(s * 8 - 4, -11);
-        cx.lineTo(s * 8 + 4, -11);
-        cx.stroke();
-      } else {
-        cx.fillStyle = "#fffdf2";
-        cx.beginPath();
-        cx.arc(s * 8, -11, 4.2, 0, TAU);
-        cx.fill();
-        cx.fillStyle = "#1d2a1a";
-        cx.beginPath();
-        cx.arc(s * 8 + st.lk, -11, 2, 0, TAU);
-        cx.fill();
-      }
-    }
-    cx.strokeStyle = dc;
-    cx.lineWidth = 1.6;
-    cx.lineCap = "round";
-    cx.beginPath();
-    cx.arc(0, -1, 9, 0.25, Math.PI - 0.25);
-    cx.stroke();
-    cx.fillStyle = hs(350, 80, 75, 0.55);
-    for (const s of [-1, 1]) {
-      cx.beginPath();
-      cx.arc(s * 12, 1, 2.6, 0, TAU);
-      cx.fill();
-    }
-    cx.restore();
-  }
-  function dragon(x, y, k, d) {
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(d * k, k);
-    const fl = Math.abs(Math.sin(T * 38));
-    cx.fillStyle = hs(190, 70, dk ? 80 : 70, 0.55);
-    cx.strokeStyle = hs(190, 50, dk ? 85 : 40, 0.5);
-    cx.lineWidth = 0.8;
-    for (const a of [-0.5, 0.5]) {
-      cx.save();
-      cx.translate(4, 0);
-      cx.rotate(a);
-      cx.scale(1, 0.55 + 0.45 * fl);
-      cx.beginPath();
-      cx.ellipse(0, -9, 3.2, 11, 0, 0, TAU);
-      cx.fill();
-      cx.stroke();
-      cx.restore();
-    }
-    cx.strokeStyle = hs(185, 80, 40, 0.95);
-    cx.lineWidth = 2.6;
-    cx.lineCap = "round";
-    cx.beginPath();
-    cx.moveTo(-18, 0);
-    cx.lineTo(8, 0);
-    cx.stroke();
-    cx.fillStyle = hs(185, 80, 38, 1);
-    cx.beginPath();
-    cx.arc(10, 0, 3, 0, TAU);
-    cx.fill();
-    cx.restore();
-  }
-  function mkPond() {
-    return { pads: [[0.16, 0.38], [0.4, 0.62], [0.66, 0.34], [0.84, 0.66], [0.3, 0.86], [0.58, 0.84]].map(([fx, fy], i) => ({ fx, fy, r: 24 + i * 37 % 10, ph: i * 1.7, rot: i * 0.9 })), frog: { i: 2, j: 2, t: 1, wait: 1.5 }, rip: [], rt: 1, koi: [{ x: W * 0.3, y: 0.5, v: 20, h: 20, ph: 0 }, { x: W * 0.75, y: 0.8, v: -26, h: 38, ph: 2 }] };
-  }
-  function scenePond(dt, spd, A) {
-    const s = SC, k = KK(), fl = FLR(), wy2 = Math.max(H * 0.5, fl - Math.min(H * 0.5, 440 * k)), dep = fl - wy2;
-    cx.globalAlpha = cl(A * 0.85, 0.4, 1);
-    const gr = cx.createLinearGradient(0, wy2, 0, fl);
-    gr.addColorStop(0, hs(175, 50, dk ? 40 : 55, 0.06));
-    gr.addColorStop(1, hs(185, 55, dk ? 24 : 34, dk ? 0.4 : 0.3));
-    cx.fillStyle = gr;
-    cx.fillRect(0, wy2, W, H - wy2);
-    for (const fx2 of [0.03, 0.07, 0.11, 0.89, 0.93, 0.97]) {
-      const x = W * fx2, h = (130 + fx2 * 733 % 1 * 70) * k, sw = Math.sin(T * 0.8 + fx2 * 20) * 8 * k, by = fl - 6 * k;
-      cx.strokeStyle = hs(110, 40, dk ? 32 : 36, 0.9);
-      cx.lineWidth = 3 * k;
-      cx.lineCap = "round";
-      cx.beginPath();
-      cx.moveTo(x, by);
-      cx.quadraticCurveTo(x + sw * 0.4, by - h * 0.5, x + sw, by - h);
-      cx.stroke();
-      cx.fillStyle = hs(25, 55, dk ? 38 : 30, 0.95);
-      cx.save();
-      cx.translate(x + sw, by - h);
-      cx.rotate(sw * 0.02);
-      cx.beginPath();
-      cx.ellipse(0, -9 * k, 4 * k, 11 * k, 0, 0, TAU);
-      cx.fill();
-      cx.restore();
-    }
-    for (const q of s.koi) {
-      q.x += q.v * dt * spd;
-      if (q.x > W + 60) q.x = -60;
-      else if (q.x < -60) q.x = W + 60;
-      cx.save();
-      cx.translate(q.x, wy2 + dep * 0.25 + dep * 0.5 * q.y + Math.sin(T * 0.8 + q.ph) * 8 * k);
-      fishShape(k * 1.9, Math.sign(q.v), hs(q.h, 92, dk ? 62 : 58, 0.9), 1 + 0.35 * Math.sin(T * 6 + q.ph));
-      cx.restore();
-    }
-    s.rt -= dt * spd;
-    if (s.rt < 0) {
-      s.rip.push({ x: R(W * 0.1, W * 0.9), y: R(wy2 + dep * 0.2, fl - 10 * k), r: 3, l: 0 });
-      s.rt = R(1.8, 3.6);
-    }
-    for (let i = s.rip.length - 1; i >= 0; i--) {
-      const p = s.rip[i];
-      p.r += dt * spd * 34 * k;
-      p.l += dt * spd * 0.45;
-      if (p.l >= 1) {
-        s.rip.splice(i, 1);
-        continue;
-      }
-      cx.strokeStyle = hs(190, 70, dk ? 80 : 45, 0.6 * (1 - p.l));
-      cx.lineWidth = 1.6;
-      for (const m of [1, 0.62]) {
-        cx.beginPath();
-        cx.ellipse(p.x, p.y, p.r * m, p.r * m * 0.38, 0, 0, TAU);
-        cx.stroke();
-      }
-    }
-    const pd = (p) => [W * p.fx, wy2 + dep * p.fy * 0.85 + Math.sin(T * 0.9 + p.ph) * 2 * k];
-    s.pads.forEach((p) => {
-      const [x, y] = pd(p);
-      pad(x, y, p.r * k, p.rot);
-    });
-    {
-      const [x, y] = pd(s.pads[0]);
-      lotus(x, y - 3 * k, k * 0.95);
-    }
-    const f = s.frog;
-    if (f.t >= 1) {
-      f.wait -= dt * spd;
-      if (f.wait < 0) {
-        const c2 = s.pads.map((_, i) => i).filter((i) => i !== f.i && i !== 0);
-        f.j = c2[Math.floor(Math.random() * c2.length)];
-        f.t = 0;
-      }
-    } else {
-      f.t = Math.min(1, f.t + dt * spd / 0.85);
-      if (f.t >= 1) {
-        f.i = f.j;
-        f.wait = R(2.5, 5);
-        const [a, b] = pd(s.pads[f.i]);
-        s.rip.push({ x: a, y: b, r: 4, l: 0 });
-      }
-    }
-    const A0 = pd(s.pads[f.i]), B0 = pd(s.pads[f.j]), t = f.t >= 1 ? 0 : f.t, fx = A0[0] + (B0[0] - A0[0]) * t, fy = A0[1] + (B0[1] - A0[1]) * t - 8 * k - Math.sin(Math.PI * t) * 70 * k, hop = f.t < 1;
-    frog(fx, fy, k, { sx: hop ? 1 - 0.1 * Math.sin(Math.PI * t) : 1, sy: hop ? 1 + 0.25 * Math.sin(Math.PI * t) : 1 + 0.03 * Math.sin(T * 2.6), br: 0.25 * Math.sin(T * 2.6), blink: T * 0.9 % 4 < 0.12, lk: Math.sin(T * 0.6) * 1.6 });
-    for (const ph of [0, 2.4]) {
-      const a = T * 0.35 + ph;
-      dragon(W * (0.5 + 0.38 * Math.sin(a)), H * (0.3 + 0.1 * Math.sin(T * 0.7 + ph * 2)) + Math.sin(T * 9) * 1.2 * k, k, Math.cos(a) > 0 ? 1 : -1);
-    }
-    for (let i = 0; i < 10; i++) {
-      cx.fillStyle = hs(190, 80, dk ? 90 : 50, 0.35 * (0.5 + 0.5 * Math.sin(T * 2 + i)));
-      cx.beginPath();
-      cx.ellipse((i * 131 + T * 6) % W, wy2 + dep * (0.15 + i * 53 % 70 / 100 * 0.75), 6 * k, 1.4 * k, 0, 0, TAU);
-      cx.fill();
-    }
-    cx.globalAlpha = 1;
-  }
-  function satel(x, y, k, rot) {
-    cx.save();
-    cx.translate(x, y);
-    cx.rotate(rot);
-    cx.scale(k, k);
-    cx.fillStyle = hs(215, 70, dk ? 62 : 48, 0.95);
-    cx.strokeStyle = ink(0.6);
-    cx.lineWidth = 1;
-    for (const s of [-1, 1]) {
-      cx.fillRect(s > 0 ? 5 : -17, -3, 12, 6);
-      cx.strokeRect(s > 0 ? 5 : -17, -3, 12, 6);
-    }
-    cx.fillStyle = hs(45, 80, 62, 1);
-    cx.fillRect(-5, -4, 10, 8);
-    cx.strokeRect(-5, -4, 10, 8);
-    cx.beginPath();
-    cx.moveTo(0, -4);
-    cx.lineTo(0, -9);
-    cx.stroke();
-    cx.restore();
-  }
-  function astro(x, y, k, rot) {
-    cx.save();
-    cx.translate(x, y);
-    cx.rotate(rot);
-    cx.scale(k, k);
-    cx.lineWidth = 1.3;
-    cx.lineJoin = "round";
-    const suit = "#f7f8fb";
-    cx.strokeStyle = ink(0.65);
-    cx.fillStyle = hs(220, 15, dk ? 62 : 72, 1);
-    rr(-17, -6, 9, 24, 4);
-    cx.fill();
-    cx.stroke();
-    for (const s of [-1, 1]) {
-      cx.save();
-      cx.translate(s * 5, 18);
-      cx.rotate(s * 0.18 + Math.sin(T * 1.4 + s) * 0.22);
-      cx.fillStyle = suit;
-      rr(-4, 0, 8, 18, 4);
-      cx.fill();
-      cx.stroke();
-      cx.fillStyle = hs(220, 20, 50, 1);
-      rr(-4.5, 14, 9, 6, 3);
-      cx.fill();
-      cx.restore();
-    }
-    cx.fillStyle = suit;
-    rr(-11, -8, 22, 28, 8);
-    cx.fill();
-    cx.stroke();
-    cx.fillStyle = hs(5, 75, 55, 1);
-    cx.fillRect(-4, 2, 8, 6);
-    for (const s of [-1, 1]) {
-      cx.save();
-      cx.translate(s * 11, -2);
-      cx.rotate(s > 0 ? -2.3 + Math.sin(T * 3) * 0.35 : 0.5 + Math.sin(T * 1.5) * 0.15);
-      cx.fillStyle = suit;
-      rr(-3.5, 0, 7, 17, 3.5);
-      cx.fill();
-      cx.stroke();
-      cx.restore();
-    }
-    cx.fillStyle = suit;
-    cx.beginPath();
-    cx.arc(0, -17, 13, 0, TAU);
-    cx.fill();
-    cx.stroke();
-    const vg = cx.createLinearGradient(-8, -24, 8, -8);
-    vg.addColorStop(0, hs(215, 70, 35, 1));
-    vg.addColorStop(1, hs(260, 60, 22, 1));
-    cx.fillStyle = vg;
-    cx.beginPath();
-    cx.ellipse(1, -17, 9.5, 8, 0, 0, TAU);
-    cx.fill();
-    cx.fillStyle = "rgba(255,255,255,.55)";
-    cx.beginPath();
-    cx.ellipse(-2, -20, 3.5, 2, -0.5, 0, TAU);
-    cx.fill();
-    cx.restore();
-  }
-  function ufo(x, y, k, beam) {
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(k, k);
-    if (beam > 0.02) {
-      const g = cx.createLinearGradient(0, 6, 0, 130);
-      g.addColorStop(0, hs(150, 90, dk ? 70 : 55, 0.4 * beam));
-      g.addColorStop(1, hs(150, 90, 60, 0));
-      cx.fillStyle = g;
-      cx.beginPath();
-      cx.moveTo(-14, 8);
-      cx.lineTo(14, 8);
-      cx.lineTo(40, 130);
-      cx.lineTo(-40, 130);
-      cx.closePath();
-      cx.fill();
-    }
-    cx.fillStyle = hs(190, 80, dk ? 82 : 78, 0.8);
-    cx.strokeStyle = ink(0.5);
-    cx.lineWidth = 1.2;
-    cx.beginPath();
-    cx.arc(0, 0, 13, Math.PI, 0);
-    cx.fill();
-    cx.stroke();
-    cx.fillStyle = hs(110, 65, 50, 1);
-    cx.beginPath();
-    cx.arc(0, -6, 5, 0, TAU);
-    cx.fill();
-    cx.fillStyle = "#111";
-    cx.beginPath();
-    cx.arc(-2, -7, 1, 0, TAU);
-    cx.arc(2, -7, 1, 0, TAU);
-    cx.fill();
-    cx.fillStyle = hs(220, 15, dk ? 62 : 68, 1);
-    cx.beginPath();
-    cx.ellipse(0, 4, 32, 9, 0, 0, TAU);
-    cx.fill();
-    cx.stroke();
-    for (let i = 0; i < 5; i++) {
-      cx.fillStyle = hs(i * 70, 100, dk ? 65 : 55, 0.4 + 0.6 * Math.abs(Math.sin(T * 3 + i)));
-      cx.beginPath();
-      cx.arc(-20 + i * 10, 5 + Math.abs(i - 2) * -0.6, 2.2, 0, TAU);
-      cx.fill();
-    }
-    cx.restore();
-  }
-  function rocket(x, y, ang, k, fl) {
-    cx.save();
-    cx.translate(x, y);
-    cx.rotate(ang);
-    cx.scale(k, k);
-    const tg = cx.createLinearGradient(-22, 0, -120, 0);
-    tg.addColorStop(0, hs(30, 100, 60, 0.45));
-    tg.addColorStop(1, hs(30, 100, 60, 0));
-    cx.strokeStyle = tg;
-    cx.lineWidth = 9;
-    cx.lineCap = "round";
-    cx.beginPath();
-    cx.moveTo(-22, 0);
-    cx.lineTo(-120, 0);
-    cx.stroke();
-    cx.fillStyle = hs(28, 100, 58, 0.95);
-    cx.beginPath();
-    cx.moveTo(-22, -6);
-    cx.lineTo(-22 - fl, 0);
-    cx.lineTo(-22, 6);
-    cx.closePath();
-    cx.fill();
-    cx.fillStyle = hs(50, 100, 66, 0.95);
-    cx.beginPath();
-    cx.moveTo(-22, -3);
-    cx.lineTo(-22 - fl * 0.55, 0);
-    cx.lineTo(-22, 3);
-    cx.closePath();
-    cx.fill();
-    cx.fillStyle = hs(5, 75, 52, 1);
-    for (const s of [-1, 1]) {
-      cx.beginPath();
-      cx.moveTo(-8, s * 9);
-      cx.lineTo(-24, s * 19);
-      cx.lineTo(-24, s * 5);
-      cx.closePath();
-      cx.fill();
-    }
-    cx.fillStyle = "#f8f6f0";
-    cx.strokeStyle = ink(0.55);
-    cx.lineWidth = 1.3;
-    cx.beginPath();
-    cx.moveTo(28, 0);
-    cx.bezierCurveTo(18, -11, 2, -10, -22, -9);
-    cx.lineTo(-22, 9);
-    cx.bezierCurveTo(2, 10, 18, 11, 28, 0);
-    cx.closePath();
-    cx.fill();
-    cx.stroke();
-    cx.fillStyle = hs(5, 75, 52, 1);
-    cx.beginPath();
-    cx.moveTo(28, 0);
-    cx.bezierCurveTo(23, -6, 17, -9, 12, -9.6);
-    cx.lineTo(12, 9.6);
-    cx.bezierCurveTo(17, 9, 23, 6, 28, 0);
-    cx.closePath();
-    cx.fill();
-    cx.fillStyle = hs(200, 80, 60, 1);
-    cx.beginPath();
-    cx.arc(-2, 0, 4.6, 0, TAU);
-    cx.fill();
-    cx.stroke();
-    cx.restore();
-  }
-  function mkSpace() {
-    const st = [];
-    for (let i = 0; i < 130; i++) st.push({ x: R(0, W), y: R(0, H), z: R(0.25, 1), ph: R(0, TAU), tw: R(0.6, 1.6) });
-    return { st, cm: null, cmT: R(2, 4) };
-  }
-  function sceneSpace(dt, spd, A) {
-    const s = SC, k = KK();
-    cx.globalAlpha = cl(A * 0.9, 0.45, 1);
-    [[0.2, 0.25, 0.55, 270], [0.8, 0.7, 0.6, 320], [0.55, 0.5, 0.5, 190]].forEach(([fx, fy, fr2, h], i) => {
-      const x2 = W * (fx + 0.04 * Math.sin(T * 0.12 + i * 2)), y2 = H * (fy + 0.04 * Math.cos(T * 0.1 + i)), r2 = Math.max(W, H) * fr2 * 0.6, g = cx.createRadialGradient(x2, y2, 0, x2, y2, r2);
-      g.addColorStop(0, hs(h, 80, dk ? 55 : 62, dk ? 0.2 : 0.24));
-      g.addColorStop(1, hs(h, 80, 60, 0));
-      cx.fillStyle = g;
-      cx.fillRect(x2 - r2, y2 - r2, 2 * r2, 2 * r2);
-    });
-    for (const p of s.st) {
-      p.x += dt * 6 * p.z * spd;
-      if (p.x > W + 4) p.x = -4;
-      const a = (0.3 + 0.7 * (0.5 + 0.5 * Math.sin(T * 1.6 * p.tw + p.ph))) * (0.4 + 0.6 * p.z);
-      cx.fillStyle = dk ? hs(0, 0, 95, a) : hs(250, 55, 42, Math.min(1, a * 1.25));
-      cx.beginPath();
-      cx.arc(p.x, p.y, 0.7 + p.z * 1.5, 0, TAU);
-      cx.fill();
-    }
-    let x = W * 0.84, y = H * 0.2 + Math.sin(T * 0.3) * 5 * k, r = 34 * k;
-    cx.save();
-    cx.translate(x, y);
-    cx.rotate(-0.38);
-    cx.strokeStyle = hs(40, 60, dk ? 70 : 56, 0.75);
-    cx.lineWidth = 7 * k;
-    cx.beginPath();
-    cx.ellipse(0, 0, r * 1.85, r * 0.5, 0, Math.PI, TAU);
-    cx.stroke();
-    cx.restore();
-    sphere(x, y, r, 36, 80, 62);
-    cx.save();
-    cx.beginPath();
-    cx.arc(x, y, r, 0, TAU);
-    cx.clip();
-    cx.fillStyle = hs(28, 70, 42, 0.28);
-    for (const o of [-0.45, -0.1, 0.3]) cx.fillRect(x - r, y + o * r, 2 * r, r * 0.16);
-    cx.restore();
-    cx.save();
-    cx.translate(x, y);
-    cx.rotate(-0.38);
-    cx.strokeStyle = hs(40, 60, dk ? 70 : 56, 0.8);
-    cx.lineWidth = 7 * k;
-    cx.beginPath();
-    cx.ellipse(0, 0, r * 1.85, r * 0.5, 0, 0, Math.PI);
-    cx.stroke();
-    cx.strokeStyle = hs(30, 60, dk ? 60 : 48, 0.6);
-    cx.lineWidth = 2.5 * k;
-    cx.beginPath();
-    cx.ellipse(0, 0, r * 1.45, r * 0.38, 0, 0, Math.PI);
-    cx.stroke();
-    cx.restore();
-    x = W * 0.3;
-    y = H * 0.16;
-    r = 16 * k;
-    const sa = T * 0.6, sb = Math.sin(sa) < 0, so = () => {
-      cx.save();
-      cx.translate(x, y);
-      cx.rotate(-0.3);
-      satel(Math.cos(sa) * r * 2.2, Math.sin(sa) * r * 0.8, k, sa + 1.2);
-      cx.restore();
-    };
-    cx.save();
-    cx.translate(x, y);
-    cx.rotate(-0.3);
-    cx.strokeStyle = ink(0.18);
-    cx.lineWidth = 1;
-    cx.setLineDash([3, 4]);
-    cx.beginPath();
-    cx.ellipse(0, 0, r * 2.2, r * 0.8, 0, 0, TAU);
-    cx.stroke();
-    cx.setLineDash([]);
-    cx.restore();
-    if (sb) so();
-    sphere(x, y, r, 212, 75, 56);
-    cx.save();
-    cx.beginPath();
-    cx.arc(x, y, r, 0, TAU);
-    cx.clip();
-    cx.fillStyle = hs(125, 48, 42, 0.92);
-    for (const o of [0, r * 1.3]) {
-      const bx = x - r + (o + T * 2.5) % (2.6 * r) - 0.3 * r;
-      cx.beginPath();
-      cx.ellipse(bx, y - r * 0.2, r * 0.5, r * 0.32, 0.3, 0, TAU);
-      cx.ellipse(bx + r * 0.5, y + r * 0.35, r * 0.28, r * 0.2, 0, 0, TAU);
-      cx.fill();
-    }
-    cx.restore();
-    if (!sb) so();
-    x = W * 0.1;
-    y = H * 0.68;
-    r = 24 * k;
-    const ma = T * 0.45;
-    sphere(x, y, r, 12, 68, 58);
-    cx.fillStyle = hs(10, 55, 34, 0.45);
-    for (const [a, b, c2] of [[-0.3, -0.2, 0.18], [0.25, 0.15, 0.13], [-0.1, 0.45, 0.1]]) {
-      cx.beginPath();
-      cx.arc(x + a * r, y + b * r, c2 * r, 0, TAU);
-      cx.fill();
-    }
-    sphere(x + Math.cos(ma) * r * 2, y + Math.sin(ma) * r * 0.7, 5 * k, 220, 10, 66);
-    astro(W * 0.72 + Math.sin(T * 0.4) * 12 * k, H * 0.42 + Math.sin(T * 0.55) * 10 * k, k, Math.sin(T * 0.3) * 0.4);
-    ufo(W * 0.62 + Math.sin(T * 0.5) * 26 * k, H * 0.66 + Math.sin(T * 0.9) * 6 * k, k * 1.05, 0.5 + 0.5 * Math.sin(T * 0.8));
-    const q = (T + 42) % 45 / 18;
-    if (q < 1) {
-      const e = 0.01, fn = (p) => [-90 + (W + 180) * p, H * 0.88 - H * 0.7 * p + Math.sin(p * TAU * 2) * 12 * k], a = fn(q), b = fn(q + e);
-      rocket(a[0], a[1], Math.atan2(b[1] - a[1], b[0] - a[0]), k, 10 + 7 * Math.sin(T * 40));
-    }
-    s.cmT -= dt * spd;
-    if (!s.cm && s.cmT < 0) {
-      s.cm = { x: R(W * 0.4, W * 1.05), y: -30, vx: -R(300, 420), vy: R(160, 240) };
-      s.cmT = R(9, 16);
-    }
-    if (s.cm) {
-      const c2 = s.cm;
-      c2.x += c2.vx * dt * spd;
-      c2.y += c2.vy * dt * spd;
-      if (c2.y > H + 60 || c2.x < -160) s.cm = null;
-      else {
-        const L = 150 * k, n = Math.hypot(c2.vx, c2.vy), ux = c2.vx / n, uy = c2.vy / n, g = cx.createLinearGradient(c2.x, c2.y, c2.x - ux * L, c2.y - uy * L);
-        g.addColorStop(0, hs(195, 95, dk ? 78 : 55, 0.9));
-        g.addColorStop(1, hs(195, 95, 60, 0));
-        cx.strokeStyle = g;
-        cx.lineWidth = 5 * k;
-        cx.lineCap = "round";
-        cx.beginPath();
-        cx.moveTo(c2.x, c2.y);
-        cx.lineTo(c2.x - ux * L, c2.y - uy * L);
-        cx.stroke();
-        cx.fillStyle = hs(195, 100, dk ? 92 : 60, 1);
-        cx.beginPath();
-        cx.arc(c2.x, c2.y, 4.5 * k, 0, TAU);
-        cx.fill();
-      }
-    }
-    cx.globalAlpha = 1;
-  }
-  const SCN = { ocean: sceneOcean, pond: scenePond, space: sceneSpace, forest: sceneForest, rain: sceneRain, desert: sceneDesert, arctic: sceneArctic, sakura: sceneSakura, city: sceneCity };
-  function mkScene(m) {
-    const f = { ocean: mkOcean, pond: mkPond, space: mkSpace, forest: mkForest, rain: mkRain, desert: mkDesert, arctic: mkArctic, sakura: mkSakura, city: mkCity }[m];
-    SC = f ? f() : null;
-  }
-  addEventListener("pointerdown", (e) => {
-    if (!SC) return;
-    if (mode === "pond") SC.rip.push({ x: e.clientX, y: e.clientY, r: 3, l: 0 });
-    else if (mode === "ocean") {
-      for (let i = 0; i < 6; i++) SC.bub.push({ x: e.clientX + R(-10, 10), y: e.clientY, r: R(2, 5), vy: R(40, 90) });
-    } else if (mode === "space" && !SC.cm) SC.cmT = 0;
-    else tapScene(e);
-  }, { passive: true });
-  const hz = (n) => {
-    const v = Math.sin(n * 12.9898) * 43758.5453;
-    return v - Math.floor(v);
-  };
-  function mkSky() {
-    const st = [], cd = [];
-    for (let i = 0; i < 90; i++) st.push({ x: R(0, W), y: R(0, H * 0.6), z: R(0.3, 1), ph: R(0, TAU), tw: R(0.6, 1.6) });
-    for (let i = 0; i < 4; i++) cd.push({ x: R(0, W), y: R(H * 0.06, H * 0.34), sc: R(0.7, 1.4), v: R(5, 12) });
-    return { st, cd, sh: null, sht: R(3, 6) };
-  }
-  function skyDraw(s, dt, spd, k) {
-    if (dk) {
-      for (const p of s.st) {
-        const a = (0.3 + 0.7 * (0.5 + 0.5 * Math.sin(T * 1.5 * p.tw + p.ph))) * (0.4 + 0.6 * p.z);
-        cx.fillStyle = hs(0, 0, 95, a);
-        cx.beginPath();
-        cx.arc(p.x, p.y, 0.7 + p.z * 1.4, 0, TAU);
-        cx.fill();
-      }
-      s.sht -= dt * spd;
-      if (!s.sh && s.sht < 0) {
-        s.sh = { x: R(0, W * 0.7), y: R(0, H * 0.25), t: 0 };
-        s.sht = R(7, 14);
-      }
-      if (s.sh) {
-        const q = s.sh;
-        q.t += dt;
-        q.x += dt * 520;
-        q.y += dt * 260;
-        const f = 1 - q.t / 1.1;
-        if (f <= 0) s.sh = null;
-        else {
-          const g = cx.createLinearGradient(q.x, q.y, q.x - 110, q.y - 55);
-          g.addColorStop(0, hs(0, 0, 96, 0.9 * f));
-          g.addColorStop(1, hs(0, 0, 96, 0));
-          cx.strokeStyle = g;
-          cx.lineWidth = 2;
-          cx.beginPath();
-          cx.moveTo(q.x, q.y);
-          cx.lineTo(q.x - 110, q.y - 55);
-          cx.stroke();
-        }
-      }
-    } else for (const c2 of s.cd) {
-      c2.x += c2.v * dt * spd;
-      if (c2.x > W + 90 * k) c2.x = -90 * k;
-      cx.fillStyle = hs(205, 45, 94, 0.85);
-      for (const [ox, oy, r] of [[-22, 0, 16], [0, -8, 22], [24, 0, 17], [2, 6, 16]]) {
-        cx.beginPath();
-        cx.arc(c2.x + ox * k * c2.sc, c2.y + oy * k * c2.sc, r * k * c2.sc, 0, TAU);
-        cx.fill();
-      }
-    }
-  }
-  function orb(x, y, r, h) {
-    const g = cx.createRadialGradient(x, y, r * 0.4, x, y, r * 3);
-    g.addColorStop(0, dk ? hs(50, 40, 90, 0.3) : hs(h, 100, 68, 0.38));
-    g.addColorStop(1, hs(h, 90, 70, 0));
-    cx.fillStyle = g;
-    cx.beginPath();
-    cx.arc(x, y, r * 3, 0, TAU);
-    cx.fill();
-    if (dk) {
-      cx.fillStyle = hs(50, 30, 88, 1);
-      cx.beginPath();
-      cx.arc(x, y, r, 0, TAU);
-      cx.fill();
-      cx.fillStyle = hs(50, 15, 70, 0.5);
-      for (const [a, b, c2] of [[-0.3, -0.2, 0.22], [0.25, 0.2, 0.16], [0.1, -0.45, 0.12]]) {
-        cx.beginPath();
-        cx.arc(x + a * r, y + b * r, c2 * r, 0, TAU);
-        cx.fill();
-      }
-    } else {
-      cx.fillStyle = hs(h, 100, 64, 1);
-      cx.beginPath();
-      cx.arc(x, y, r, 0, TAU);
-      cx.fill();
-      cx.strokeStyle = hs(h, 100, 64, 0.5);
-      cx.lineWidth = 2;
-      cx.lineCap = "round";
-      for (let i = 0; i < 10; i++) {
-        const a = i * TAU / 10 + T * 0.1;
-        cx.beginPath();
-        cx.moveTo(x + Math.cos(a) * r * 1.3, y + Math.sin(a) * r * 1.3);
-        cx.lineTo(x + Math.cos(a) * r * 1.65, y + Math.sin(a) * r * 1.65);
-        cx.stroke();
-      }
-    }
-  }
-  function pine(x, y, h, w, col) {
-    cx.fillStyle = col;
-    const tx = Math.sin(T * 0.8 + x * 0.1) * 2;
-    for (let i = 0; i < 3; i++) {
-      const yy = y - h * (0.25 + i * 0.27), ww = w * (1 - i * 0.24);
-      cx.beginPath();
-      cx.moveTo(x - ww, yy);
-      cx.lineTo(x + tx * (i + 1) * 0.3, yy - h * 0.4);
-      cx.lineTo(x + ww, yy);
-      cx.closePath();
-      cx.fill();
-    }
-    cx.fillRect(x - w * 0.1, y - h * 0.25, w * 0.2, h * 0.25);
-  }
-  function mush(x, y, k) {
-    cx.fillStyle = hs(40, 30, dk ? 75 : 92, 1);
-    rr(x - 3 * k, y - 9 * k, 6 * k, 10 * k, 2 * k);
-    cx.fill();
-    cx.fillStyle = hs(5, 75, dk ? 52 : 54, 1);
-    cx.beginPath();
-    cx.ellipse(x, y - 9 * k, 10 * k, 7 * k, 0, Math.PI, TAU);
-    cx.fill();
-    cx.fillStyle = "rgba(255,255,255,.9)";
-    for (const [a, b] of [[-4, -10], [3, -12], [6, -8]]) {
-      cx.beginPath();
-      cx.arc(x + a * k, y + b * k, 1.6 * k, 0, TAU);
-      cx.fill();
-    }
-  }
-  function owlD(x, y, k, awake) {
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(k, k);
-    const b = hs(28, 38, dk ? 48 : 42, 1);
-    cx.fillStyle = b;
-    cx.beginPath();
-    cx.ellipse(0, 0, 10, 13, 0, 0, TAU);
-    cx.fill();
-    cx.fillStyle = hs(35, 45, dk ? 72 : 70, 1);
-    cx.beginPath();
-    cx.ellipse(0, 3, 6, 9, 0, 0, TAU);
-    cx.fill();
-    cx.fillStyle = b;
-    cx.beginPath();
-    cx.arc(0, -14, 10, 0, TAU);
-    cx.fill();
-    cx.beginPath();
-    cx.moveTo(-9, -20);
-    cx.lineTo(-6, -28);
-    cx.lineTo(-2, -22);
-    cx.fill();
-    cx.beginPath();
-    cx.moveTo(9, -20);
-    cx.lineTo(6, -28);
-    cx.lineTo(2, -22);
-    cx.fill();
-    for (const sg of [-1, 1]) {
-      const ex = sg * 4.6;
-      if (awake) {
-        cx.fillStyle = hs(48, 100, dk ? 70 : 62, 1);
-        cx.beginPath();
-        cx.arc(ex, -14, 4.4, 0, TAU);
-        cx.fill();
-        cx.fillStyle = "#111";
-        cx.beginPath();
-        cx.arc(ex + Math.sin(T * 0.5) * 1.4, -14, 2, 0, TAU);
-        cx.fill();
-      } else {
-        cx.strokeStyle = "#2a1d12";
-        cx.lineWidth = 1.6;
-        cx.beginPath();
-        cx.arc(ex, -14, 3.6, 0.15, Math.PI - 0.15);
-        cx.stroke();
-      }
-    }
-    cx.fillStyle = hs(30, 100, 55, 1);
-    cx.beginPath();
-    cx.moveTo(-2, -11);
-    cx.lineTo(2, -11);
-    cx.lineTo(0, -7);
-    cx.closePath();
-    cx.fill();
-    cx.restore();
-  }
-  function butter(x, y, k, h) {
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(k, k);
-    const f = Math.abs(Math.sin(T * 12 + h));
-    cx.fillStyle = hs(h, 85, 64, 0.95);
-    for (const sg of [-1, 1]) {
-      cx.beginPath();
-      cx.ellipse(sg * 5 * f, -3, 5 * f + 0.5, 6, sg * 0.5, 0, TAU);
-      cx.fill();
-      cx.beginPath();
-      cx.ellipse(sg * 4 * f, 4, 3.6 * f + 0.4, 4.5, -sg * 0.5, 0, TAU);
-      cx.fill();
-    }
-    cx.fillStyle = ink(0.8);
-    cx.fillRect(-0.8, -6, 1.6, 13);
-    cx.restore();
-  }
-  function mkLeaf(y, x) {
-    return { x: x === void 0 ? R(0, W) : x, y, v: R(22, 45), sw: R(14, 34), ph: R(0, TAU), rot: R(0, TAU), rs: R(-2, 2), c: R(8, 48) };
-  }
-  function mkForest() {
-    const s = mkSky();
-    s.lv = [];
-    for (let i = 0; i < 22; i++) s.lv.push(mkLeaf(R(0, H)));
-    s.ff = [];
-    for (let i = 0; i < 26; i++) s.ff.push({ bx: R(0, W), by: R(H * 0.4, H * 0.85), ph: R(0, TAU), sp: R(0.6, 1.4) });
-    return s;
-  }
-  function sceneForest(dt, spd, A) {
-    const s = SC, k = KK(), fl = FLR();
-    cx.globalAlpha = cl(A * 0.85, 0.45, 1);
-    skyDraw(s, dt, spd, k);
-    orb(W * 0.18, H * 0.16, 20 * k, 42);
-    const L = [[46, 130, 24, hs(150, 30, dk ? 22 : 64, 0.65)], [70, 175, 32, hs(150, 35, dk ? 17 : 48, 0.78)], [118, 235, 46, hs(150, 42, dk ? 13 : 34, 0.92)]];
-    let ow = null;
-    L.forEach(([sp, h, w, col], li) => {
-      let i = -1;
-      for (let x = -20 + li * 37 % 20; x < W + 60; x += sp * k, i++) {
-        const hh = h * k * (0.75 + 0.5 * hz(i * 3 + li * 17));
-        pine(x, fl + 2 * k - (li ? 0 : 26 * k), hh, w * k, col);
-        if (li === 2 && x > W * 0.62 && !ow) ow = { x, y: fl - hh * 0.5 };
-      }
-    });
-    cx.fillStyle = hs(130, 30, dk ? 11 : 44, 0.95);
-    cx.fillRect(0, fl - 6 * k, W, H);
-    for (const [fx, sc] of [[0.12, 1], [0.2, 0.7], [0.52, 0.9]]) mush(W * fx, fl - 6 * k, k * sc);
-    if (ow) {
-      cx.strokeStyle = hs(25, 35, dk ? 26 : 30, 0.95);
-      cx.lineWidth = 5 * k;
-      cx.lineCap = "round";
-      cx.beginPath();
-      cx.moveTo(ow.x, ow.y + 10 * k);
-      cx.lineTo(ow.x + 40 * k, ow.y + 6 * k);
-      cx.stroke();
-      owlD(ow.x + 26 * k, ow.y - 4 * k, k * 1.1, dk);
-    }
-    if (dk) {
-      for (const p of s.ff) {
-        const x = p.bx + Math.sin(T * 0.4 * p.sp + p.ph) * 40 * k, y = p.by + Math.cos(T * 0.5 * p.sp + p.ph * 2) * 25 * k, pu = 0.5 + 0.5 * Math.sin(T * 2 + p.ph), g = cx.createRadialGradient(x, y, 0, x, y, 12 * k);
-        g.addColorStop(0, hs(65, 100, 70, 0.35 + 0.6 * pu));
-        g.addColorStop(1, hs(65, 100, 60, 0));
-        cx.fillStyle = g;
-        cx.beginPath();
-        cx.arc(x, y, 12 * k, 0, TAU);
-        cx.fill();
-      }
-    } else for (let i = 0; i < 3; i++) butter(W * (0.3 + 0.35 * Math.sin(T * 0.3 + i * 2.1 + i)), H * (0.45 + 0.1 * Math.sin(T * 0.9 + i * 3)) + Math.sin(T * 6) * 2, k, [320, 45, 200][i]);
-    for (const l of s.lv) {
-      l.y += l.v * dt * spd;
-      l.rot += l.rs * dt * spd;
-      if (l.y > H + 20) {
-        l.y = -20;
-        l.x = R(0, W);
-      }
-      const x = l.x + Math.sin(T * 0.9 + l.ph) * l.sw;
-      cx.save();
-      cx.translate(x, l.y);
-      cx.rotate(l.rot);
-      cx.fillStyle = hs(l.c, 80, dk ? 55 : 52, 0.85);
-      cx.beginPath();
-      cx.ellipse(0, 0, 6 * k, 3.2 * k, 0, 0, TAU);
-      cx.fill();
-      cx.restore();
-    }
-    cx.globalAlpha = 1;
-  }
-  function cat(x, y, k) {
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(k, k);
-    const c2 = hs(25, 15, dk ? 22 : 24, 0.97);
-    cx.fillStyle = c2;
-    cx.beginPath();
-    cx.ellipse(0, -17, 17, 19, 0, 0, TAU);
-    cx.fill();
-    if (dk) {
-      cx.strokeStyle = hs(35, 70, 65, 0.55);
-      cx.lineWidth = 1.4;
-      cx.stroke();
-    }
-    cx.beginPath();
-    cx.arc(10, -40, 11, 0, TAU);
-    cx.fill();
-    if (dk) cx.stroke();
-    cx.beginPath();
-    cx.moveTo(2, -48);
-    cx.lineTo(3, -60);
-    cx.lineTo(10, -50);
-    cx.fill();
-    cx.beginPath();
-    cx.moveTo(12, -50);
-    cx.lineTo(19, -60);
-    cx.lineTo(20, -46);
-    cx.fill();
-    cx.strokeStyle = c2;
-    cx.lineWidth = 5;
-    cx.lineCap = "round";
-    cx.beginPath();
-    cx.moveTo(-14, -3);
-    cx.bezierCurveTo(-34, -2, -36 + Math.sin(T * 1.2) * 5, -24, -28 + Math.sin(T * 1.2) * 8, -34);
-    cx.stroke();
-    if (T * 0.7 % 5 > 0.15) {
-      cx.fillStyle = hs(50, 100, dk ? 62 : 55, 1);
-      cx.beginPath();
-      cx.ellipse(14, -41, 2.6, 3.2, 0, 0, TAU);
-      cx.fill();
-      cx.fillStyle = c2;
-      cx.fillRect(13.4, -44, 1.2, 6);
-    }
-    cx.strokeStyle = hs(0, 0, dk ? 85 : 70, 0.5);
-    cx.lineWidth = 0.8;
-    for (const o of [-3, 2]) {
-      cx.beginPath();
-      cx.moveTo(19, -37 + o);
-      cx.lineTo(31, -39 + o * 1.6);
-      cx.stroke();
-    }
-    cx.restore();
-  }
-  function mug(x, y, k) {
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(k, k);
-    cx.fillStyle = hs(35, 55, dk ? 72 : 90, 1);
-    cx.strokeStyle = ink(0.5);
-    cx.lineWidth = 1.2;
-    rr(-11, -24, 22, 24, 5);
-    cx.fill();
-    cx.stroke();
-    cx.beginPath();
-    cx.arc(11, -13, 7, -1.2, 1.2);
-    cx.lineWidth = 3;
-    cx.stroke();
-    cx.fillStyle = hs(25, 60, 30, 1);
-    cx.beginPath();
-    cx.ellipse(0, -23, 9, 2.2, 0, 0, TAU);
-    cx.fill();
-    const ga = cx.globalAlpha;
-    cx.strokeStyle = hs(0, 0, dk ? 90 : 55, 0.6);
-    cx.lineWidth = 2;
-    cx.lineCap = "round";
-    for (let i = 0; i < 3; i++) {
-      const p = (T * 0.5 + i / 3) % 1, x0 = -5 + i * 5, y0 = -26 - p * 34;
-      cx.globalAlpha = ga * (1 - p);
-      cx.beginPath();
-      cx.moveTo(x0, y0);
-      cx.quadraticCurveTo(x0 + Math.sin(T * 3 + i) * 5, y0 - 8, x0, y0 - 16);
-      cx.stroke();
-    }
-    cx.globalAlpha = ga;
-    cx.restore();
-  }
-  function mkRain() {
-    const d = [];
-    for (let i = 0; i < 110; i++) d.push({ x: R(-50, W + 50), y: R(0, H), l: R(14, 30), v: R(520, 820) });
-    const g = [];
-    for (let i = 0; i < 16; i++) g.push({ x: R(0, W), y: R(0, H * 0.8), r: R(2.5, 6), v: 0, wait: R(0, 6), ty: 0 });
-    return { d, g, fl: 0, ft: R(4, 8), bolt: null, cd: [{ x: R(0, W), y: H * 0.08, sc: 1.4 }, { x: R(0, W), y: H * 0.16, sc: 1.1 }, { x: R(0, W), y: H * 0.03, sc: 1.7 }] };
-  }
-  function sceneRain(dt, spd, A) {
-    const s = SC, k = KK(), fl = FLR(), sy = fl - 10 * k;
-    cx.globalAlpha = cl(A * 0.85, 0.45, 1);
-    let g = cx.createLinearGradient(0, 0, 0, H * 0.42);
-    g.addColorStop(0, hs(220, 25, dk ? 34 : 58, 0.5));
-    g.addColorStop(1, hs(220, 25, dk ? 30 : 60, 0));
-    cx.fillStyle = g;
-    cx.fillRect(0, 0, W, H * 0.42);
-    for (const c2 of s.cd) {
-      c2.x += dt * spd * 8;
-      if (c2.x > W + 160 * k) c2.x = -160 * k;
-      cx.fillStyle = hs(220, 22, dk ? 36 : 66, 0.55);
-      for (const [ox, oy, r] of [[-40, 0, 28], [0, -12, 36], [44, 0, 30], [-4, 8, 30]]) {
-        cx.beginPath();
-        cx.arc(c2.x + ox * k * c2.sc, c2.y + oy * k * c2.sc, r * k * c2.sc, 0, TAU);
-        cx.fill();
-      }
-    }
-    g = cx.createRadialGradient(W * 0.76, sy - 70 * k, 0, W * 0.76, sy - 70 * k, 190 * k);
-    g.addColorStop(0, hs(36, 100, 62, dk ? 0.3 : 0.14));
-    g.addColorStop(1, hs(36, 100, 62, 0));
-    cx.fillStyle = g;
-    cx.fillRect(0, 0, W, H);
-    cx.strokeStyle = hs(205, 60, dk ? 78 : 46, 0.5);
-    cx.lineWidth = 1.2;
-    cx.lineCap = "round";
-    cx.beginPath();
-    for (const d of s.d) {
-      d.y += d.v * dt * spd;
-      d.x -= d.v * dt * spd * 0.18;
-      if (d.y > H) {
-        d.y = -30;
-        d.x = R(0, W + 120);
-      }
-      cx.moveTo(d.x, d.y);
-      cx.lineTo(d.x + d.l * 0.18, d.y - d.l);
-    }
-    cx.stroke();
-    for (const d of s.g) {
-      if (d.wait > 0) {
-        d.wait -= dt * spd;
-        if (d.wait <= 0) {
-          d.v = R(30, 80);
-          d.ty = d.y + R(40, 150);
-        }
-      } else {
-        d.v *= 1 + 0.5 * dt;
-        d.y += d.v * dt * spd;
-        if (d.y > d.ty) {
-          d.v = 0;
-          d.wait = R(1, 5);
-        }
-        if (d.y > sy) {
-          d.y = R(0, H * 0.4);
-          d.x = R(0, W);
-          d.v = 0;
-          d.wait = R(1, 5);
-        }
-      }
-      const r = d.r * k;
-      if (d.v > 0) {
-        const gg = cx.createLinearGradient(0, d.y - 34 * k, 0, d.y);
-        gg.addColorStop(0, hs(205, 50, 80, 0));
-        gg.addColorStop(1, hs(205, 50, dk ? 85 : 60, 0.35));
-        cx.strokeStyle = gg;
-        cx.lineWidth = r * 0.7;
-        cx.beginPath();
-        cx.moveTo(d.x, d.y - 34 * k);
-        cx.lineTo(d.x, d.y);
-        cx.stroke();
-      }
-      cx.fillStyle = hs(205, 60, dk ? 88 : 78, 0.28);
-      cx.strokeStyle = hs(210, 45, dk ? 90 : 50, 0.5);
-      cx.lineWidth = 1;
-      cx.beginPath();
-      cx.ellipse(d.x, d.y, r * 0.8, r, 0, 0, TAU);
-      cx.fill();
-      cx.stroke();
-      cx.fillStyle = "rgba(255,255,255,.7)";
-      cx.beginPath();
-      cx.arc(d.x - r * 0.25, d.y - r * 0.35, r * 0.22, 0, TAU);
-      cx.fill();
-    }
-    s.ft -= dt * spd;
-    if (s.ft < 0) {
-      s.fl = 1;
-      s.ft = R(9, 18);
-      const pts = [];
-      let x = R(W * 0.2, W * 0.8), y = 0;
-      while (y < H * 0.45) {
-        pts.push([x, y]);
-        x += R(-24, 24) * k;
-        y += R(18, 36) * k;
-      }
-      s.bolt = pts;
-    }
-    if (s.fl > 0) {
-      s.fl -= dt * 2.4;
-      cx.fillStyle = dk ? hs(210, 80, 92, 0.22 * s.fl) : hs(220, 80, 60, 0.16 * s.fl);
-      cx.fillRect(0, 0, W, H);
-      if (s.bolt) {
-        cx.strokeStyle = dk ? hs(210, 100, 96, 0.9 * s.fl) : hs(230, 90, 55, 0.85 * s.fl);
-        cx.lineWidth = 2.4 * k;
-        cx.lineJoin = "round";
-        cx.beginPath();
-        s.bolt.forEach(([x, y], i) => i ? cx.lineTo(x, y) : cx.moveTo(x, y));
-        cx.stroke();
-      }
-    }
-    cx.fillStyle = hs(28, 38, dk ? 24 : 50, 0.95);
-    cx.fillRect(0, sy, W, H - sy);
-    cx.fillStyle = hs(30, 40, dk ? 34 : 64, 0.9);
-    cx.fillRect(0, sy, W, 3 * k);
-    cat(W * 0.2, sy, k);
-    mug(W * 0.72, sy, k);
-    cx.fillStyle = hs(15, 55, dk ? 40 : 55, 1);
-    rr(W * 0.9 - 9 * k, sy - 16 * k, 18 * k, 16 * k, 3 * k);
-    cx.fill();
-    cx.fillStyle = hs(140, 45, dk ? 40 : 44, 1);
-    for (const a of [-0.6, 0, 0.6]) {
-      cx.save();
-      cx.translate(W * 0.9, sy - 14 * k);
-      cx.rotate(a + Math.sin(T + a) * 0.04);
-      cx.beginPath();
-      cx.ellipse(0, -11 * k, 3.6 * k, 11 * k, 0, 0, TAU);
-      cx.fill();
-      cx.restore();
-    }
-    cx.globalAlpha = 1;
-  }
-  function camel(x, y, k, ph) {
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(k, k);
-    const c2 = hs(28, dk ? 30 : 45, dk ? 9 : 30, 0.97);
-    cx.fillStyle = c2;
-    cx.strokeStyle = c2;
-    cx.lineCap = "round";
-    cx.lineWidth = 5;
-    for (const [o, p] of [[-16, 0], [-9, 2.6], [10, 1.3], [17, 3.9]]) {
-      const a = Math.sin(T * 3 + ph + p) * 7;
-      cx.beginPath();
-      cx.moveTo(o, 6);
-      cx.lineTo(o + a, 30);
-      cx.stroke();
-    }
-    cx.beginPath();
-    cx.ellipse(0, 0, 25, 11, 0, 0, TAU);
-    cx.fill();
-    cx.beginPath();
-    cx.ellipse(-5, -12, 8, 9, 0, 0, TAU);
-    cx.fill();
-    cx.lineWidth = 7;
-    cx.beginPath();
-    cx.moveTo(19, -3);
-    cx.quadraticCurveTo(30, -8, 31, -22);
-    cx.stroke();
-    cx.beginPath();
-    cx.ellipse(36, -25, 9, 5, 0.35, 0, TAU);
-    cx.fill();
-    cx.lineWidth = 2.5;
-    cx.beginPath();
-    cx.moveTo(-24, -2);
-    cx.lineTo(-30, 8 + Math.sin(T * 3 + ph) * 2);
-    cx.stroke();
-    cx.fillStyle = hs(10, 70, 50, 0.9);
-    cx.fillRect(-12, -10, 12, 5);
-    cx.restore();
-  }
-  function cactus(x, y, h, k) {
-    cx.strokeStyle = hs(140, 40, dk ? 32 : 38, 0.97);
-    cx.lineCap = "round";
-    cx.lineJoin = "round";
-    cx.lineWidth = 8 * k;
-    cx.beginPath();
-    cx.moveTo(x, y);
-    cx.lineTo(x, y - h);
-    cx.stroke();
-    cx.lineWidth = 6 * k;
-    cx.beginPath();
-    cx.moveTo(x, y - h * 0.4);
-    cx.lineTo(x - 15 * k, y - h * 0.4);
-    cx.lineTo(x - 15 * k, y - h * 0.72);
-    cx.moveTo(x, y - h * 0.55);
-    cx.lineTo(x + 14 * k, y - h * 0.55);
-    cx.lineTo(x + 14 * k, y - h * 0.82);
-    cx.stroke();
-    cx.fillStyle = hs(335, 80, 70, 1);
-    cx.beginPath();
-    cx.arc(x, y - h - 3 * k, 3.5 * k, 0, TAU);
-    cx.fill();
-  }
-  function mkDesert() {
-    const s = mkSky();
-    s.tw = null;
-    s.twT = R(3, 6);
-    return s;
-  }
-  function sceneDesert(dt, spd, A) {
-    const s = SC, k = KK(), fl = FLR();
-    cx.globalAlpha = cl(A * 0.85, 0.45, 1);
-    skyDraw(s, dt, spd, k);
-    orb(W * 0.78, H * 0.2, 24 * k, 38);
-    const rg = (x, b, a1, a2) => b - Math.sin(x * 6e-3 + 1) * a1 - Math.sin(x * 0.015 + 2) * a2, RA = (x) => rg(x, fl - 120 * k, 18 * k, 6 * k), RB = (x) => rg(x + 80, fl - 72 * k, 22 * k, 8 * k), RC = (x) => rg(x + 200, fl - 28 * k, 14 * k, 5 * k);
-    const dune = (f, col) => {
-      cx.fillStyle = col;
-      cx.beginPath();
-      cx.moveTo(0, H);
-      for (let x = 0; x <= W + 16; x += 16) cx.lineTo(x, f(x));
-      cx.lineTo(W, H);
-      cx.closePath();
-      cx.fill();
-    };
-    dune(RA, hs(36, 55, dk ? 24 : 74, 0.85));
-    for (const [fx, sz] of [[0.3, 70], [0.42, 44]]) {
-      const x = W * fx, y = RA(x) + 6 * k, z = sz * k;
-      cx.fillStyle = hs(40, 55, dk ? 34 : 72, 0.95);
-      cx.beginPath();
-      cx.moveTo(x - z, y);
-      cx.lineTo(x, y - z * 0.85);
-      cx.lineTo(x + z, y);
-      cx.closePath();
-      cx.fill();
-      cx.fillStyle = hs(36, 55, dk ? 22 : 56, 0.95);
-      cx.beginPath();
-      cx.moveTo(x, y - z * 0.85);
-      cx.lineTo(x + z, y);
-      cx.lineTo(x + z * 0.15, y);
-      cx.closePath();
-      cx.fill();
-    }
-    dune(RB, hs(34, 60, dk ? 20 : 66, 0.92));
-    const P2 = W + 300 * k, kc = k * 0.75;
-    for (let i = 0; i < 3; i++) {
-      const x = ((T * 16 - 62 * k * i) % P2 + P2) % P2 - 150 * k;
-      camel(x, RB(x) - 24 * kc, kc, i * 1.7);
-    }
-    dune(RC, hs(30, 62, dk ? 15 : 58, 0.97));
-    cactus(W * 0.07, RC(W * 0.07) + 6 * k, 70 * k, k);
-    cactus(W * 0.93, RC(W * 0.93) + 6 * k, 52 * k, k * 0.85);
-    s.twT -= dt * spd;
-    if (!s.tw && s.twT < 0) {
-      s.tw = { x: -30 };
-      s.twT = R(12, 20);
-    }
-    if (s.tw) {
-      const t = s.tw;
-      t.x += dt * spd * 90 * k;
-      if (t.x > W + 40) s.tw = null;
-      else {
-        cx.save();
-        cx.translate(t.x, RC(t.x) - 10 * k - Math.abs(Math.sin(t.x * 0.035)) * 18 * k);
-        cx.rotate(t.x * 0.05);
-        cx.strokeStyle = hs(35, 40, dk ? 55 : 40, 0.9);
-        cx.lineWidth = 1.4;
-        for (let i = 0; i < 5; i++) {
-          cx.beginPath();
-          cx.ellipse(0, 0, 9 * k, 9 * k * (0.35 + 0.13 * i), i * 0.6, 0, TAU);
-          cx.stroke();
-        }
-        cx.restore();
-      }
-    }
-    cx.globalAlpha = 1;
-  }
-  function bear(x, y, k, dir) {
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(dir * k, k);
-    const c2 = hs(200, 25, dk ? 96 : 99, 1);
-    cx.fillStyle = c2;
-    cx.strokeStyle = hs(215, 30, dk ? 80 : 45, 0.7);
-    cx.lineWidth = 1.6;
-    for (const [o, p] of [[-22, 0], [-12, 2.6], [14, 1.3], [24, 3.9]]) {
-      cx.save();
-      cx.translate(o, -24);
-      cx.rotate(Math.sin(T * 2.2 + p) * 0.15);
-      rr(-5, 0, 10, 24, 4);
-      cx.fill();
-      cx.stroke();
-      cx.restore();
-    }
-    cx.beginPath();
-    cx.ellipse(0, -32, 36, 18, 0, 0, TAU);
-    cx.fill();
-    cx.stroke();
-    cx.beginPath();
-    cx.ellipse(32, -40, 14, 12, 0.2, 0, TAU);
-    cx.fill();
-    cx.stroke();
-    cx.beginPath();
-    cx.arc(30, -51, 4, 0, TAU);
-    cx.fill();
-    cx.stroke();
-    cx.beginPath();
-    cx.ellipse(44, -36, 9, 6.5, 0.25, 0, TAU);
-    cx.fill();
-    cx.stroke();
-    cx.fillStyle = "#1b2230";
-    cx.beginPath();
-    cx.ellipse(51, -38, 3.2, 2.4, 0, 0, TAU);
-    cx.fill();
-    cx.beginPath();
-    cx.arc(36, -43, 1.6, 0, TAU);
-    cx.fill();
-    cx.restore();
-  }
-  function peng(x, y, k, ph) {
-    cx.save();
-    cx.translate(x, y);
-    cx.rotate(Math.sin(T * 5 + ph) * 0.09);
-    cx.scale(k, k);
-    const d = hs(220, 30, dk ? 24 : 16, 1);
-    cx.fillStyle = d;
-    cx.beginPath();
-    cx.ellipse(0, -14, 9, 14, 0, 0, TAU);
-    cx.fill();
-    cx.fillStyle = "#fbfbf8";
-    cx.beginPath();
-    cx.ellipse(1.5, -11, 6, 10, 0, 0, TAU);
-    cx.fill();
-    cx.fillStyle = d;
-    cx.beginPath();
-    cx.ellipse(-8, -13, 3, 9, 0.3, 0, TAU);
-    cx.fill();
-    cx.fillStyle = hs(28, 100, 58, 1);
-    cx.beginPath();
-    cx.moveTo(6, -22);
-    cx.lineTo(13, -20);
-    cx.lineTo(6, -18);
-    cx.closePath();
-    cx.fill();
-    cx.beginPath();
-    cx.ellipse(-2, 0, 4.5, 2, 0, 0, TAU);
-    cx.fill();
-    cx.beginPath();
-    cx.ellipse(5, 0, 4.5, 2, 0, 0, TAU);
-    cx.fill();
-    cx.fillStyle = "#fff";
-    cx.beginPath();
-    cx.arc(3, -24, 1.7, 0, TAU);
-    cx.fill();
-    cx.fillStyle = "#111";
-    cx.beginPath();
-    cx.arc(3.5, -24, 0.8, 0, TAU);
-    cx.fill();
-    cx.restore();
-  }
-  function mkFlake(y, x) {
-    return { x: x === void 0 ? R(0, W) : x, y, r: R(1.2, 3.2), v: R(18, 48), ph: R(0, TAU) };
-  }
-  function mkArctic() {
-    const s = mkSky();
-    s.sn = [];
-    for (let i = 0; i < 70; i++) s.sn.push(mkFlake(R(0, H)));
-    return s;
-  }
-  function sceneArctic(dt, spd, A) {
-    const s = SC, k = KK(), fl = FLR();
-    cx.globalAlpha = cl(A * 0.85, 0.45, 1);
-    for (let b = 0; b < 3; b++) {
-      const h = [150, 175, 285][b], base = H * (0.1 + b * 0.07), amp = H * 0.05;
-      cx.beginPath();
-      for (let x = 0; x <= W + 16; x += 16) {
-        const y = base + Math.sin(x * 5e-3 + T * 0.35 + b * 1.9) * amp + Math.sin(x * 0.012 - T * 0.5 + b) * amp * 0.5;
-        x ? cx.lineTo(x, y) : cx.moveTo(x, y);
-      }
-      for (let x = W + 16; x >= 0; x -= 16) cx.lineTo(x, base + H * 0.3 + Math.sin(x * 4e-3 + T * 0.3 + b * 2) * amp);
-      cx.closePath();
-      const g = cx.createLinearGradient(0, base - amp, 0, base + H * 0.34);
-      g.addColorStop(0, hs(h, 85, dk ? 60 : 52, 0));
-      g.addColorStop(0.3, hs(h, 85, dk ? 60 : 52, dk ? 0.34 : 0.26));
-      g.addColorStop(1, hs(h, 85, 60, 0));
-      cx.fillStyle = g;
-      cx.fill();
-    }
-    skyDraw(s, dt, spd, k);
-    orb(W * 0.2, H * 0.24, 16 * k, 42);
-    const by = fl - 60 * k;
-    for (const [fx, hh] of [[0.1, 150], [0.32, 200], [0.6, 170], [0.86, 140]]) {
-      const x = W * fx, h = hh * k;
-      cx.fillStyle = hs(215, 35, dk ? 30 : 72, 0.75);
-      cx.beginPath();
-      cx.moveTo(x - h * 0.75, by);
-      cx.lineTo(x, by - h);
-      cx.lineTo(x + h * 0.75, by);
-      cx.closePath();
-      cx.fill();
-      cx.fillStyle = hs(200, 40, dk ? 92 : 98, 0.95);
-      cx.beginPath();
-      cx.moveTo(x, by - h);
-      cx.lineTo(x + h * 0.22, by - h * 0.7);
-      cx.lineTo(x + h * 0.08, by - h * 0.74);
-      cx.lineTo(x, by - h * 0.66);
-      cx.lineTo(x - h * 0.1, by - h * 0.74);
-      cx.lineTo(x - h * 0.22, by - h * 0.7);
-      cx.closePath();
-      cx.fill();
-    }
-    cx.fillStyle = hs(205, 55, dk ? 20 : 62, 0.32);
-    cx.fillRect(0, by, W, H - by);
-    const fy = fl - 14 * k + Math.sin(T * 0.8) * 2 * k, fg = cx.createLinearGradient(0, fy - 10 * k, 0, fy + 44 * k);
-    fg.addColorStop(0, hs(200, 40, dk ? 92 : 98, 1));
-    fg.addColorStop(1, hs(200, 60, dk ? 50 : 76, 1));
-    cx.fillStyle = fg;
-    cx.strokeStyle = ink(0.4);
-    cx.lineWidth = 1.4;
-    cx.beginPath();
-    cx.moveTo(W * 0.02, fy + 6 * k);
-    for (let x = W * 0.02; x <= W * 0.78; x += 14 * k) cx.lineTo(x, fy - Math.sin(x * 0.04) * 3 * k - x * 13 % 7 * 0.4 * k);
-    cx.lineTo(W * 0.78, fy + 6 * k);
-    cx.quadraticCurveTo(W * 0.5, fy + 60 * k, W * 0.02, fy + 6 * k);
-    cx.closePath();
-    cx.fill();
-    cx.stroke();
-    for (let i = 0; i < 3; i++) peng(W * (0.52 + i * 0.08), fy - 2 * k + Math.sin(T * 2 + i) * 0.6 * k, k * 0.85, i * 1.9);
-    bear(W * 0.25 + Math.sin(T * 0.15) * W * 0.07, fy - 2 * k, k, Math.cos(T * 0.15) >= 0 ? 1 : -1);
-    for (const f of s.sn) {
-      f.y += f.v * dt * spd;
-      if (f.y > H + 6) {
-        f.y = -6;
-        f.x = R(0, W);
-      }
-      const x = f.x + Math.sin(T * 0.8 + f.ph) * 14;
-      cx.fillStyle = hs(205, 45, dk ? 96 : 94, 0.88);
-      cx.strokeStyle = ink(0.25);
-      cx.lineWidth = 0.8;
-      cx.beginPath();
-      cx.arc(x, f.y, f.r * k, 0, TAU);
-      cx.fill();
-      cx.stroke();
-    }
-    cx.globalAlpha = 1;
-  }
-  function flower(x, y, r, h) {
-    cx.fillStyle = hs(340, 75, dk ? 82 : 84, 0.95);
-    cx.strokeStyle = hs(340, 50, dk ? 62 : 62, 0.5);
-    cx.lineWidth = 0.8;
-    for (let i = 0; i < 5; i++) {
-      const a = i * TAU / 5 + h;
-      cx.beginPath();
-      cx.arc(x + Math.cos(a) * r * 0.55, y + Math.sin(a) * r * 0.55, r * 0.5, 0, TAU);
-      cx.fill();
-      cx.stroke();
-    }
-    cx.fillStyle = hs(45, 95, 60, 1);
-    cx.beginPath();
-    cx.arc(x, y, r * 0.22, 0, TAU);
-    cx.fill();
-  }
-  function lantern(x, y, k, a) {
-    cx.save();
-    cx.translate(x, y);
-    cx.rotate(a);
-    cx.strokeStyle = ink(0.6);
-    cx.lineWidth = 1.2;
-    cx.beginPath();
-    cx.moveTo(0, 0);
-    cx.lineTo(0, 34 * k);
-    cx.stroke();
-    const cy = 34 * k + 14 * k;
-    if (dk) {
-      const g = cx.createRadialGradient(0, cy, 0, 0, cy, 50 * k);
-      g.addColorStop(0, hs(30, 100, 62, 0.5));
-      g.addColorStop(1, hs(30, 100, 62, 0));
-      cx.fillStyle = g;
-      cx.beginPath();
-      cx.arc(0, cy, 50 * k, 0, TAU);
-      cx.fill();
-    }
-    cx.fillStyle = hs(5, 80, dk ? 58 : 52, 0.97);
-    cx.strokeStyle = hs(30, 60, 30, 0.8);
-    cx.lineWidth = 1.2;
-    cx.beginPath();
-    cx.ellipse(0, cy, 11 * k, 14 * k, 0, 0, TAU);
-    cx.fill();
-    cx.stroke();
-    cx.beginPath();
-    cx.ellipse(0, cy, 5 * k, 14 * k, 0, 0, TAU);
-    cx.stroke();
-    cx.fillStyle = hs(30, 60, 25, 1);
-    cx.fillRect(-6 * k, cy - 16 * k, 12 * k, 3 * k);
-    cx.fillRect(-6 * k, cy + 13 * k, 12 * k, 3 * k);
-    cx.restore();
-  }
-  function mkPetal(y, x) {
-    return { x: x === void 0 ? R(0, W) : x, y, v: R(26, 52), sw: R(16, 40), ph: R(0, TAU), rot: R(0, TAU), rs: R(-2.5, 2.5), sz: R(3.5, 6.5) };
-  }
-  function mkSakura() {
-    const s = mkSky();
-    s.pt = [];
-    for (let i = 0; i < 60; i++) s.pt.push(mkPetal(R(0, H)));
-    return s;
-  }
-  function sceneSakura(dt, spd, A) {
-    const s = SC, k = KK(), fl = FLR();
-    cx.globalAlpha = cl(A * 0.85, 0.45, 1);
-    skyDraw(s, dt, spd, k);
-    orb(W * 0.2, H * 0.2, 22 * k, 5);
-    const fx = W * 0.4, by = fl - 40 * k, w = 300 * k, h = 190 * k;
-    cx.fillStyle = hs(225, 35, dk ? 30 : 62, 0.78);
-    cx.beginPath();
-    cx.moveTo(fx - w / 2, by);
-    cx.quadraticCurveTo(fx - w * 0.18, by - h * 0.25, fx - w * 0.07, by - h);
-    cx.lineTo(fx + w * 0.07, by - h);
-    cx.quadraticCurveTo(fx + w * 0.18, by - h * 0.25, fx + w / 2, by);
-    cx.closePath();
-    cx.fill();
-    cx.fillStyle = hs(200, 40, dk ? 92 : 98, 0.95);
-    cx.beginPath();
-    cx.moveTo(fx - w * 0.07, by - h);
-    cx.lineTo(fx + w * 0.07, by - h);
-    cx.lineTo(fx + w * 0.11, by - h * 0.8);
-    cx.lineTo(fx + w * 0.04, by - h * 0.86);
-    cx.lineTo(fx, by - h * 0.78);
-    cx.lineTo(fx - w * 0.05, by - h * 0.86);
-    cx.lineTo(fx - w * 0.11, by - h * 0.8);
-    cx.closePath();
-    cx.fill();
-    const mg = cx.createLinearGradient(0, by - 40 * k, 0, by + 10 * k);
-    mg.addColorStop(0, hs(0, 0, 100, 0));
-    mg.addColorStop(1, hs(340, 30, dk ? 30 : 98, 0.5));
-    cx.fillStyle = mg;
-    cx.fillRect(0, by - 40 * k, W, 50 * k);
-    cx.fillStyle = hs(335, 30, dk ? 20 : 90, 0.75);
-    cx.beginPath();
-    cx.moveTo(0, H);
-    for (let x = 0; x <= W + 16; x += 16) cx.lineTo(x, fl - 14 * k - Math.sin(x * 8e-3 + 1) * 10 * k);
-    cx.lineTo(W, H);
-    cx.closePath();
-    cx.fill();
-    {
-      const x = W * 0.2, y = fl - 8 * k;
-      cx.fillStyle = hs(5, 75, dk ? 50 : 48, 1);
-      cx.fillRect(x - 30 * k, y - 70 * k, 7 * k, 70 * k);
-      cx.fillRect(x + 23 * k, y - 70 * k, 7 * k, 70 * k);
-      cx.fillRect(x - 40 * k, y - 78 * k, 80 * k, 8 * k);
-      cx.fillRect(x - 32 * k, y - 62 * k, 64 * k, 5 * k);
-      cx.fillStyle = hs(0, 0, dk ? 14 : 22, 0.95);
-      cx.fillRect(x - 44 * k, y - 84 * k, 88 * k, 6 * k);
-    }
-    const bp = (t, p0, c2, p1) => [(1 - t) * (1 - t) * p0[0] + 2 * (1 - t) * t * c2[0] + t * t * p1[0], (1 - t) * (1 - t) * p0[1] + 2 * (1 - t) * t * c2[1] + t * t * p1[1]], P0 = [W * 1.05, -10], C0 = [W * 0.72, H * 0.02], P1 = [W * 0.42, H * 0.2], T0 = bp(0.45, P0, C0, P1), TC = [W * 0.62, H * 0.22], T1 = [W * 0.55, H * 0.34];
-    cx.strokeStyle = hs(20, 30, dk ? 28 : 30, 0.95);
-    cx.lineCap = "round";
-    cx.lineWidth = 7 * k;
-    cx.beginPath();
-    cx.moveTo(P0[0], P0[1]);
-    cx.quadraticCurveTo(C0[0], C0[1], P1[0], P1[1]);
-    cx.stroke();
-    cx.lineWidth = 4 * k;
-    cx.beginPath();
-    cx.moveTo(T0[0], T0[1]);
-    cx.quadraticCurveTo(TC[0], TC[1], T1[0], T1[1]);
-    cx.stroke();
-    for (let i = 0; i < 14; i++) {
-      const p = bp(0.08 + i * 0.063, P0, C0, P1);
-      flower(p[0] + (hz(i) * 2 - 1) * 14 * k + Math.sin(T * 1.2 + i) * 2 * k, p[1] + (hz(i + 9) * 2 - 1) * 14 * k, (8 + hz(i + 4) * 5) * k, i);
-    }
-    for (let i = 0; i < 6; i++) {
-      const p = bp(0.15 + i * 0.16, T0, TC, T1);
-      flower(p[0] + (hz(i + 30) * 2 - 1) * 10 * k + Math.sin(T * 1.3 + i) * 2 * k, p[1] + (hz(i + 40) * 2 - 1) * 10 * k, (7 + hz(i + 50) * 4) * k, i + 2);
-    }
-    {
-      const a = bp(0.55, P0, C0, P1), b = bp(0.9, T0, TC, T1);
-      lantern(a[0], a[1] + 3 * k, k, Math.sin(T * 0.9) * 0.14);
-      lantern(b[0], b[1] + 3 * k, k * 0.8, Math.sin(T * 0.9 + 1.4) * 0.16);
-    }
-    for (const p of s.pt) {
-      p.y += p.v * dt * spd;
-      p.rot += p.rs * dt * spd;
-      if (p.y > H + 10) {
-        p.y = -10;
-        p.x = R(0, W);
-      }
-      const x = p.x + Math.sin(T * 0.8 + p.ph) * p.sw + Math.sin(T * 0.3) * 20;
-      cx.save();
-      cx.translate(x, p.y);
-      cx.rotate(p.rot);
-      cx.scale(1, 0.4 + 0.6 * Math.abs(Math.sin(p.rot * 0.7 + p.ph)));
-      cx.fillStyle = hs(340, 75, dk ? 84 : 86, 0.92);
-      cx.beginPath();
-      cx.ellipse(0, 0, p.sz * k, p.sz * 0.6 * k, 0, 0, TAU);
-      cx.fill();
-      cx.restore();
-    }
-    cx.globalAlpha = 1;
-  }
-  function bld(b, fl, k) {
-    const y = fl - b.h;
-    cx.fillStyle = b.l ? hs(225, 30, dk ? 12 : 60, 0.92) : hs(225, 25, dk ? 18 : 76, 0.75);
-    cx.fillRect(b.x, y, b.w, H - y);
-    const cw = 11 * k, rh = 15 * k, cols = Math.max(1, Math.floor((b.w - 6 * k) / cw)), rows = Math.floor((b.h - 8 * k) / rh), wl = dk ? hs(44, 100, 66, 0.85) : hs(205, 50, 90, b.l ? 0.55 : 0.4), hc = b.hc || (b.hc = []);
-    cx.fillStyle = wl;
-    for (let r = 0; r < rows; r++) for (let c2 = 0; c2 < cols; c2++) {
-      const i = r * cols + c2, h1 = hc[i] === void 0 ? hc[i] = hz(b.sd + c2 * 7 + r * 13) : hc[i];
-      if (dk && h1 < 0.42) continue;
-      const wx = b.x + 4 * k + c2 * cw, wy2 = y + 6 * k + r * rh;
-      if (dk && h1 > 0.96) {
-        cx.fillStyle = hs(44, 100, 66, 0.85 * (0.5 + 0.5 * Math.sin(T * 2 + h1 * 20)));
-        cx.fillRect(wx, wy2, cw - 4 * k, rh - 6 * k);
-        cx.fillStyle = wl;
-      } else cx.fillRect(wx, wy2, cw - 4 * k, rh - 6 * k);
-    }
-    if (b.ant) {
-      cx.strokeStyle = ink(0.6);
-      cx.lineWidth = 1.5;
-      cx.beginPath();
-      cx.moveTo(b.x + b.w / 2, y);
-      cx.lineTo(b.x + b.w / 2, y - 18 * k);
-      cx.stroke();
-      cx.fillStyle = hs(0, 90, 55, 0.4 + 0.6 * Math.abs(Math.sin(T * 2 + b.sd)));
-      cx.beginPath();
-      cx.arc(b.x + b.w / 2, y - 18 * k, 2.4 * k, 0, TAU);
-      cx.fill();
-    }
-  }
-  function balloon(x, y, k) {
-    cx.save();
-    cx.translate(x, y);
-    cx.scale(k, k);
-    cx.save();
-    cx.beginPath();
-    cx.arc(0, 0, 17, 0, TAU);
-    cx.clip();
-    [5, 45, 200, 145, 330].forEach((h, i) => {
-      cx.fillStyle = hs(h, 75, dk ? 60 : 62, 0.95);
-      cx.fillRect(-17 + i * 6.8, -17, 6.8, 34);
-    });
-    cx.restore();
-    cx.fillStyle = hs(25, 60, dk ? 55 : 58, 0.95);
-    cx.beginPath();
-    cx.moveTo(-10, 13);
-    cx.lineTo(10, 13);
-    cx.lineTo(5, 24);
-    cx.lineTo(-5, 24);
-    cx.closePath();
-    cx.fill();
-    cx.strokeStyle = ink(0.6);
-    cx.lineWidth = 1;
-    cx.beginPath();
-    cx.moveTo(-5, 24);
-    cx.lineTo(-5, 27);
-    cx.moveTo(5, 24);
-    cx.lineTo(5, 27);
-    cx.stroke();
-    cx.fillStyle = hs(28, 50, dk ? 40 : 34, 1);
-    cx.fillRect(-6, 27, 12, 7);
-    if (dk) {
-      cx.fillStyle = hs(30, 100, 62, 0.6 + 0.4 * Math.sin(T * 8));
-      cx.beginPath();
-      cx.arc(0, 22, 2.4, 0, TAU);
-      cx.fill();
-    }
-    cx.restore();
-  }
-  function mkCity() {
-    const s = mkSky(), kk = KK(), b = [];
-    for (let l = 0; l < 2; l++) {
-      let x = -20;
-      while (x < W + 20) {
-        const w = R(28, 62) * kk * (l ? 1.2 : 0.9), h = R(0.08, 0.24) * H * (l ? 0.85 : 1.1) + (l ? 0 : H * 0.05);
-        b.push({ x, w, h, l, sd: Math.random() * 100, ant: Math.random() < 0.18 });
-        x += w + R(-6, 6);
-      }
-    }
-    s.b = b;
-    s.tr = null;
-    s.trT = R(2, 4);
-    return s;
-  }
-  function sceneCity(dt, spd, A) {
-    const s = SC, k = KK(), fl = FLR();
-    cx.globalAlpha = cl(A * 0.85, 0.45, 1);
-    skyDraw(s, dt, spd, k);
-    orb(W * 0.2, H * 0.16, 20 * k, 42);
-    balloon(W * 0.72 + Math.sin(T * 0.3) * 14 * k, H * 0.3 + Math.sin(T * 0.5) * 10 * k, k * 1.1);
-    if (!dk) for (let i = 0; i < 5; i++) {
-      const x = (T * 22 + i * 40 * k) % (W + 100) - 50, y = H * 0.2 + Math.abs(i - 2) * 9 * k + Math.sin(T * 1.5) * 3, f = Math.sin(T * 8 + i) * 4 * k;
-      cx.strokeStyle = ink(0.7);
-      cx.lineWidth = 1.8;
-      cx.lineCap = "round";
-      cx.beginPath();
-      cx.moveTo(x - 7 * k, y + f);
-      cx.lineTo(x, y);
-      cx.lineTo(x + 7 * k, y + f);
-      cx.stroke();
-    }
-    for (const b of s.b) if (!b.l) bld(b, fl, k);
-    const ty = fl - 110 * k;
-    cx.fillStyle = hs(225, 20, dk ? 20 : 55, 0.8);
-    cx.fillRect(0, ty + 14 * k, W, 4 * k);
-    for (let x = 10 * k; x < W; x += 70 * k) cx.fillRect(x, ty + 18 * k, 5 * k, fl - ty);
-    s.trT -= dt * spd;
-    if (s.tr === null && s.trT < 0) {
-      s.tr = 0;
-      s.trT = R(14, 22);
-    }
-    if (s.tr !== null) {
-      s.tr += dt * spd / 9;
-      if (s.tr >= 1) s.tr = null;
-      else {
-        const x0 = -300 * k + (W + 600 * k) * s.tr;
-        for (let i = 0; i < 4; i++) {
-          const x = x0 - i * 58 * k;
-          rr(x, ty - 12 * k, 54 * k, 26 * k, 5 * k);
-          cx.fillStyle = i ? hs(210, 15, dk ? 58 : 86, 1) : hs(5, 70, 50, 1);
-          cx.fill();
-          cx.strokeStyle = ink(0.5);
-          cx.lineWidth = 1;
-          cx.stroke();
-          for (let w = 0; w < 4; w++) {
-            cx.fillStyle = hs(46, 100, dk ? 70 : 80, dk ? 1 : 0.7);
-            cx.fillRect(x + 6 * k + w * 12 * k, ty - 6 * k, 8 * k, 9 * k);
-          }
-        }
-      }
-    }
-    for (const b of s.b) if (b.l) bld(b, fl, k);
-    cx.globalAlpha = 1;
-  }
-  const SEAS = (m) => {
-    if (m !== "seasons") return m;
-    const mo = (/* @__PURE__ */ new Date()).getMonth();
-    return mo < 2 || mo === 11 ? "arctic" : mo < 5 ? "sakura" : mo < 8 ? "ocean" : "forest";
-  };
-  function tapScene(e) {
-    const m = mode, x = e.clientX, y = e.clientY;
-    if (m === "forest") for (let i = 0; i < 8; i++) SC.lv.push(mkLeaf(y, x + R(-30, 30)));
-    else if (m === "rain") SC.ft = 0;
-    else if (m === "desert") {
-      if (!SC.tw) SC.twT = 0;
-    } else if (m === "arctic") for (let i = 0; i < 20; i++) SC.sn.push(mkFlake(y + R(-20, 20), x + R(-40, 40)));
-    else if (m === "sakura") for (let i = 0; i < 14; i++) SC.pt.push(mkPetal(y + R(-20, 20), x + R(-40, 40)));
-    else if (m === "city") {
-      if (SC.tr === null) SC.trT = 0;
-    }
-    for (const a of ["lv", "sn", "pt"]) if (SC[a] && SC[a].length > 90) SC[a].splice(0, SC[a].length - 90);
   }
   function draw(dt, spd, A) {
     cx.clearRect(0, 0, W, H);
-    cx.globalCompositeOperation = dk && !SCN[mode] ? "lighter" : "source-over";
-    if (SCN[mode] && SC) {
-      SCN[mode](dt, spd, A);
-      cx.globalAlpha = 1;
-      return;
-    }
+    cx.globalCompositeOperation = dk ? "lighter" : "source-over";
     if (mode === "aurora") {
       for (let b = 0; b < 4; b++) {
         const base = H * (0.14 + b * 0.1), amp = H * (0.06 + 0.02 * b), h = b * 28 - 20;
@@ -13101,7 +8230,7 @@ else {
     if (document.hidden || now - last < (document.body.dataset.lite === "1" ? 50 : 32) || now < (window.lpQuiet || 0)) return;
     const dt = Math.min(0.05, (now - (last || now)) / 1e3);
     last = now;
-    const m = SCN[looks.amb] || looks.amb === "seasons" ? "off" : looks.amb || "off", k = (+looks.level || 0) / 100;
+    const m = ["fireflies", "stars", "bubbles", "net", "orbs", "warp", "aurora", "waves"].includes(looks.amb) ? looks.amb : "off", k = (+looks.level || 0) / 100;
     if (m === "off" || k === 0 || rm()) {
       if (mode !== "off") {
         mode = "off";
@@ -13364,7 +8493,7 @@ else {
   };
   addEventListener("scroll", () => q(160), { passive: true });
   document.addEventListener("pointerdown", (e) => {
-    if (e.target.closest && e.target.closest(".card,.wrow,.chip")) q(900);
+    if (e.target.closest && e.target.closest(".card,.chip")) q(900);
   }, { passive: true, capture: true });
   document.addEventListener("click", (e) => {
     if (e.target.closest && e.target.closest(".card")) q(1200);
@@ -13383,7 +8512,7 @@ else {
     const m = M.getBoundingClientRect();
     return `${r.left + r.width / 2 - m.left}px ${r.top + r.height / 2 - m.top}px`;
   };
-  let L = null, ghost = null, hid = false, ft = 0;
+  let L = null, ghost = null, ft = 0;
   function mkGhost(ic, r, title) {
     const cs = getComputedStyle(ic), f = ic.classList.contains("f"), g = document.createElement("div");
     g.className = "lgh" + (f ? " lf" : "");
@@ -13394,13 +8523,6 @@ else {
     t.className = "lgt";
     t.textContent = title || "";
     g.append(c, t);
-    document.body.appendChild(g);
-    return g;
-  }
-  function mkFull(l) {
-    const g = document.createElement("div");
-    g.className = "lgh";
-    g.style.cssText = `left:0;top:0;width:${innerWidth}px;height:${innerHeight}px;border-radius:0;background-color:${l.bgc};background-image:${l.bgi}`;
     document.body.appendChild(g);
     return g;
   }
@@ -13475,7 +8597,7 @@ else {
       return;
     }
     if (quick()) return;
-    const row = a.closest(".wrow") || a, ic = row.querySelector(".ic");
+    const row = a, ic = row.querySelector(".ic");
     if (!ic || !row.dataset.id) return;
     const t = row.querySelector(".t,.wt");
     e.preventDefault();
@@ -13782,9 +8904,7 @@ setTimeout(() => {
     return pool[0][0];
   };
   const BG = [["aurora", "calm", "soft", "nature", "cosmic", "dreamy"], ["grain", "elegant", "calm", "soft", "minimal", "warm"], ["dots", "playful", "retro", "minimal"], ["grainient", "soft", "warm", "dreamy", "elegant", "vivid"], ["topo", "calm", "nature", "minimal", "tech"], ["bokeh", "dreamy", "playful", "soft", "cool", "vivid"], ["linen", "elegant", "warm", "minimal", "calm"], ["plain", "minimal"], ["x-orbit", "cosmic", "calm", "tech"], ["x-dusk", "warm", "dreamy", "calm"], ["x-silk", "elegant", "soft", "warm"], ["x-graph", "minimal", "tech", "calm"], ["x-confetti", "playful", "vivid", "retro"], ["x-lagoon", "nature", "cool", "calm"], ["x-nebula", "cosmic", "dreamy", "cool"], ["x-halftone", "retro", "playful", "minimal"], ["x-ripple", "calm", "cool", "soft"], ["x-prismglass", "vivid", "cool", "tech"], ["x-synth", "retro", "vivid", "warm"], ["x-terrazzo", "playful", "warm", "elegant"], ["x-sunburst", "retro", "warm", "playful"], ["x-marble", "elegant", "calm", "soft"], ["x-moire", "tech", "cool", "minimal"], ["x-checker", "retro", "playful", "minimal"], ["x-lava", "dreamy", "playful", "vivid"], ["x-rain", "calm", "cool", "minimal"], ["x-clouds", "soft", "calm", "dreamy"], ["x-tile", "elegant", "warm", "retro"], ["x-gingham", "warm", "playful", "soft"], ["x-plasma", "vivid", "cosmic", "dreamy"]];
-  const SCENES = ["ocean", "space", "pond", "forest", "rain", "desert", "arctic", "sakura", "city"];
   const bgPool = () => localStorage.lp_wall ? [...BG, ["photo", "dreamy", "elegant", "calm", "warm"]] : BG;
-  const DARKBG = /* @__PURE__ */ new Set(["midnight", "starsbg", "sc-mountains", "sc-lake", "sc-galaxy", "sc-aurora"]);
   const AMB = [["off", "minimal", "elegant", "calm"], ["fireflies", "nature", "calm", "dark", "dreamy"], ["stars", "cosmic", "dark", "elegant"], ["bubbles", "playful", "cool", "soft"], ["net", "tech", "dark", "vivid"], ["orbs", "soft", "vivid", "cosmic", "dreamy"], ["waves", "calm", "cool"], ["aurora", "cosmic", "nature", "dark", "dreamy"]];
   const MO = [["none", "minimal", "elegant"], ["alive", "soft", "vivid", "warm"], ["bubbly", "playful", "cool"], ["float", "calm", "soft", "nature"], ["breathe", "calm", "soft"], ["jelly", "playful"], ["drift", "calm", "cosmic", "dreamy"], ["orbit", "cosmic", "tech"], ["sway", "nature", "calm"], ["hop", "playful", "retro"], ["glow", "elegant", "dark", "vivid", "dreamy"], ["shimmer", "elegant", "vivid", "cosmic", "dreamy"], ["pulse", "tech", "retro", "vivid"]];
   const RING = [["soft", "minimal", "calm", "elegant"], ["none", "minimal"], ["accent", "calm", "tech"], ["stitch", "nature", "warm", "playful"], ["halo", "soft", "calm", "dreamy"], ["glow", "dark", "cosmic", "vivid"], ["neon", "dark", "tech", "retro", "vivid"], ["pulse", "tech", "playful", "cool"], ["lifted", "warm", "soft", "elegant"], ["spin", "cosmic", "tech", "dark"], ["bevel", "retro", "playful", "warm"], ["hair", "minimal", "calm", "elegant", "tech"], ["hairlift", "soft", "elegant", "warm", "dreamy"], ["inbevel", "retro", "playful", "warm"], ["raisedline", "playful", "retro", "vivid"], ["deepbevel", "elegant", "warm", "playful"], ["emboss", "soft", "minimal", "calm"], ["thinbase", "tech", "cool", "playful"], ["pressed", "retro", "minimal", "tech"]];
@@ -13877,9 +8997,6 @@ setTimeout(() => {
     L.bgfx = pk("bgfx", bgPool());
     L.amb = pk("amb", AMB);
     L.bgs = RI(70, 100);
-    if (SCENES.includes(L.amb) && L.bgfx.startsWith("sc-")) L.bgfx = W(bgPool().filter((x) => !x[0].startsWith("sc-")), T);
-    if (L.bgfx.startsWith("sc-") && !["off", "fireflies", "stars", "bubbles"].includes(L.amb)) L.amb = "off";
-    if (DARKBG.has(L.bgfx)) C.theme = "dark";
     L.motion = pk("motion", MO);
     L.react = pk("react", RE);
     L.ictone = pk("ictone", TONE);
@@ -13919,7 +9036,7 @@ setTimeout(() => {
     const x = pool.find((e) => e[0] === v);
     return x ? x.slice(1).filter((t) => T.includes(t)).length : 0;
   };
-  const SPIN = ["spin", "aurora", "rainbow", "holo", "dash", "neon", "pulse", "glow"], BUSYMO = ["bubbly", "drift", "orbit", "hop", "jelly"], SIMPLEBG = ["plain", "grain", "dots", "grid", "lines", "waves", "glow", "wash", "starsbg"];
+  const SPIN = ["spin", "neon", "pulse", "glow"], BUSYMO = ["bubbly", "drift", "orbit", "hop", "jelly"], SIMPLEBG = ["plain", "grain", "dots"];
   function score(c, m) {
     const { L, C } = c, T = m.t;
     let v = ts(bgPool(), L.bgfx, T) + ts(AMB, L.amb, T) + ts(MO, L.motion, T) + ts(RING, L.ring, T) + ts(TONE, L.ictone, T) + ts(SHAPE, L.shape, T) + ts(TSW, L.tsw, T);
@@ -14045,7 +9162,6 @@ setTimeout(() => {
         looks.surface = hex(h, Math.min(55, sat * 0.66), R(98, 99.5));
       }
     }
-    if (!keep.has("colors") && DARKBG.has(looks.bgfx)) cfg.theme = "dark";
     if (looks.bgfx === "photo" && !localStorage.lp_wall) looks.bgfx = "aurora";
     refresh();
     document.getElementById("unshuffle").disabled = false;
@@ -14119,10 +9235,10 @@ setTimeout(() => {
         r.textContent = "✎";
         r.setAttribute("aria-label", "Rename " + m.n);
         r.style.cssText = "padding:8px 6px;color:var(--mu);font-size:14px";
-        r.onclick = () => {
+        r.onclick = async () => {
           let n;
           try {
-            n = prompt("Rename look", m.n);
+            n = await askp("Rename look", m.n);
           } catch {
           }
           n = (n || "").trim().slice(0, 24);
@@ -14193,118 +9309,6 @@ setTimeout(() => {
       list.appendChild(bt);
     });
   })();
-})();
-</script>
-<script>
-/* js/14-typography.js */
-(() => {
-  const de = document.documentElement, b = document.body, cv = document.createElement("canvas");
-  cv.id = "wgl";
-  cv.setAttribute("aria-hidden", "true");
-  b.prepend(cv);
-  const VS = "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}";
-  const FS = `precision mediump float;
-uniform vec2 r;uniform float t;
-const vec3 CD=vec3(.082,.137,.122),CB=vec3(.133,.337,.902),CL=vec3(.247,.490,1.),CV=vec3(.725,.741,.969),CW=vec3(.969,.965,1.);
-float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
-float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+vec2(1.,1.)),f.x),f.y);}
-void main(){
- vec2 uv=gl_FragCoord.xy/r;vec2 p=(uv-.5)*vec2(r.x/r.y,1.);
- float w=sin(p.x*1.6+t*.25+n(p*1.2+t*.06)*2.5)*.12+sin(p.x*3.+p.y*1.5-t*.35)*.05+(n(p*2.2+vec2(t*.07,-t*.05))-.5)*.28;
- float s=clamp(uv.y+w,0.,1.);
- vec3 c=mix(CD,CB,smoothstep(.0,.3,s));
- c=mix(c,CL,smoothstep(.28,.56,s));
- c=mix(c,CV,smoothstep(.52,.8,s));
- c=mix(c,CW,smoothstep(.76,.97,s));
- float g=floor(t*14.);
- vec3 gr=vec3(h(gl_FragCoord.xy+g*7.1),h(gl_FragCoord.xy*1.3+g*3.7+11.),h(gl_FragCoord.xy*.7+g*5.3+29.))-.5;
- c+=gr.x*.15+gr*.07;
- gl_FragColor=vec4(clamp(c,0.,1.),1.);}`;
-  let gl = null, pr = null, uR, uT, T = 0, last = 0, dirty = true, wasOn = false, dead = false;
-  const rm = () => matchMedia("(prefers-reduced-motion:reduce)").matches && de.dataset.rm !== "ignore";
-  function sh(t, src) {
-    const o = gl.createShader(t);
-    gl.shaderSource(o, src);
-    gl.compileShader(o);
-    if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(o));
-    return o;
-  }
-  function init() {
-    try {
-      gl = cv.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power" });
-      if (!gl) throw 0;
-      pr = gl.createProgram();
-      gl.attachShader(pr, sh(gl.VERTEX_SHADER, VS));
-      gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FS));
-      gl.linkProgram(pr);
-      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw 0;
-      gl.useProgram(pr);
-      const bf = gl.createBuffer();
-      gl.bindBuffer(gl.ARRAY_BUFFER, bf);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-      const a = gl.getAttribLocation(pr, "a");
-      gl.enableVertexAttribArray(a);
-      gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-      uR = gl.getUniformLocation(pr, "r");
-      uT = gl.getUniformLocation(pr, "t");
-      size();
-    } catch (e) {
-      dead = true;
-      gl = null;
-      cv.style.display = "none";
-    }
-  }
-  function size() {
-    if (!gl) return;
-    const d = Math.min(devicePixelRatio || 1, 1.5) * 0.75, w = Math.max(2, Math.round(innerWidth * d)), h = Math.max(2, Math.round(Math.max(innerHeight, screen.height && innerWidth < 800 ? innerHeight : innerHeight) * d));
-    if (cv.width !== w || cv.height !== h) {
-      cv.width = w;
-      cv.height = h;
-      gl.viewport(0, 0, w, h);
-    }
-    dirty = true;
-  }
-  function paint() {
-    gl.uniform2f(uR, cv.width, cv.height);
-    gl.uniform1f(uT, T);
-    gl.drawArrays(gl.TRIANGLES, 0, 3);
-  }
-  cv.addEventListener("webglcontextlost", (e) => {
-    e.preventDefault();
-    gl = null;
-    pr = null;
-    dirty = true;
-  });
-  addEventListener("resize", size);
-  function frame(now) {
-    requestAnimationFrame(frame);
-    const on = b.dataset.bgfx === "shaderwaves" && !dead;
-    if (!on) {
-      wasOn = false;
-      return;
-    }
-    if (!gl) {
-      init();
-      if (!gl) return;
-    }
-    if (!wasOn) {
-      wasOn = true;
-      dirty = true;
-      last = now;
-    }
-    if (document.hidden) return;
-    const lite = b.dataset.lite === "1", step = lite ? 50 : 33;
-    if (now - last < step && !dirty) return;
-    const dt = Math.min(0.1, (now - last) / 1e3);
-    last = now;
-    const spd = (+looks.speed || 100) / 100, still = rm() || b.dataset.motion === "off" && +looks.level === 0;
-    if (still) {
-      if (!dirty) return;
-    } else T += dt * spd * (0.6 + 0.8 * (+looks.level || 55) / 100);
-    dirty = false;
-    paint();
-  }
-  requestAnimationFrame(frame);
 })();
 </script>
 <script>
