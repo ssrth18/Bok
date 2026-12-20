@@ -2,25 +2,6 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>
-(function () {
-  var d = document.documentElement;
-  try {
-    var c = localStorage.lp_lastbg;
-    if (c) {
-      d.style.background = c;
-      var m = document.querySelector("meta[name=theme-color]");
-      if (m) m.content = c;
-    }
-  } catch (e) {
-  }
-  d.classList.add("pre");
-  window.__preT = setTimeout(function () {
-    d.classList.remove("pre");
-  }, 2500);
-})();
-</script>
-<style>html.pre body{visibility:hidden}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7"><meta name="application-name" content="Bookmarks"><meta name="mobile-web-app-capable" content="yes">
 <meta name="description" content="Little Space Bookmarks: a fast, private launchpad for your favorite sites that syncs across devices."><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Bookmarks"><meta name="format-detection" content="telephone=no">
@@ -6412,10 +6393,6 @@ function theme() {
   const w = dark ? "255,255,255" : "88,78,58", lv = Number(L.level) || 0;
   d.dataset.t = dark ? "dark" : "light";
   v("--bg", bg);
-  try {
-    ls.lp_lastbg = bg;
-  } catch {
-  }
   v("--sf", sf);
   v("--ac", ac);
   v("--ah", hexHue(ac));
@@ -7838,13 +7815,6 @@ try {
   }, { passive: true });
 }
 theme();
-requestAnimationFrame(() => requestAnimationFrame(() => {
-  const show = () => {
-    document.documentElement.classList.remove("pre");
-    clearTimeout(window.__preT);
-  };
-  Promise.race([document.fonts ? document.fonts.ready : 0, new Promise((r) => setTimeout(r, 1200))]).then(show, show);
-}));
 document.body.classList.add("boot");
 setTimeout(() => document.body.classList.remove("boot"), 1200);
 initTag();
