@@ -5798,6 +5798,22 @@ body[data-tabs=underline] #tags .chip::after {
   background: #22a559 !important;
   color: #fff !important;
 }
+/* no refresh animation: tiles appear in place */
+.grid .card.in,
+main.intro :is(.ic,.col,.pin),
+main.intro{animation:none!important}
+main:not(.list):not(.cards) .grid{justify-content:space-between;margin-inline:0}
+main:not(.list):not(.cards)>h2{margin-left:0!important;padding-left:8px}
+.ic[data-l]:not(.ok){position:relative}
+.ic[data-l]:not(.ok):has(img)::before{content:attr(data-l);position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:calc(var(--tile)*.42);color:hsl(var(--ih) 60% 45%)}
+h1.apptitle{display:flex;flex-direction:column;line-height:1.05}
+.apptitle b{font-weight:800;background:linear-gradient(90deg,var(--ac),var(--ac2,#b000f5));-webkit-background-clip:text;background-clip:text;color:transparent;width:max-content}
+.apptitle small{font-size:11px;font-weight:500;color:var(--mu)}
+#sdlg .apanel[data-t=data] .fg{gap:4px!important}
+#sdlg .apanel[data-t=data] .btn{min-height:30px!important;height:30px!important;padding:0 10px!important;margin:0!important;font-size:12px!important;border-radius:8px!important}
+#sdlg .apanel[data-t=data] .f{padding:0!important;min-height:0!important;margin:0!important}
+#sdlg .apanel[data-t=data] .mgh{margin:4px 0 0!important;padding:0!important}
+#sdlg .apanel[data-t=data] .tip{margin:2px 0 0!important}
 </style>
 
 <link rel="manifest" href="manifest-bookmarks.webmanifest">
@@ -5817,7 +5833,8 @@ addEventListener("error", (e) => {
 <div class="top">
 <header>
  <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.5"/></svg></div>
- <h1 class="apptitle">Bookmarks</h1>
+ <h1 class="apptitle"><b>Orbit</b><small id="greet"></small></h1>
+ <script>{const h=new Date().getHours();document.getElementById("greet").textContent=h<5?"Late night":h<12?"Good morning":h<17?"Good afternoon":h<21?"Good evening":"Good night"}</script>
  <button class="ib" id="sbtn" type="button" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
  <button class="ib" id="cfg" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
  <div class="sbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="Search bookmarks" aria-label="Search" autocomplete="off" enterkeyhint="search"><small id="cnt"></small><button type="button" id="sclose" aria-label="Close search"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
@@ -6301,7 +6318,7 @@ const saveCfg = () => {
 };
 function applyGrid() {
   const r = document.documentElement.style, T = gv("tile");
-  r.setProperty("--gc", gv("cols") ? `repeat(${gv("cols")},minmax(0,1fr))` : `repeat(auto-fill,minmax(${T + 16}px,1fr))`);
+  r.setProperty("--gc", `repeat(${gv("cols") || "auto-fill"},minmax(0,${+T + 16}px))`);
   r.setProperty("--tile", T + "px");
   r.setProperty("--gap", gv("gap") + "px");
   r.setProperty("--rad", gv("rad") + "%");
@@ -6521,7 +6538,7 @@ function icon(b) {
   const h = hue(b.title || "?"), l = ((b.title || "").match(/[A-Za-z0-9]/) || ["?"])[0].toUpperCase(), g = `linear-gradient(160deg,hsl(${h} calc(90% * var(--isat,1)) 60%),hsl(${(h + 30) % 360} calc(92% * var(--isat,1)) 46%))`, fb = b.emoji ? esc(b.emoji) : l;
   if (!b.icon_url && b.emoji) return `<div class="ic" style="background:${g}">${fb}</div>`;
   const src = b.icon_url || `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host(b.url))}&sz=128`;
-  return `<div class="${b.icon_url ? "ic" : "ic f"}" style="--ih:${h}"><img src="${esc(src)}" alt="" decoding="async" referrerpolicy="no-referrer" data-fb="${esc(fb)}" data-g="${esc(g)}" onerror="icErr(this)"></div>`;
+  return `<div class="${b.icon_url ? "ic" : "ic f"}" style="--ih:${h}" data-l="${esc(l)}"><img onload="this.parentNode.classList.add('ok')" src="${esc(src)}" alt="" decoding="async" referrerpolicy="no-referrer" data-fb="${esc(fb)}" data-g="${esc(g)}" onerror="icErr(this)"></div>`;
 }
 function card(b, i = 0) {
   return `<a class="card${sel?.has(b.id) ? " sel" : ""}" style="--i:${i}" draggable="false" href="${esc(b.url)}" ${cfg.open === "same" ? "" : 'target="_blank" '}rel="noopener noreferrer" data-id="${b.id}">${icon(b)}${b.pinned ? '<i class="pin"></i>' : ""}<div class="col"><div class="t">${esc(b.title)}</div><div class="h">${esc(host(b.url))}</div></div><button class="more" data-edit="${b.id}" aria-label="Edit ${esc(b.title)}">⋯</button></a>`;
@@ -7831,53 +7848,6 @@ else {
   draw();
   setTimeout(openSync, 400);
 }
-</script>
-<script>
-/* js/03-effects-a.js */
-(() => {
-  const main = document.getElementById("main");
-  if (!main) return;
-  let raf = 0;
-  function align() {
-    raf = 0;
-    main.querySelectorAll(".grid").forEach((g) => {
-      g.style.marginLeft = g.style.marginRight = "";
-      g.style.gridTemplateColumns = "";
-      if (main.classList.contains("cards") || main.classList.contains("list")) return;
-      const cs = getComputedStyle(g);
-      if (cs.display !== "grid") return;
-      const cols = cs.gridTemplateColumns.split(" ").length;
-      if (cols < 2) return;
-      g.style.gridTemplateColumns = "repeat(" + cols + ",minmax(0,1fr))";
-      const ic = g.querySelector(".ic");
-      if (!ic) return;
-      const W = g.offsetWidth, gap = parseFloat(cs.columnGap) || 0, iw = ic.offsetWidth, d = (W - (cols - 1) * gap) / cols - iw;
-      if (!(d > 0)) return;
-      const ci = getComputedStyle(ic), ext = ci.outlineStyle !== "none" ? Math.max(0, (parseFloat(ci.outlineWidth) || 0) + (parseFloat(ci.outlineOffset) || 0)) : 0;
-      const m = Math.round(cols * (d / 2 - ext) / (cols - 1) * 10) / 10;
-      g.style.marginLeft = g.style.marginRight = -m + "px";
-    });
-  }
-  const q = () => {
-    if (!raf) raf = requestAnimationFrame(align);
-  };
-  window.lpAlign = () => {
-    if (raf) {
-      cancelAnimationFrame(raf);
-      raf = 0;
-    }
-    align();
-  };
-  new MutationObserver(q).observe(main, { childList: true, subtree: true });
-  new MutationObserver(q).observe(document.documentElement, { attributes: true, attributeFilter: ["style"] });
-  new MutationObserver(q).observe(document.body, { attributes: true });
-  new ResizeObserver(q).observe(document.body);
-  addEventListener("resize", q);
-  document.addEventListener("transitionend", (e) => {
-    if (e.target === document.body) q();
-  });
-  q();
-})();
 </script>
 <script>
 /* js/04-effects-b.js */
